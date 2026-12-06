@@ -1,4 +1,6 @@
 from collections import OrderedDict
+from contextvars import ContextVar
+from contextlib import contextmanager
 from datetime import UTC, datetime
 import logging
 from dataclasses import dataclass
@@ -30,6 +32,18 @@ from internal.model import App, Conversation, Message, MessageAgentThought, Acco
 from internal.schema.conversation_schema import GetConversationMessagesWithPageReq
 from internal.exception import NotFoundException, ValidateErrorException
 from ..core.language_model.entities.model_entity import ModelFeature
+
+
+_auxiliary_llm = ContextVar("conversation_auxiliary_llm", default=None)
+
+
+@contextmanager
+def use_auxiliary_llm(model):
+    token = _auxiliary_llm.set(model)
+    try:
+        yield
+    finally:
+        _auxiliary_llm.reset(token)
 
 
 _CONVERSATION_ALLOWED_UPDATE_FIELDS = frozenset({"name", "is_pinned"})
@@ -133,7 +147,7 @@ class ConversationService(BaseService):
         prompt = ChatPromptTemplate.from_template(SUMMARIZER_TEMPLATE)
 
         # 2.构建大语言模型实例，提升温度让标题表达更丰富
-        llm = Chat(
+        llm = _auxiliary_llm.get() or Chat(
             model="deepseek-chat",
             temperature=1.2,
             features=[ModelFeature.TOOL_CALL.value, ModelFeature.AGENT_THOUGHT.value],
@@ -161,7 +175,7 @@ class ConversationService(BaseService):
         ])
 
         # 2.构建大语言模型实例，适度提高温度让标题表达更丰富
-        llm = Chat(
+        llm = _auxiliary_llm.get() or Chat(
             model="deepseek-chat",
             temperature=1.2,
             features=[ModelFeature.TOOL_CALL.value, ModelFeature.AGENT_THOUGHT.value],
@@ -200,7 +214,7 @@ class ConversationService(BaseService):
         ])
 
         # 2.构建大语言模型实例，并且将大语言模型的温度调低，降低幻觉的概率
-        llm = Chat(
+        llm = _auxiliary_llm.get() or Chat(
             model="deepseek-chat",
             temperature=0.8,
             features=[ModelFeature.TOOL_CALL.value, ModelFeature.AGENT_THOUGHT.value],

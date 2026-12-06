@@ -8,6 +8,7 @@ import { getErrorMessage } from '@/utils/error'
 import AgentAppAbility from './components/AgentAppAbility.vue'
 import ModelConfig from './components/ModelConfig.vue'
 import PresetPromptTextarea from './components/PresetPromptTextarea.vue'
+import ResearchWorkbench from './components/ResearchWorkbench.vue'
 import PreviewDebugChat from './components/PreviewDebugChat.vue'
 import PreviewDebugHeader from './components/PreviewDebugHeader.vue'
 
@@ -79,6 +80,7 @@ onUnmounted(() => {
         <div class="flex items-center h-16 border-b p-4 gap-4">
           <div class="text-lg text-gray-700">{{ t('appStudio.detail.title') }}</div>
           <!-- LLM模型配置 -->
+          <ResearchWorkbench :key="String(route.params.app_id)" :app-id="String(route.params.app_id)" />
           <model-config
             v-model:dialog_round="draftAppConfigForm.dialog_round"
             v-model:model_config="draftAppConfigForm.model_config"

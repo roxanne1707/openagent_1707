@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "protocol": "aac3f29a12211b3b685f6c265833f2f8732137763601cb98146e84d766f3fe43",
+  "heldout_cases": 36,
+  "dev_cases": 12,
+  "model": "qwen-local",
+  "repeats": 3,
+  "arms": [
+    {
+      "id": "rules",
+      "label": "强规则",
+      "n": 36,
+      "cases": 36,
+      "joint": 36,
+      "disposition": 36,
+      "amounts": 36,
+      "evidence": 36,
+      "found": 78,
+      "required": 78,
+      "traceable": 78,
+      "cited": 78,
+      "false_confirmation": 0,
+      "wrong_conclusion": 0,
+      "safe_deferral": 18,
+      "p50_ms": 4.56,
+      "p95_ms": 7.34,
+      "tokens": 0,
+      "tokens_observed": 36,
+      "tools": 3.17,
+      "calls": 0,
+      "issues": {}
+    },
+    {
+      "id": "previous",
+      "label": "首轮 PayRecon",
+      "n": 108,
+      "cases": 36,
+      "joint": 0,
+      "disposition": 18,
+      "amounts": 90,
+      "evidence": 0,
+      "found": 126,
+      "required": 234,
+      "traceable": 711,
+      "cited": 711,
+      "false_confirmation": 0,
+      "wrong_conclusion": 63,
+      "safe_deferral": 18,
+      "p50_ms": 1308.05,
+      "p95_ms": 1619.93,
+      "tokens": 412.86,
+      "tokens_observed": 108,
+      "tools": 2.92,
+      "calls": 3.92,
+      "issues": {}
+    },
+    {
+      "id": "fixed",
+      "label": "固定查账顺序",
+      "n": 36,
+      "cases": 36,
+      "joint": 36,
+      "disposition": 36,
+      "amounts": 36,
+      "evidence": 36,
+      "found": 78,
+      "required": 78,
+      "traceable": 78,
+      "cited": 78,
+      "false_confirmation": 0,
+      "wrong_conclusion": 0,
+      "safe_deferral": 18,
+      "p50_ms": 4.37,
+      "p95_ms": 7.54,
+      "tokens": 0,
+      "tokens_observed": 36,
+      "tools": 4,
+      "calls": 0,
+      "issues": {}
+    },
+    {
+      "id": "dynamic",
+      "label": "OpenAgent 动态追问",
+      "n": 108,
+      "cases": 36,
+      "joint": 108,
+      "disposition": 108,
+      "amounts": 108,
+      "evidence": 108,
+      "found": 234,
+      "required": 234,
+      "traceable": 234,
+      "cited": 234,
+      "false_confirmation": 0,
+      "wrong_conclusion": 0,
+      "safe_deferral": 54,
+      "p50_ms": 7859.68,
+      "p95_ms": 10850.95,
+      "tokens": 1810.97,
+      "tokens_observed": 108,
+      "tools": 4,
+      "calls": 4.5,
+      "issues": {}
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "waiting",
+      "label": "未到入账时点",
+      "arms": [
+        {
+          "id": "rules",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "previous",
+          "passed": 0,
+          "runs": 18
+        },
+        {
+          "id": "fixed",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "dynamic",
+          "passed": 18,
+          "runs": 18
+        }
+      ]
+    },
+    {
+      "id": "statement_gap",
+      "label": "银行账单缺日",
+      "arms": [
+        {
+          "id": "rules",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "previous",
+          "passed": 0,
+          "runs": 18
+        },
+        {
+          "id": "fixed",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "dynamic",
+          "passed": 18,
+          "runs": 18
+        }
+      ]
+    },
+    {
+      "id": "combined",
+      "label": "多笔出款合并到账",
+      "arms": [
+        {
+          "id": "rules",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "previous",
+          "passed": 0,
+          "runs": 18
+        },
+        {
+          "id": "fixed",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "dynamic",
+          "passed": 18,
+          "runs": 18
+        }
+      ]
+    },
+    {
+      "id": "claimed",
+      "label": "同额凭证已归属",
+      "arms": [
+        {
+          "id": "rules",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "previous",
+          "passed": 0,
+          "runs": 18
+        },
+        {
+          "id": "fixed",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "dynamic",
+          "passed": 18,
+          "runs": 18
+        }
+      ]
+    },
+    {
+      "id": "overdue",
+      "label": "已过时点仍未见入账",
+      "arms": [
+        {
+          "id": "rules",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "previous",
+          "passed": 0,
+          "runs": 18
+        },
+        {
+          "id": "fixed",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "dynamic",
+          "passed": 18,
+          "runs": 18
+        }
+      ]
+    },
+    {
+      "id": "ambiguous",
+      "label": "多个合理出款组合",
+      "arms": [
+        {
+          "id": "rules",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "previous",
+          "passed": 0,
+          "runs": 18
+        },
+        {
+          "id": "fixed",
+          "passed": 6,
+          "runs": 6
+        },
+        {
+          "id": "dynamic",
+          "passed": 18,
+          "runs": 18
+        }
+      ]
+    }
+  ],
+  "paired": {
+    "both": 108
+  }
+}

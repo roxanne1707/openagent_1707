@@ -499,6 +499,7 @@ onMounted(() => {
             :options="[
               { label: t('appStudio.abilities.datasets.retrievalStrategies.hybrid'), value: 'hybrid' },
               { label: t('appStudio.abilities.datasets.retrievalStrategies.fullText'), value: 'full_text' },
+              { label: 'BM25 + Dense (RRF)', value: 'advanced' },
               { label: t('appStudio.abilities.datasets.retrievalStrategies.semantic'), value: 'semantic' },
             ]"
           />

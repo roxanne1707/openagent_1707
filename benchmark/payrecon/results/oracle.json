@@ -1,0 +1,1571 @@
+{
+  "seed": 18203,
+  "labels": [
+    {
+      "reference": "Tba939bc825c0d0",
+      "type": "FEE_MISMATCH",
+      "expected": -343,
+      "actual": -346
+    },
+    {
+      "reference": "Te4c14548669cbd",
+      "type": "REFUND_MISMATCH",
+      "expected": -500,
+      "actual": 0
+    },
+    {
+      "reference": "T7786853c6720f3",
+      "type": "DUPLICATE_TRANSACTION",
+      "expected": 38765,
+      "actual": 77530
+    },
+    {
+      "reference": "T7c3dff27a501c0",
+      "type": "PARTIAL_CAPTURE",
+      "expected": 52469,
+      "actual": 26234
+    },
+    {
+      "reference": "Ta7d7c3fc6f1fe0",
+      "type": "AMOUNT_MISMATCH",
+      "expected": 86917,
+      "actual": 86934
+    },
+    {
+      "reference": "Pe7dd4ba1d089cb",
+      "type": "BANK_MISSING",
+      "expected": 31340,
+      "actual": null
+    },
+    {
+      "reference": "P3de019e573e0ff",
+      "type": "UNMATCHED_REFERENCE",
+      "expected": 13722,
+      "actual": null
+    },
+    {
+      "reference": "P753094b150a635",
+      "type": "PAYOUT_MISMATCH",
+      "expected": 31952,
+      "actual": 31963
+    },
+    {
+      "reference": "B4fbd16298a660d",
+      "type": "SETTLEMENT_DELAY",
+      "expected": 41356,
+      "actual": null
+    },
+    {
+      "reference": "T9e83114221199c",
+      "type": "MISSING_TRANSACTION",
+      "expected": 61528,
+      "actual": null
+    },
+    {
+      "reference": "P6c19fae3e89a5b",
+      "type": "AMBIGUOUS_MATCH",
+      "expected": 26097,
+      "actual": null
+    },
+    {
+      "reference": "L715103db8ccf9a-0",
+      "type": "FX_MISMATCH",
+      "expected": 14424,
+      "actual": 14433
+    },
+    {
+      "reference": "T731e2dcaa40033",
+      "type": "FEE_MISMATCH",
+      "expected": -1200,
+      "actual": -1203
+    },
+    {
+      "reference": "P731e2dcaa40033",
+      "type": "BANK_MISSING",
+      "expected": 58784,
+      "actual": null
+    },
+    {
+      "reference": "T22ce36677f5c5c",
+      "type": "FEE_MISMATCH",
+      "expected": -1870,
+      "actual": -1873
+    },
+    {
+      "reference": "Te4dda7de43d287",
+      "type": "REFUND_MISMATCH",
+      "expected": -500,
+      "actual": 0
+    },
+    {
+      "reference": "Tde33fac15ff1fc",
+      "type": "DUPLICATE_TRANSACTION",
+      "expected": 67842,
+      "actual": 135684
+    },
+    {
+      "reference": "T551c83b94a18c0",
+      "type": "PARTIAL_CAPTURE",
+      "expected": 14470,
+      "actual": 7235
+    },
+    {
+      "reference": "T0e6ff057cf8b5f",
+      "type": "AMOUNT_MISMATCH",
+      "expected": 12978,
+      "actual": 12995
+    },
+    {
+      "reference": "Pdec601201967e6",
+      "type": "BANK_MISSING",
+      "expected": 67075,
+      "actual": null
+    },
+    {
+      "reference": "P4791160aad9e39",
+      "type": "UNMATCHED_REFERENCE",
+      "expected": 80658,
+      "actual": null
+    },
+    {
+      "reference": "P18a1d6b6bb3f69",
+      "type": "PAYOUT_MISMATCH",
+      "expected": 25194,
+      "actual": 25205
+    },
+    {
+      "reference": "B5efa927606d968",
+      "type": "SETTLEMENT_DELAY",
+      "expected": 77697,
+      "actual": null
+    },
+    {
+      "reference": "Te9c4afbb4a9bf5",
+      "type": "MISSING_TRANSACTION",
+      "expected": 48929,
+      "actual": null
+    },
+    {
+      "reference": "Pb1875b49580b06",
+      "type": "AMBIGUOUS_MATCH",
+      "expected": 15975,
+      "actual": null
+    },
+    {
+      "reference": "L5a1314d9f8430b-0",
+      "type": "FX_MISMATCH",
+      "expected": 23416,
+      "actual": 23425
+    },
+    {
+      "reference": "T6545f00750fe7e",
+      "type": "FEE_MISMATCH",
+      "expected": -140,
+      "actual": -143
+    },
+    {
+      "reference": "P6545f00750fe7e",
+      "type": "BANK_MISSING",
+      "expected": 9203,
+      "actual": null
+    },
+    {
+      "reference": "Tee0abec56d98af",
+      "type": "FEE_MISMATCH",
+      "expected": -932,
+      "actual": -935
+    },
+    {
+      "reference": "T0c13647a1da9bb",
+      "type": "REFUND_MISMATCH",
+      "expected": -500,
+      "actual": 0
+    },
+    {
+      "reference": "Te491eb0da6613a",
+      "type": "DUPLICATE_TRANSACTION",
+      "expected": 64320,
+      "actual": 128640
+    },
+    {
+      "reference": "T13910d00149486",
+      "type": "PARTIAL_CAPTURE",
+      "expected": 4364,
+      "actual": 2182
+    },
+    {
+      "reference": "T47e86d2843c6e8",
+      "type": "AMOUNT_MISMATCH",
+      "expected": 64948,
+      "actual": 64965
+    },
+    {
+      "reference": "P4a9a82e9e62282",
+      "type": "BANK_MISSING",
+      "expected": 31375,
+      "actual": null
+    },
+    {
+      "reference": "P43abe694c30c3e",
+      "type": "UNMATCHED_REFERENCE",
+      "expected": 92694,
+      "actual": null
+    },
+    {
+      "reference": "Pf63b248b706ff2",
+      "type": "PAYOUT_MISMATCH",
+      "expected": 56096,
+      "actual": 56107
+    },
+    {
+      "reference": "Bc3b632f21043df",
+      "type": "SETTLEMENT_DELAY",
+      "expected": 11167,
+      "actual": null
+    },
+    {
+      "reference": "T83f5ee9e8bda67",
+      "type": "MISSING_TRANSACTION",
+      "expected": 79134,
+      "actual": null
+    },
+    {
+      "reference": "P604bc54aefb025",
+      "type": "AMBIGUOUS_MATCH",
+      "expected": 32854,
+      "actual": null
+    },
+    {
+      "reference": "L9ee7e96340c589-0",
+      "type": "FX_MISMATCH",
+      "expected": 59458,
+      "actual": 59467
+    },
+    {
+      "reference": "Ta2ec964ac9cb0e",
+      "type": "FEE_MISMATCH",
+      "expected": -467,
+      "actual": -470
+    },
+    {
+      "reference": "Pa2ec964ac9cb0e",
+      "type": "BANK_MISSING",
+      "expected": 22869,
+      "actual": null
+    },
+    {
+      "reference": "T61827a24adc817",
+      "type": "FEE_MISMATCH",
+      "expected": -1339,
+      "actual": -1342
+    },
+    {
+      "reference": "Tc033471660d264",
+      "type": "REFUND_MISMATCH",
+      "expected": -500,
+      "actual": 0
+    },
+    {
+      "reference": "T50c1c82b3e0bc2",
+      "type": "DUPLICATE_TRANSACTION",
+      "expected": 17596,
+      "actual": 35192
+    },
+    {
+      "reference": "T026f45ee436d82",
+      "type": "PARTIAL_CAPTURE",
+      "expected": 62875,
+      "actual": 31437
+    },
+    {
+      "reference": "T253cff50001ae2",
+      "type": "AMOUNT_MISMATCH",
+      "expected": 39480,
+      "actual": 39497
+    },
+    {
+      "reference": "P1b3c3dd74dbcc9",
+      "type": "BANK_MISSING",
+      "expected": 3226,
+      "actual": null
+    },
+    {
+      "reference": "Peff4868462b168",
+      "type": "UNMATCHED_REFERENCE",
+      "expected": 87707,
+      "actual": null
+    },
+    {
+      "reference": "Pae0f4777200638",
+      "type": "PAYOUT_MISMATCH",
+      "expected": 60343,
+      "actual": 60354
+    },
+    {
+      "reference": "B68df86a34ae817",
+      "type": "SETTLEMENT_DELAY",
+      "expected": 37065,
+      "actual": null
+    },
+    {
+      "reference": "T58cf29ce30f6fd",
+      "type": "MISSING_TRANSACTION",
+      "expected": 27811,
+      "actual": null
+    },
+    {
+      "reference": "P08bd00ad209186",
+      "type": "AMBIGUOUS_MATCH",
+      "expected": 4027,
+      "actual": null
+    },
+    {
+      "reference": "L02ba4b66eea069-0",
+      "type": "FX_MISMATCH",
+      "expected": 117920,
+      "actual": 117929
+    },
+    {
+      "reference": "Ta55ad5adf14b34",
+      "type": "FEE_MISMATCH",
+      "expected": -1417,
+      "actual": -1420
+    },
+    {
+      "reference": "Pa55ad5adf14b34",
+      "type": "BANK_MISSING",
+      "expected": 93034,
+      "actual": null
+    },
+    {
+      "reference": "T4857bbd8b9458e",
+      "type": "FEE_MISMATCH",
+      "expected": -390,
+      "actual": -393
+    },
+    {
+      "reference": "Tb5aeb5aa82ee75",
+      "type": "REFUND_MISMATCH",
+      "expected": -500,
+      "actual": 0
+    },
+    {
+      "reference": "Td0eabbfcc812f7",
+      "type": "DUPLICATE_TRANSACTION",
+      "expected": 86924,
+      "actual": 173848
+    },
+    {
+      "reference": "T41fcc17c5925f7",
+      "type": "PARTIAL_CAPTURE",
+      "expected": 56788,
+      "actual": 28394
+    },
+    {
+      "reference": "T9cfc9b22c2b7cb",
+      "type": "AMOUNT_MISMATCH",
+      "expected": 32286,
+      "actual": 32303
+    },
+    {
+      "reference": "P3bfaa9890f8b9a",
+      "type": "BANK_MISSING",
+      "expected": 29558,
+      "actual": null
+    },
+    {
+      "reference": "P7c2d5cce9002fb",
+      "type": "UNMATCHED_REFERENCE",
+      "expected": 7760,
+      "actual": null
+    },
+    {
+      "reference": "P3ed4328f73a98b",
+      "type": "PAYOUT_MISMATCH",
+      "expected": 84013,
+      "actual": 84024
+    },
+    {
+      "reference": "Bac79ad207279c1",
+      "type": "SETTLEMENT_DELAY",
+      "expected": 92388,
+      "actual": null
+    },
+    {
+      "reference": "T47ebbd8e2a3bcd",
+      "type": "MISSING_TRANSACTION",
+      "expected": 66043,
+      "actual": null
+    },
+    {
+      "reference": "P3ef33d1ea69274",
+      "type": "AMBIGUOUS_MATCH",
+      "expected": 67026,
+      "actual": null
+    },
+    {
+      "reference": "Lfe97636886e462-0",
+      "type": "FX_MISMATCH",
+      "expected": 94294,
+      "actual": 94303
+    },
+    {
+      "reference": "Tcc53baf075bb49",
+      "type": "FEE_MISMATCH",
+      "expected": -720,
+      "actual": -723
+    },
+    {
+      "reference": "Pcc53baf075bb49",
+      "type": "BANK_MISSING",
+      "expected": 35280,
+      "actual": null
+    },
+    {
+      "reference": "Te5baafb45cfdd4",
+      "type": "FEE_MISMATCH",
+      "expected": -1677,
+      "actual": -1680
+    },
+    {
+      "reference": "T2ea8fe1dfbd690",
+      "type": "REFUND_MISMATCH",
+      "expected": -500,
+      "actual": 0
+    },
+    {
+      "reference": "T7fe0d17aa22a9d",
+      "type": "DUPLICATE_TRANSACTION",
+      "expected": 48909,
+      "actual": 97818
+    },
+    {
+      "reference": "T3d956ae9f33ab3",
+      "type": "PARTIAL_CAPTURE",
+      "expected": 75103,
+      "actual": 37551
+    },
+    {
+      "reference": "Tef7f506f833fca",
+      "type": "AMOUNT_MISMATCH",
+      "expected": 11546,
+      "actual": 11563
+    },
+    {
+      "reference": "P55cf69dca87844",
+      "type": "BANK_MISSING",
+      "expected": 89421,
+      "actual": null
+    },
+    {
+      "reference": "P67de2e4f6e3c41",
+      "type": "UNMATCHED_REFERENCE",
+      "expected": 38888,
+      "actual": null
+    },
+    {
+      "reference": "Pa04455de1e7d98",
+      "type": "PAYOUT_MISMATCH",
+      "expected": 73406,
+      "actual": 73417
+    },
+    {
+      "reference": "B66435d04b74b1b",
+      "type": "SETTLEMENT_DELAY",
+      "expected": 62570,
+      "actual": null
+    },
+    {
+      "reference": "Tf0bf95e056f004",
+      "type": "MISSING_TRANSACTION",
+      "expected": 85625,
+      "actual": null
+    },
+    {
+      "reference": "P5a839e93822898",
+      "type": "AMBIGUOUS_MATCH",
+      "expected": 2568,
+      "actual": null
+    },
+    {
+      "reference": "L2d7166e19ff67f-0",
+      "type": "FX_MISMATCH",
+      "expected": 169954,
+      "actual": 169963
+    },
+    {
+      "reference": "Tfafbb3775d4c29",
+      "type": "FEE_MISMATCH",
+      "expected": -556,
+      "actual": -559
+    },
+    {
+      "reference": "Pfafbb3775d4c29",
+      "type": "BANK_MISSING",
+      "expected": 36532,
+      "actual": null
+    },
+    {
+      "reference": "Tc1f05e5992e36f",
+      "type": "FEE_MISMATCH",
+      "expected": -345,
+      "actual": -348
+    },
+    {
+      "reference": "Ta806046767dcf4",
+      "type": "REFUND_MISMATCH",
+      "expected": -500,
+      "actual": 0
+    },
+    {
+      "reference": "Te941cff48a6b25",
+      "type": "DUPLICATE_TRANSACTION",
+      "expected": 65824,
+      "actual": 131648
+    },
+    {
+      "reference": "T0bea4c14252bb8",
+      "type": "PARTIAL_CAPTURE",
+      "expected": 34408,
+      "actual": 17204
+    },
+    {
+      "reference": "T7b1cad4dd09b60",
+      "type": "AMOUNT_MISMATCH",
+      "expected": 47075,
+      "actual": 47092
+    },
+    {
+      "reference": "Pbfc51810d76dcf",
+      "type": "BANK_MISSING",
+      "expected": 89901,
+      "actual": null
+    },
+    {
+      "reference": "P21fb899262ceda",
+      "type": "UNMATCHED_REFERENCE",
+      "expected": 22001,
+      "actual": null
+    },
+    {
+      "reference": "P66365a2787a672",
+      "type": "PAYOUT_MISMATCH",
+      "expected": 15894,
+      "actual": 15905
+    },
+    {
+      "reference": "Bdf7b5494dcf6c6",
+      "type": "SETTLEMENT_DELAY",
+      "expected": 58749,
+      "actual": null
+    },
+    {
+      "reference": "T7c2303410fd7f3",
+      "type": "MISSING_TRANSACTION",
+      "expected": 47530,
+      "actual": null
+    },
+    {
+      "reference": "P971d6c188232f8",
+      "type": "AMBIGUOUS_MATCH",
+      "expected": 54538,
+      "actual": null
+    },
+    {
+      "reference": "Lcc97cd055f8a69-0",
+      "type": "FX_MISMATCH",
+      "expected": 175890,
+      "actual": 175899
+    },
+    {
+      "reference": "T4671e34f85375e",
+      "type": "FEE_MISMATCH",
+      "expected": -194,
+      "actual": -197
+    },
+    {
+      "reference": "P4671e34f85375e",
+      "type": "BANK_MISSING",
+      "expected": 9507,
+      "actual": null
+    },
+    {
+      "reference": "Td452a46492eeab",
+      "type": "FEE_MISMATCH",
+      "expected": -1182,
+      "actual": -1185
+    },
+    {
+      "reference": "T118232fbd22f42",
+      "type": "REFUND_MISMATCH",
+      "expected": -500,
+      "actual": 0
+    },
+    {
+      "reference": "Te2ecb98aaf1c68",
+      "type": "DUPLICATE_TRANSACTION",
+      "expected": 56433,
+      "actual": 112866
+    },
+    {
+      "reference": "T04d756bfd6c1ba",
+      "type": "PARTIAL_CAPTURE",
+      "expected": 21847,
+      "actual": 10923
+    },
+    {
+      "reference": "Tcf205b63aefb18",
+      "type": "AMOUNT_MISMATCH",
+      "expected": 47631,
+      "actual": 47648
+    },
+    {
+      "reference": "P233fb2435d0d96",
+      "type": "BANK_MISSING",
+      "expected": 75322,
+      "actual": null
+    },
+    {
+      "reference": "P7babfbfe9893a4",
+      "type": "UNMATCHED_REFERENCE",
+      "expected": 71255,
+      "actual": null
+    },
+    {
+      "reference": "Pefbc78821fb1cf",
+      "type": "PAYOUT_MISMATCH",
+      "expected": 20459,
+      "actual": 20470
+    },
+    {
+      "reference": "Bf24dd9bbe55784",
+      "type": "SETTLEMENT_DELAY",
+      "expected": 90713,
+      "actual": null
+    },
+    {
+      "reference": "Td0868eddd1dbb4",
+      "type": "MISSING_TRANSACTION",
+      "expected": 49885,
+      "actual": null
+    },
+    {
+      "reference": "Pbc9afdc6279d30",
+      "type": "AMBIGUOUS_MATCH",
+      "expected": 57879,
+      "actual": null
+    },
+    {
+      "reference": "L903afef2b50463-0",
+      "type": "FX_MISMATCH",
+      "expected": 152916,
+      "actual": 152925
+    },
+    {
+      "reference": "Tfed83bd61969da",
+      "type": "FEE_MISMATCH",
+      "expected": -546,
+      "actual": -549
+    },
+    {
+      "reference": "Pfed83bd61969da",
+      "type": "BANK_MISSING",
+      "expected": 35831,
+      "actual": null
+    },
+    {
+      "reference": "Tf1b837d23fb397",
+      "type": "FEE_MISMATCH",
+      "expected": -287,
+      "actual": -290
+    },
+    {
+      "reference": "Ta68fdbcce6a0a2",
+      "type": "REFUND_MISMATCH",
+      "expected": -500,
+      "actual": 0
+    },
+    {
+      "reference": "T7fe69ff5bf636d",
+      "type": "DUPLICATE_TRANSACTION",
+      "expected": 94340,
+      "actual": 188680
+    },
+    {
+      "reference": "Tf7bdcec17f5be7",
+      "type": "PARTIAL_CAPTURE",
+      "expected": 33669,
+      "actual": 16834
+    },
+    {
+      "reference": "Tca27ab8e25d602",
+      "type": "AMOUNT_MISMATCH",
+      "expected": 93430,
+      "actual": 93447
+    },
+    {
+      "reference": "Pb621f7fa6e6bf4",
+      "type": "BANK_MISSING",
+      "expected": 68408,
+      "actual": null
+    },
+    {
+      "reference": "P014eb87c910fd4",
+      "type": "UNMATCHED_REFERENCE",
+      "expected": 29517,
+      "actual": null
+    },
+    {
+      "reference": "P47ff69c95bf753",
+      "type": "PAYOUT_MISMATCH",
+      "expected": 35254,
+      "actual": 35265
+    },
+    {
+      "reference": "B4e219511cf050d",
+      "type": "SETTLEMENT_DELAY",
+      "expected": 83358,
+      "actual": null
+    },
+    {
+      "reference": "T99bbe74e065ea9",
+      "type": "MISSING_TRANSACTION",
+      "expected": 53003,
+      "actual": null
+    },
+    {
+      "reference": "P162b65f4aa25df",
+      "type": "AMBIGUOUS_MATCH",
+      "expected": 20235,
+      "actual": null
+    },
+    {
+      "reference": "Lcff71b255c6347-0",
+      "type": "FX_MISMATCH",
+      "expected": 31182,
+      "actual": 31191
+    },
+    {
+      "reference": "T73e14c7ea8977a",
+      "type": "FEE_MISMATCH",
+      "expected": -66,
+      "actual": -69
+    },
+    {
+      "reference": "P73e14c7ea8977a",
+      "type": "BANK_MISSING",
+      "expected": 3218,
+      "actual": null
+    },
+    {
+      "reference": "T96eb475d97b8c4",
+      "type": "FEE_MISMATCH",
+      "expected": -1889,
+      "actual": -1892
+    },
+    {
+      "reference": "Tfe22fd6eb9aee9",
+      "type": "REFUND_MISMATCH",
+      "expected": -500,
+      "actual": 0
+    },
+    {
+      "reference": "T0a126f18cf8ffe",
+      "type": "DUPLICATE_TRANSACTION",
+      "expected": 25720,
+      "actual": 51440
+    },
+    {
+      "reference": "Ta5639f7575ff92",
+      "type": "PARTIAL_CAPTURE",
+      "expected": 2077,
+      "actual": 1038
+    },
+    {
+      "reference": "Tc112b7eb61ed6b",
+      "type": "AMOUNT_MISMATCH",
+      "expected": 32256,
+      "actual": 32273
+    },
+    {
+      "reference": "Pde49bc5bd73294",
+      "type": "BANK_MISSING",
+      "expected": 9935,
+      "actual": null
+    },
+    {
+      "reference": "P1aa87b8b8d4ec3",
+      "type": "UNMATCHED_REFERENCE",
+      "expected": 4517,
+      "actual": null
+    },
+    {
+      "reference": "Pe12edaeda6df92",
+      "type": "PAYOUT_MISMATCH",
+      "expected": 50276,
+      "actual": 50287
+    },
+    {
+      "reference": "B99376072ea7f09",
+      "type": "SETTLEMENT_DELAY",
+      "expected": 18733,
+      "actual": null
+    },
+    {
+      "reference": "Ted5b593120af91",
+      "type": "MISSING_TRANSACTION",
+      "expected": 18838,
+      "actual": null
+    },
+    {
+      "reference": "P1b74156ca61408",
+      "type": "AMBIGUOUS_MATCH",
+      "expected": 51772,
+      "actual": null
+    },
+    {
+      "reference": "Lff417663210b34-0",
+      "type": "FX_MISMATCH",
+      "expected": 64338,
+      "actual": 64347
+    },
+    {
+      "reference": "T81d7c89bb70862",
+      "type": "FEE_MISMATCH",
+      "expected": -1136,
+      "actual": -1139
+    },
+    {
+      "reference": "P81d7c89bb70862",
+      "type": "BANK_MISSING",
+      "expected": 74595,
+      "actual": null
+    }
+  ],
+  "expected_links": [
+    [
+      "T7a5e776cb8d3b1",
+      "L7a5e776cb8d3b1-0"
+    ],
+    [
+      "Tedd0401aee8c97",
+      "Ledd0401aee8c97-0"
+    ],
+    [
+      "Tedd0401aee8c97",
+      "Ledd0401aee8c97-1"
+    ],
+    [
+      "Tafb49afc0c1de8",
+      "Lafb49afc0c1de8-0"
+    ],
+    [
+      "Tba939bc825c0d0",
+      "Lba939bc825c0d0-0"
+    ],
+    [
+      "Te4c14548669cbd",
+      "Le4c14548669cbd-0"
+    ],
+    [
+      "T7786853c6720f3",
+      "L7786853c6720f3-0"
+    ],
+    [
+      "T7786853c6720f3",
+      "L7786853c6720f3-1"
+    ],
+    [
+      "T7c3dff27a501c0",
+      "L7c3dff27a501c0-0"
+    ],
+    [
+      "Ta7d7c3fc6f1fe0",
+      "La7d7c3fc6f1fe0-0"
+    ],
+    [
+      "Te7dd4ba1d089cb",
+      "Le7dd4ba1d089cb-0"
+    ],
+    [
+      "T3de019e573e0ff",
+      "L3de019e573e0ff-0"
+    ],
+    [
+      "T753094b150a635",
+      "L753094b150a635-0"
+    ],
+    [
+      "T4fbd16298a660d",
+      "L4fbd16298a660d-0"
+    ],
+    [
+      "T6c19fae3e89a5b",
+      "L6c19fae3e89a5b-0"
+    ],
+    [
+      "T715103db8ccf9a",
+      "L715103db8ccf9a-0"
+    ],
+    [
+      "T731e2dcaa40033",
+      "L731e2dcaa40033-0"
+    ],
+    [
+      "Ta4c9fa33dc95f7",
+      "La4c9fa33dc95f7-0"
+    ],
+    [
+      "Tf86f793a3794e9",
+      "Lf86f793a3794e9-0"
+    ],
+    [
+      "Tf86f793a3794e9",
+      "Lf86f793a3794e9-1"
+    ],
+    [
+      "Tcf944f006ba65a",
+      "Lcf944f006ba65a-0"
+    ],
+    [
+      "T22ce36677f5c5c",
+      "L22ce36677f5c5c-0"
+    ],
+    [
+      "Te4dda7de43d287",
+      "Le4dda7de43d287-0"
+    ],
+    [
+      "Tde33fac15ff1fc",
+      "Lde33fac15ff1fc-0"
+    ],
+    [
+      "Tde33fac15ff1fc",
+      "Lde33fac15ff1fc-1"
+    ],
+    [
+      "T551c83b94a18c0",
+      "L551c83b94a18c0-0"
+    ],
+    [
+      "T0e6ff057cf8b5f",
+      "L0e6ff057cf8b5f-0"
+    ],
+    [
+      "Tdec601201967e6",
+      "Ldec601201967e6-0"
+    ],
+    [
+      "T4791160aad9e39",
+      "L4791160aad9e39-0"
+    ],
+    [
+      "T18a1d6b6bb3f69",
+      "L18a1d6b6bb3f69-0"
+    ],
+    [
+      "T5efa927606d968",
+      "L5efa927606d968-0"
+    ],
+    [
+      "Tb1875b49580b06",
+      "Lb1875b49580b06-0"
+    ],
+    [
+      "T5a1314d9f8430b",
+      "L5a1314d9f8430b-0"
+    ],
+    [
+      "T6545f00750fe7e",
+      "L6545f00750fe7e-0"
+    ],
+    [
+      "T2179905b1738f5",
+      "L2179905b1738f5-0"
+    ],
+    [
+      "Tbd9232f93826d7",
+      "Lbd9232f93826d7-0"
+    ],
+    [
+      "Tbd9232f93826d7",
+      "Lbd9232f93826d7-1"
+    ],
+    [
+      "T417dbd0253710f",
+      "L417dbd0253710f-0"
+    ],
+    [
+      "Tee0abec56d98af",
+      "Lee0abec56d98af-0"
+    ],
+    [
+      "T0c13647a1da9bb",
+      "L0c13647a1da9bb-0"
+    ],
+    [
+      "Te491eb0da6613a",
+      "Le491eb0da6613a-0"
+    ],
+    [
+      "Te491eb0da6613a",
+      "Le491eb0da6613a-1"
+    ],
+    [
+      "T13910d00149486",
+      "L13910d00149486-0"
+    ],
+    [
+      "T47e86d2843c6e8",
+      "L47e86d2843c6e8-0"
+    ],
+    [
+      "T4a9a82e9e62282",
+      "L4a9a82e9e62282-0"
+    ],
+    [
+      "T43abe694c30c3e",
+      "L43abe694c30c3e-0"
+    ],
+    [
+      "Tf63b248b706ff2",
+      "Lf63b248b706ff2-0"
+    ],
+    [
+      "Tc3b632f21043df",
+      "Lc3b632f21043df-0"
+    ],
+    [
+      "T604bc54aefb025",
+      "L604bc54aefb025-0"
+    ],
+    [
+      "T9ee7e96340c589",
+      "L9ee7e96340c589-0"
+    ],
+    [
+      "Ta2ec964ac9cb0e",
+      "La2ec964ac9cb0e-0"
+    ],
+    [
+      "T32bff310cdbc05",
+      "L32bff310cdbc05-0"
+    ],
+    [
+      "T6f5b59aa726537",
+      "L6f5b59aa726537-0"
+    ],
+    [
+      "T6f5b59aa726537",
+      "L6f5b59aa726537-1"
+    ],
+    [
+      "T0cf54454de9a40",
+      "L0cf54454de9a40-0"
+    ],
+    [
+      "T61827a24adc817",
+      "L61827a24adc817-0"
+    ],
+    [
+      "Tc033471660d264",
+      "Lc033471660d264-0"
+    ],
+    [
+      "T50c1c82b3e0bc2",
+      "L50c1c82b3e0bc2-0"
+    ],
+    [
+      "T50c1c82b3e0bc2",
+      "L50c1c82b3e0bc2-1"
+    ],
+    [
+      "T026f45ee436d82",
+      "L026f45ee436d82-0"
+    ],
+    [
+      "T253cff50001ae2",
+      "L253cff50001ae2-0"
+    ],
+    [
+      "T1b3c3dd74dbcc9",
+      "L1b3c3dd74dbcc9-0"
+    ],
+    [
+      "Teff4868462b168",
+      "Leff4868462b168-0"
+    ],
+    [
+      "Tae0f4777200638",
+      "Lae0f4777200638-0"
+    ],
+    [
+      "T68df86a34ae817",
+      "L68df86a34ae817-0"
+    ],
+    [
+      "T08bd00ad209186",
+      "L08bd00ad209186-0"
+    ],
+    [
+      "T02ba4b66eea069",
+      "L02ba4b66eea069-0"
+    ],
+    [
+      "Ta55ad5adf14b34",
+      "La55ad5adf14b34-0"
+    ],
+    [
+      "T6d065f93e922c7",
+      "L6d065f93e922c7-0"
+    ],
+    [
+      "T719028c8e20695",
+      "L719028c8e20695-0"
+    ],
+    [
+      "T719028c8e20695",
+      "L719028c8e20695-1"
+    ],
+    [
+      "T93b5c0ad56d939",
+      "L93b5c0ad56d939-0"
+    ],
+    [
+      "T4857bbd8b9458e",
+      "L4857bbd8b9458e-0"
+    ],
+    [
+      "Tb5aeb5aa82ee75",
+      "Lb5aeb5aa82ee75-0"
+    ],
+    [
+      "Td0eabbfcc812f7",
+      "Ld0eabbfcc812f7-0"
+    ],
+    [
+      "Td0eabbfcc812f7",
+      "Ld0eabbfcc812f7-1"
+    ],
+    [
+      "T41fcc17c5925f7",
+      "L41fcc17c5925f7-0"
+    ],
+    [
+      "T9cfc9b22c2b7cb",
+      "L9cfc9b22c2b7cb-0"
+    ],
+    [
+      "T3bfaa9890f8b9a",
+      "L3bfaa9890f8b9a-0"
+    ],
+    [
+      "T7c2d5cce9002fb",
+      "L7c2d5cce9002fb-0"
+    ],
+    [
+      "T3ed4328f73a98b",
+      "L3ed4328f73a98b-0"
+    ],
+    [
+      "Tac79ad207279c1",
+      "Lac79ad207279c1-0"
+    ],
+    [
+      "T3ef33d1ea69274",
+      "L3ef33d1ea69274-0"
+    ],
+    [
+      "Tfe97636886e462",
+      "Lfe97636886e462-0"
+    ],
+    [
+      "Tcc53baf075bb49",
+      "Lcc53baf075bb49-0"
+    ],
+    [
+      "T36b806a5e67572",
+      "L36b806a5e67572-0"
+    ],
+    [
+      "T7aab7cba9caa58",
+      "L7aab7cba9caa58-0"
+    ],
+    [
+      "T7aab7cba9caa58",
+      "L7aab7cba9caa58-1"
+    ],
+    [
+      "T5919a3bf845b53",
+      "L5919a3bf845b53-0"
+    ],
+    [
+      "Te5baafb45cfdd4",
+      "Le5baafb45cfdd4-0"
+    ],
+    [
+      "T2ea8fe1dfbd690",
+      "L2ea8fe1dfbd690-0"
+    ],
+    [
+      "T7fe0d17aa22a9d",
+      "L7fe0d17aa22a9d-0"
+    ],
+    [
+      "T7fe0d17aa22a9d",
+      "L7fe0d17aa22a9d-1"
+    ],
+    [
+      "T3d956ae9f33ab3",
+      "L3d956ae9f33ab3-0"
+    ],
+    [
+      "Tef7f506f833fca",
+      "Lef7f506f833fca-0"
+    ],
+    [
+      "T55cf69dca87844",
+      "L55cf69dca87844-0"
+    ],
+    [
+      "T67de2e4f6e3c41",
+      "L67de2e4f6e3c41-0"
+    ],
+    [
+      "Ta04455de1e7d98",
+      "La04455de1e7d98-0"
+    ],
+    [
+      "T66435d04b74b1b",
+      "L66435d04b74b1b-0"
+    ],
+    [
+      "T5a839e93822898",
+      "L5a839e93822898-0"
+    ],
+    [
+      "T2d7166e19ff67f",
+      "L2d7166e19ff67f-0"
+    ],
+    [
+      "Tfafbb3775d4c29",
+      "Lfafbb3775d4c29-0"
+    ],
+    [
+      "Tc57d1c4ccd7507",
+      "Lc57d1c4ccd7507-0"
+    ],
+    [
+      "Tde97887105d4bd",
+      "Lde97887105d4bd-0"
+    ],
+    [
+      "Tde97887105d4bd",
+      "Lde97887105d4bd-1"
+    ],
+    [
+      "T451495d0631dbf",
+      "L451495d0631dbf-0"
+    ],
+    [
+      "Tc1f05e5992e36f",
+      "Lc1f05e5992e36f-0"
+    ],
+    [
+      "Ta806046767dcf4",
+      "La806046767dcf4-0"
+    ],
+    [
+      "Te941cff48a6b25",
+      "Le941cff48a6b25-0"
+    ],
+    [
+      "Te941cff48a6b25",
+      "Le941cff48a6b25-1"
+    ],
+    [
+      "T0bea4c14252bb8",
+      "L0bea4c14252bb8-0"
+    ],
+    [
+      "T7b1cad4dd09b60",
+      "L7b1cad4dd09b60-0"
+    ],
+    [
+      "Tbfc51810d76dcf",
+      "Lbfc51810d76dcf-0"
+    ],
+    [
+      "T21fb899262ceda",
+      "L21fb899262ceda-0"
+    ],
+    [
+      "T66365a2787a672",
+      "L66365a2787a672-0"
+    ],
+    [
+      "Tdf7b5494dcf6c6",
+      "Ldf7b5494dcf6c6-0"
+    ],
+    [
+      "T971d6c188232f8",
+      "L971d6c188232f8-0"
+    ],
+    [
+      "Tcc97cd055f8a69",
+      "Lcc97cd055f8a69-0"
+    ],
+    [
+      "T4671e34f85375e",
+      "L4671e34f85375e-0"
+    ],
+    [
+      "T86ba4e9996d63c",
+      "L86ba4e9996d63c-0"
+    ],
+    [
+      "Tff71d12f56eb20",
+      "Lff71d12f56eb20-0"
+    ],
+    [
+      "Tff71d12f56eb20",
+      "Lff71d12f56eb20-1"
+    ],
+    [
+      "T32dd9c5b973018",
+      "L32dd9c5b973018-0"
+    ],
+    [
+      "Td452a46492eeab",
+      "Ld452a46492eeab-0"
+    ],
+    [
+      "T118232fbd22f42",
+      "L118232fbd22f42-0"
+    ],
+    [
+      "Te2ecb98aaf1c68",
+      "Le2ecb98aaf1c68-0"
+    ],
+    [
+      "Te2ecb98aaf1c68",
+      "Le2ecb98aaf1c68-1"
+    ],
+    [
+      "T04d756bfd6c1ba",
+      "L04d756bfd6c1ba-0"
+    ],
+    [
+      "Tcf205b63aefb18",
+      "Lcf205b63aefb18-0"
+    ],
+    [
+      "T233fb2435d0d96",
+      "L233fb2435d0d96-0"
+    ],
+    [
+      "T7babfbfe9893a4",
+      "L7babfbfe9893a4-0"
+    ],
+    [
+      "Tefbc78821fb1cf",
+      "Lefbc78821fb1cf-0"
+    ],
+    [
+      "Tf24dd9bbe55784",
+      "Lf24dd9bbe55784-0"
+    ],
+    [
+      "Tbc9afdc6279d30",
+      "Lbc9afdc6279d30-0"
+    ],
+    [
+      "T903afef2b50463",
+      "L903afef2b50463-0"
+    ],
+    [
+      "Tfed83bd61969da",
+      "Lfed83bd61969da-0"
+    ],
+    [
+      "T032ad30edc0f61",
+      "L032ad30edc0f61-0"
+    ],
+    [
+      "T4639ef43f6808f",
+      "L4639ef43f6808f-0"
+    ],
+    [
+      "T4639ef43f6808f",
+      "L4639ef43f6808f-1"
+    ],
+    [
+      "Te91071cf83adf1",
+      "Le91071cf83adf1-0"
+    ],
+    [
+      "Tf1b837d23fb397",
+      "Lf1b837d23fb397-0"
+    ],
+    [
+      "Ta68fdbcce6a0a2",
+      "La68fdbcce6a0a2-0"
+    ],
+    [
+      "T7fe69ff5bf636d",
+      "L7fe69ff5bf636d-0"
+    ],
+    [
+      "T7fe69ff5bf636d",
+      "L7fe69ff5bf636d-1"
+    ],
+    [
+      "Tf7bdcec17f5be7",
+      "Lf7bdcec17f5be7-0"
+    ],
+    [
+      "Tca27ab8e25d602",
+      "Lca27ab8e25d602-0"
+    ],
+    [
+      "Tb621f7fa6e6bf4",
+      "Lb621f7fa6e6bf4-0"
+    ],
+    [
+      "T014eb87c910fd4",
+      "L014eb87c910fd4-0"
+    ],
+    [
+      "T47ff69c95bf753",
+      "L47ff69c95bf753-0"
+    ],
+    [
+      "T4e219511cf050d",
+      "L4e219511cf050d-0"
+    ],
+    [
+      "T162b65f4aa25df",
+      "L162b65f4aa25df-0"
+    ],
+    [
+      "Tcff71b255c6347",
+      "Lcff71b255c6347-0"
+    ],
+    [
+      "T73e14c7ea8977a",
+      "L73e14c7ea8977a-0"
+    ],
+    [
+      "T32348a0c9b9b0a",
+      "L32348a0c9b9b0a-0"
+    ],
+    [
+      "T3526690ff82708",
+      "L3526690ff82708-0"
+    ],
+    [
+      "T3526690ff82708",
+      "L3526690ff82708-1"
+    ],
+    [
+      "Tdcccadeb9cd6a2",
+      "Ldcccadeb9cd6a2-0"
+    ],
+    [
+      "T96eb475d97b8c4",
+      "L96eb475d97b8c4-0"
+    ],
+    [
+      "Tfe22fd6eb9aee9",
+      "Lfe22fd6eb9aee9-0"
+    ],
+    [
+      "T0a126f18cf8ffe",
+      "L0a126f18cf8ffe-0"
+    ],
+    [
+      "T0a126f18cf8ffe",
+      "L0a126f18cf8ffe-1"
+    ],
+    [
+      "Ta5639f7575ff92",
+      "La5639f7575ff92-0"
+    ],
+    [
+      "Tc112b7eb61ed6b",
+      "Lc112b7eb61ed6b-0"
+    ],
+    [
+      "Tde49bc5bd73294",
+      "Lde49bc5bd73294-0"
+    ],
+    [
+      "T1aa87b8b8d4ec3",
+      "L1aa87b8b8d4ec3-0"
+    ],
+    [
+      "Te12edaeda6df92",
+      "Le12edaeda6df92-0"
+    ],
+    [
+      "T99376072ea7f09",
+      "L99376072ea7f09-0"
+    ],
+    [
+      "T1b74156ca61408",
+      "L1b74156ca61408-0"
+    ],
+    [
+      "Tff417663210b34",
+      "Lff417663210b34-0"
+    ],
+    [
+      "T81d7c89bb70862",
+      "L81d7c89bb70862-0"
+    ]
+  ],
+  "scope": [
+    {
+      "source": "merchant",
+      "channel": "JadePay",
+      "currency": "USD",
+      "from": "2026-06-01",
+      "to": "2026-06-10"
+    },
+    {
+      "source": "merchant",
+      "channel": "CedarPay",
+      "currency": "USD",
+      "from": "2026-06-01",
+      "to": "2026-06-10"
+    },
+    {
+      "source": "channel",
+      "channel": "JadePay",
+      "currency": "USD",
+      "from": "2026-06-01",
+      "to": "2026-06-10"
+    },
+    {
+      "source": "channel",
+      "channel": "CedarPay",
+      "currency": "USD",
+      "from": "2026-06-01",
+      "to": "2026-06-10"
+    },
+    {
+      "source": "bank",
+      "channel": "JadePay",
+      "currency": "USD",
+      "from": "2026-06-01",
+      "to": "2026-06-10"
+    },
+    {
+      "source": "bank",
+      "channel": "CedarPay",
+      "currency": "USD",
+      "from": "2026-06-01",
+      "to": "2026-06-10"
+    }
+  ]
+}

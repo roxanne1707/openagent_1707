@@ -1816,30 +1816,29 @@ class AppService(BaseService):
         runtime_flask_app = current_app._get_current_object() if has_app_context() else None
 
         def save_agent_thoughts():
-            self.conversation_service.save_agent_thoughts(
-                account_id=account.id,
-                app_id=app_id,
-                app_config=draft_app_config,
-                conversation_id=debug_conversation.id,
-                message_id=message.id,
-                agent_thoughts=list(agent_thoughts.values()),
-            )
+            from internal.service.conversation_service import use_auxiliary_llm
+            local = (draft_app_config.get("model_config") or {}).get("model") == "qwen-local"
+            with use_auxiliary_llm(llm if local else None):
+                self.conversation_service.save_agent_thoughts(
+                    account_id=account.id, app_id=app_id, app_config=draft_app_config,
+                    conversation_id=debug_conversation.id, message_id=message.id,
+                    agent_thoughts=list(agent_thoughts.values()),
+                )
 
-        stream = self._stream_agent_events(
-            app_id=app_id,
-            account=account,
-            draft_app_config=draft_app_config,
-            llm=llm,
-            query=req.query.data,
-            image_urls=req.image_urls.data,
-            history=history,
-            long_term_memory=debug_conversation.summary,
-            conversation_id=str(debug_conversation.id),
-            message_id=str(message.id),
-            agent_thoughts=agent_thoughts,
-            enable_deep_thinking=bool(req.enable_deep_thinking.data),
-            flask_app=runtime_flask_app,
-        )
+        from internal.core.research.engine import complex_question
+        if (req.enable_deep_thinking.data and draft_app_config.get("datasets")
+                and not req.image_urls.data and complex_question(req.query.data)):
+            from internal.service.research_service import stream_studio
+            stream = stream_studio(self, app_id, account, req.query.data, debug_conversation.id,
+                                   message.id, agent_thoughts)
+        else:
+            stream = self._stream_agent_events(
+                app_id=app_id, account=account, draft_app_config=draft_app_config, llm=llm,
+                query=req.query.data, image_urls=req.image_urls.data, history=history,
+                long_term_memory=debug_conversation.summary, conversation_id=str(debug_conversation.id),
+                message_id=str(message.id), agent_thoughts=agent_thoughts,
+                enable_deep_thinking=bool(req.enable_deep_thinking.data), flask_app=runtime_flask_app,
+            )
         try:
             yield from stream
         except GeneratorExit:
@@ -2397,7 +2396,7 @@ class AppService(BaseService):
             if set(retrieval_config.keys()) != {"retrieval_strategy", "k", "score"}:
                 raise ValidateErrorException("检索配置格式错误")
             # 9.3 校验检索策略是否正确
-            if retrieval_config["retrieval_strategy"] not in ["semantic", "full_text", "hybrid"]:
+            if retrieval_config["retrieval_strategy"] not in ["semantic", "full_text", "hybrid", "advanced"]:
                 raise ValidateErrorException("检测策略格式错误")
             # 9.4 校验最大召回数量
             if (

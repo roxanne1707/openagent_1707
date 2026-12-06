@@ -1,0 +1,48 @@
+{
+  "revision": "8cf65de21434a480cb3a499e3c39246c9e8b744a",
+  "bytes_per_table": 16384,
+  "sha256": {
+    "ledger": "8dd84730fb8e8e92cd00263b3705f3e168de5091b79d3c563f61bf38ec0af006",
+    "settlement_lines": "40302712cb7ddadc1f683eaefa6afc3ea02e5a3d1392213d42eb7357c773de1c",
+    "payouts": "c7df457bff2ace94970d39f7020c7f54bed9da6a0aa013b4da1dea362bb59cb5",
+    "bank_statements": "0afcca9a061f8064acf90a83e700dad9e687af8259b466d77f74703cbd329e0d",
+    "truth_ledger_processor": "2b2f21e90bfda8b579e15bbfcae7ad0b03b3391f7516c6ba726edc2ec0adecb9",
+    "truth_line_payout": "7e9eca2f8d3f4cfcf43f1f05acebe5b7668a0f6f0b1314a8c89d5fbba4658bab",
+    "truth_payout_bank": "dcc290d424b4ba6985770e87ccd87bd134bb2926dd449d6d01b1978f6e817111",
+    "labels_ledger": "fe61894457ec1a2ffef272d80e99a7fdea7974d9a4268946e4a10a82c81a9dc1"
+  },
+  "complete_rows": {
+    "ledger": 114,
+    "settlement_lines": 133,
+    "payouts": 187,
+    "bank_statements": 146,
+    "truth_ledger_processor": 476,
+    "truth_line_payout": 681,
+    "truth_payout_bank": 711,
+    "labels_ledger": 502
+  },
+  "merchants": 40,
+  "excluded": {
+    "bank_unassigned": 39
+  },
+  "intersection": {
+    "payment": {
+      "observed_gold": 14,
+      "recovered": 14,
+      "predicted": 14,
+      "outside_observed_gold": 0
+    },
+    "line": {
+      "observed_gold": 133,
+      "recovered": 133,
+      "predicted": 133,
+      "outside_observed_gold": 0
+    },
+    "bank": {
+      "observed_gold": 107,
+      "recovered": 107,
+      "predicted": 107,
+      "outside_observed_gold": 0
+    }
+  }
+}

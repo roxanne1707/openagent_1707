@@ -19,6 +19,7 @@ type RequestBody = BodyInit | Record<string, unknown> | null
 
 type FetchOptionType = Omit<RequestInit, 'body' | 'headers'> & {
   params?: RequestParams
+  timeoutMs?: number
   headers?: HeadersInit
   body?: RequestBody
 }
@@ -213,7 +214,8 @@ const resolveCredentialContext = (): {
 
 // 4.封装基础的fetch请求
 const baseFetch = async <T>(url: string, fetchOptions: FetchOptionType): Promise<T> => {
-  const options = buildRequestOptions(fetchOptions)
+  const { timeoutMs = TIME_OUT, ...fetchConfig } = fetchOptions
+  const options = buildRequestOptions(fetchConfig)
   const { credential, clearCredential } = resolveCredentialContext()
   const accessToken = getCredentialAccessToken(credential)
 
@@ -234,7 +236,7 @@ const baseFetch = async <T>(url: string, fetchOptions: FetchOptionType): Promise
   const timeoutId = globalThis.setTimeout(() => {
     isTimeoutAbort = true
     controller.abort()
-  }, TIME_OUT)
+  }, timeoutMs)
 
   const abortListener = () => controller.abort()
   if (externalSignal) {

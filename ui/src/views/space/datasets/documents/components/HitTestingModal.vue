@@ -298,6 +298,7 @@ watch(
             :options="[
               { label: t('space.datasets.documents.hitTesting.strategies.hybrid'), value: 'hybrid' },
               { label: t('space.datasets.documents.hitTesting.strategies.full_text'), value: 'full_text' },
+              { label: 'BM25 + Dense (RRF)', value: 'advanced' },
               { label: t('space.datasets.documents.hitTesting.strategies.semantic'), value: 'semantic' },
             ]"
           />

@@ -1,0 +1,742 @@
+{
+  "specialized": "37 passed, 5 warnings in 8.60s",
+  "backend": "11 failed, 2764 passed, 24 skipped, 15 warnings, 3 errors in 40.26s",
+  "new_failure_ids": [],
+  "removed_failure_ids": [],
+  "build": "✓ built in 42.99s",
+  "postgres": {
+    "messages_verified": 3,
+    "conversation_count": 2,
+    "same_case_history_messages": 2
+  },
+  "live": {
+    "session": "d4823e54840c417bb6516a4115febb00",
+    "case_id": "ae683194c93840d5b360c691d2cdd91c",
+    "gap_case_id": "b98aff0925e44596929f94489cb5e843",
+    "merge": {
+      "attempts": 1,
+      "can_retry": false,
+      "created_at": "2026-12-05T13:57:53.275333+00:00",
+      "id": "0fe579f6d3ba49c7b9891c9a658edc2d",
+      "issue": null,
+      "question": "这笔出款有没有可能和另一笔合并到账？",
+      "result": {
+        "answer": "找到 1 条银行入账候选。\n候选 PR-P2-BANK-7K3。出款合计 USD 1,000.00，银行入账 USD 1,000.00，差额 USD 0.00。 金额和出款关联一致，等待人工确认。\n已查银行账期 2026-06-07 至 2026-06-10。该范围已由快照声明覆盖。",
+        "candidates": [
+          {
+            "actual": 100000,
+            "bank_reference": "PR-P2-BANK-7K3",
+            "currency": "USD",
+            "difference": 0,
+            "display": {
+              "actual": "USD 1,000.00",
+              "difference": "USD 0.00",
+              "expected": "USD 1,000.00"
+            },
+            "eligible_for_review": true,
+            "expected": 100000,
+            "link_basis": "shared_settlement_batch",
+            "ownership_conflict": false,
+            "payout_ids": [
+              "PR-P2-PAYOUT-A",
+              "PR-P2-PAYOUT-B"
+            ],
+            "truncated": false
+          }
+        ],
+        "history_messages": 0,
+        "incomplete": false,
+        "issue": null,
+        "model": "qwen-local",
+        "seconds": 6.774,
+        "tool_count": 5,
+        "usage": {
+          "input": 1915,
+          "output": 105,
+          "total": 2020
+        }
+      },
+      "reviews": {},
+      "snapshot": "af7e7835f6a2481f90aaa4fa6f95fbe8",
+      "state": "COMPLETE",
+      "steps": [
+        {
+          "bank_reference": "",
+          "evidence": [
+            {
+              "amount_text": "USD 1,000.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "ee90b80588a4fecd7e8861bd3ef3590a2b97a71489484f4794fa4a191a539430",
+              "id": "T:0fe579f6d3ba49c7b9891c9a658edc2d:1:1:E1",
+              "kind": "deposit",
+              "minor": 100000,
+              "record": "PR-P2-BANK-7K3",
+              "reference": "",
+              "row": 2,
+              "source_system": "bank",
+              "time": "2026-06-08T14:00:00+08:00"
+            }
+          ],
+          "facts": {
+            "candidates": [
+              {
+                "bank_reference": "PR-P2-BANK-7K3",
+                "batch": "PR-P2-0610",
+                "currency": "USD",
+                "date": "2026-06-08",
+                "minor": 100000
+              }
+            ],
+            "from": "2026-06-07T01:00:00+00:00",
+            "to": "2026-06-10T04:52:00+00:00",
+            "truncated": false
+          },
+          "title": "查找银行入账候选",
+          "tool": "find_bank_candidates"
+        },
+        {
+          "bank_reference": "PR-P2-BANK-7K3",
+          "evidence": [
+            {
+              "amount_text": "USD 1,000.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "ee90b80588a4fecd7e8861bd3ef3590a2b97a71489484f4794fa4a191a539430",
+              "id": "T:0fe579f6d3ba49c7b9891c9a658edc2d:1:2:E1",
+              "kind": "deposit",
+              "minor": 100000,
+              "record": "PR-P2-BANK-7K3",
+              "reference": "",
+              "row": 2,
+              "source_system": "bank",
+              "time": "2026-06-08T14:00:00+08:00"
+            },
+            {
+              "amount_text": "USD 400.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "637bb8285359e457ab569c437a322e5bfac52ce533ef7ea057381f82f0bb5248",
+              "id": "T:0fe579f6d3ba49c7b9891c9a658edc2d:1:2:E2",
+              "kind": "payout",
+              "minor": 40000,
+              "record": "PR-P2-PAYOUT-A",
+              "reference": "",
+              "row": 2,
+              "source_system": "channel",
+              "time": "2026-06-07T09:00:00+08:00"
+            },
+            {
+              "amount_text": "USD 600.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "637bb8285359e457ab569c437a322e5bfac52ce533ef7ea057381f82f0bb5248",
+              "id": "T:0fe579f6d3ba49c7b9891c9a658edc2d:1:2:E3",
+              "kind": "payout",
+              "minor": 60000,
+              "record": "PR-P2-PAYOUT-B",
+              "reference": "",
+              "row": 3,
+              "source_system": "channel",
+              "time": "2026-06-07T09:15:00+08:00"
+            }
+          ],
+          "facts": {
+            "anchor_in_group": true,
+            "bank_reference": "PR-P2-BANK-7K3",
+            "groups": [
+              [
+                {
+                  "batch": "PR-P2-0610",
+                  "currency": "USD",
+                  "kind": "payout",
+                  "minor": 40000,
+                  "record": "PR-P2-PAYOUT-A",
+                  "reference": "",
+                  "time": "2026-06-07T09:00:00+08:00"
+                },
+                {
+                  "batch": "PR-P2-0610",
+                  "currency": "USD",
+                  "kind": "payout",
+                  "minor": 60000,
+                  "record": "PR-P2-PAYOUT-B",
+                  "reference": "",
+                  "time": "2026-06-07T09:15:00+08:00"
+                }
+              ]
+            ],
+            "link_basis": "shared_settlement_batch",
+            "truncated": false
+          },
+          "title": "查询相关出款",
+          "tool": "lookup_payout_group"
+        },
+        {
+          "bank_reference": "PR-P2-BANK-7K3",
+          "evidence": [
+            {
+              "amount_text": "USD 1,000.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "ee90b80588a4fecd7e8861bd3ef3590a2b97a71489484f4794fa4a191a539430",
+              "id": "T:0fe579f6d3ba49c7b9891c9a658edc2d:1:3:E1",
+              "kind": "deposit",
+              "minor": 100000,
+              "record": "PR-P2-BANK-7K3",
+              "reference": "",
+              "row": 2,
+              "source_system": "bank",
+              "time": "2026-06-08T14:00:00+08:00"
+            }
+          ],
+          "facts": {
+            "bank_reference": "PR-P2-BANK-7K3",
+            "human_claims": {
+              "deposit/PR-P2-BANK-7K3": [
+                "PR-P2-BANK-7K3",
+                [
+                  "PR-P2-PAYOUT-A",
+                  "PR-P2-PAYOUT-B"
+                ]
+              ],
+              "payout/PR-P2-PAYOUT-A": [
+                "PR-P2-BANK-7K3",
+                [
+                  "PR-P2-PAYOUT-A",
+                  "PR-P2-PAYOUT-B"
+                ]
+              ],
+              "payout/PR-P2-PAYOUT-B": [
+                "PR-P2-BANK-7K3",
+                [
+                  "PR-P2-PAYOUT-A",
+                  "PR-P2-PAYOUT-B"
+                ]
+              ]
+            },
+            "links": [],
+            "truncated": false
+          },
+          "title": "核对凭证归属",
+          "tool": "check_match_ownership"
+        },
+        {
+          "bank_reference": "PR-P2-BANK-7K3",
+          "evidence": [
+            {
+              "amount_text": "USD 1,000.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "ee90b80588a4fecd7e8861bd3ef3590a2b97a71489484f4794fa4a191a539430",
+              "id": "T:0fe579f6d3ba49c7b9891c9a658edc2d:1:4:E1",
+              "kind": "deposit",
+              "minor": 100000,
+              "record": "PR-P2-BANK-7K3",
+              "reference": "",
+              "row": 2,
+              "source_system": "bank",
+              "time": "2026-06-08T14:00:00+08:00"
+            }
+          ],
+          "facts": {
+            "actual": 100000,
+            "bank_reference": "PR-P2-BANK-7K3",
+            "currency": "USD",
+            "difference": 0,
+            "eligible_for_review": true,
+            "expected": 100000,
+            "link_basis": "shared_settlement_batch",
+            "ownership_conflict": false,
+            "payout_ids": [
+              "PR-P2-PAYOUT-A",
+              "PR-P2-PAYOUT-B"
+            ],
+            "truncated": false
+          },
+          "title": "复算出款与入账",
+          "tool": "recalculate_settlement"
+        },
+        {
+          "bank_reference": "",
+          "evidence": [
+            {
+              "amount_text": "USD 400.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "637bb8285359e457ab569c437a322e5bfac52ce533ef7ea057381f82f0bb5248",
+              "id": "T:0fe579f6d3ba49c7b9891c9a658edc2d:1:5:E1",
+              "kind": "payout",
+              "minor": 40000,
+              "record": "PR-P2-PAYOUT-A",
+              "reference": "",
+              "row": 2,
+              "source_system": "channel",
+              "time": "2026-06-07T09:00:00+08:00"
+            }
+          ],
+          "facts": {
+            "covered": [
+              {
+                "channel": "JadePay",
+                "currency": "USD",
+                "from": "2026-06-07",
+                "source": "bank",
+                "to": "2026-06-10"
+              }
+            ],
+            "file_bound": true,
+            "missing": [],
+            "observed_at": "2026-06-10T04:52:00.000Z",
+            "scope": {
+              "channel": "JadePay",
+              "currency": "USD",
+              "from": "2026-06-07",
+              "source": "bank",
+              "to": "2026-06-10"
+            }
+          },
+          "title": "核对银行账单覆盖",
+          "tool": "check_statement_coverage"
+        }
+      ]
+    },
+    "followup": {
+      "attempts": 1,
+      "can_retry": false,
+      "created_at": "2026-12-05T13:58:31.648922+00:00",
+      "id": "f5c0d857292f4aa98522ae0430e8fd1a",
+      "issue": null,
+      "question": "还是这笔出款，刚才查了哪几天的银行账单？请核对账单覆盖。",
+      "result": {
+        "answer": "已查银行账期 2026-06-07 至 2026-06-10。该范围已由快照声明覆盖。\n找到 1 条银行入账候选。\n候选 PR-P2-BANK-7K3。出款合计 USD 1,000.00，银行入账 USD 1,000.00，差额 USD 0.00。 金额和出款关联一致，等待人工确认。",
+        "candidates": [
+          {
+            "actual": 100000,
+            "bank_reference": "PR-P2-BANK-7K3",
+            "currency": "USD",
+            "difference": 0,
+            "display": {
+              "actual": "USD 1,000.00",
+              "difference": "USD 0.00",
+              "expected": "USD 1,000.00"
+            },
+            "eligible_for_review": true,
+            "expected": 100000,
+            "link_basis": "shared_settlement_batch",
+            "ownership_conflict": false,
+            "payout_ids": [
+              "PR-P2-PAYOUT-A",
+              "PR-P2-PAYOUT-B"
+            ],
+            "truncated": false
+          }
+        ],
+        "history_messages": 2,
+        "incomplete": false,
+        "issue": null,
+        "model": "qwen-local",
+        "seconds": 12.363,
+        "tool_count": 5,
+        "usage": {
+          "input": 2848,
+          "output": 155,
+          "total": 3003
+        }
+      },
+      "reviews": {},
+      "snapshot": "af7e7835f6a2481f90aaa4fa6f95fbe8",
+      "state": "COMPLETE",
+      "steps": [
+        {
+          "bank_reference": "PR-P2-BANK-7K3",
+          "evidence": [
+            {
+              "amount_text": "USD 1,000.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "ee90b80588a4fecd7e8861bd3ef3590a2b97a71489484f4794fa4a191a539430",
+              "id": "T:f5c0d857292f4aa98522ae0430e8fd1a:1:1:E1",
+              "kind": "deposit",
+              "minor": 100000,
+              "record": "PR-P2-BANK-7K3",
+              "reference": "",
+              "row": 2,
+              "source_system": "bank",
+              "time": "2026-06-08T14:00:00+08:00"
+            },
+            {
+              "amount_text": "USD 400.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "637bb8285359e457ab569c437a322e5bfac52ce533ef7ea057381f82f0bb5248",
+              "id": "T:f5c0d857292f4aa98522ae0430e8fd1a:1:1:E2",
+              "kind": "payout",
+              "minor": 40000,
+              "record": "PR-P2-PAYOUT-A",
+              "reference": "",
+              "row": 2,
+              "source_system": "channel",
+              "time": "2026-06-07T09:00:00+08:00"
+            },
+            {
+              "amount_text": "USD 600.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "637bb8285359e457ab569c437a322e5bfac52ce533ef7ea057381f82f0bb5248",
+              "id": "T:f5c0d857292f4aa98522ae0430e8fd1a:1:1:E3",
+              "kind": "payout",
+              "minor": 60000,
+              "record": "PR-P2-PAYOUT-B",
+              "reference": "",
+              "row": 3,
+              "source_system": "channel",
+              "time": "2026-06-07T09:15:00+08:00"
+            }
+          ],
+          "facts": {
+            "anchor_in_group": true,
+            "bank_reference": "PR-P2-BANK-7K3",
+            "groups": [
+              [
+                {
+                  "batch": "PR-P2-0610",
+                  "currency": "USD",
+                  "kind": "payout",
+                  "minor": 40000,
+                  "record": "PR-P2-PAYOUT-A",
+                  "reference": "",
+                  "time": "2026-06-07T09:00:00+08:00"
+                },
+                {
+                  "batch": "PR-P2-0610",
+                  "currency": "USD",
+                  "kind": "payout",
+                  "minor": 60000,
+                  "record": "PR-P2-PAYOUT-B",
+                  "reference": "",
+                  "time": "2026-06-07T09:15:00+08:00"
+                }
+              ]
+            ],
+            "link_basis": "shared_settlement_batch",
+            "truncated": false
+          },
+          "title": "查询相关出款",
+          "tool": "lookup_payout_group"
+        },
+        {
+          "bank_reference": "",
+          "evidence": [
+            {
+              "amount_text": "USD 400.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "637bb8285359e457ab569c437a322e5bfac52ce533ef7ea057381f82f0bb5248",
+              "id": "T:f5c0d857292f4aa98522ae0430e8fd1a:1:2:E1",
+              "kind": "payout",
+              "minor": 40000,
+              "record": "PR-P2-PAYOUT-A",
+              "reference": "",
+              "row": 2,
+              "source_system": "channel",
+              "time": "2026-06-07T09:00:00+08:00"
+            }
+          ],
+          "facts": {
+            "covered": [
+              {
+                "channel": "JadePay",
+                "currency": "USD",
+                "from": "2026-06-07",
+                "source": "bank",
+                "to": "2026-06-10"
+              }
+            ],
+            "file_bound": true,
+            "missing": [],
+            "observed_at": "2026-06-10T04:52:00.000Z",
+            "scope": {
+              "channel": "JadePay",
+              "currency": "USD",
+              "from": "2026-06-07",
+              "source": "bank",
+              "to": "2026-06-10"
+            }
+          },
+          "title": "核对银行账单覆盖",
+          "tool": "check_statement_coverage"
+        },
+        {
+          "bank_reference": "PR-P2-BANK-7K3",
+          "evidence": [
+            {
+              "amount_text": "USD 1,000.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "ee90b80588a4fecd7e8861bd3ef3590a2b97a71489484f4794fa4a191a539430",
+              "id": "T:f5c0d857292f4aa98522ae0430e8fd1a:1:3:E1",
+              "kind": "deposit",
+              "minor": 100000,
+              "record": "PR-P2-BANK-7K3",
+              "reference": "",
+              "row": 2,
+              "source_system": "bank",
+              "time": "2026-06-08T14:00:00+08:00"
+            }
+          ],
+          "facts": {
+            "bank_reference": "PR-P2-BANK-7K3",
+            "human_claims": {
+              "deposit/PR-P2-BANK-7K3": [
+                "PR-P2-BANK-7K3",
+                [
+                  "PR-P2-PAYOUT-A",
+                  "PR-P2-PAYOUT-B"
+                ]
+              ],
+              "payout/PR-P2-PAYOUT-A": [
+                "PR-P2-BANK-7K3",
+                [
+                  "PR-P2-PAYOUT-A",
+                  "PR-P2-PAYOUT-B"
+                ]
+              ],
+              "payout/PR-P2-PAYOUT-B": [
+                "PR-P2-BANK-7K3",
+                [
+                  "PR-P2-PAYOUT-A",
+                  "PR-P2-PAYOUT-B"
+                ]
+              ]
+            },
+            "links": [],
+            "truncated": false
+          },
+          "title": "核对凭证归属",
+          "tool": "check_match_ownership"
+        },
+        {
+          "bank_reference": "",
+          "evidence": [
+            {
+              "amount_text": "USD 1,000.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "ee90b80588a4fecd7e8861bd3ef3590a2b97a71489484f4794fa4a191a539430",
+              "id": "T:f5c0d857292f4aa98522ae0430e8fd1a:1:4:E1",
+              "kind": "deposit",
+              "minor": 100000,
+              "record": "PR-P2-BANK-7K3",
+              "reference": "",
+              "row": 2,
+              "source_system": "bank",
+              "time": "2026-06-08T14:00:00+08:00"
+            }
+          ],
+          "facts": {
+            "candidates": [
+              {
+                "bank_reference": "PR-P2-BANK-7K3",
+                "batch": "PR-P2-0610",
+                "currency": "USD",
+                "date": "2026-06-08",
+                "minor": 100000
+              }
+            ],
+            "from": "2026-06-07T01:00:00+00:00",
+            "to": "2026-06-10T04:52:00+00:00",
+            "truncated": false
+          },
+          "title": "查找银行入账候选",
+          "tool": "find_bank_candidates"
+        },
+        {
+          "bank_reference": "PR-P2-BANK-7K3",
+          "evidence": [
+            {
+              "amount_text": "USD 1,000.00",
+              "batch": "PR-P2-0610",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "ee90b80588a4fecd7e8861bd3ef3590a2b97a71489484f4794fa4a191a539430",
+              "id": "T:f5c0d857292f4aa98522ae0430e8fd1a:1:5:E1",
+              "kind": "deposit",
+              "minor": 100000,
+              "record": "PR-P2-BANK-7K3",
+              "reference": "",
+              "row": 2,
+              "source_system": "bank",
+              "time": "2026-06-08T14:00:00+08:00"
+            }
+          ],
+          "facts": {
+            "actual": 100000,
+            "bank_reference": "PR-P2-BANK-7K3",
+            "currency": "USD",
+            "difference": 0,
+            "eligible_for_review": true,
+            "expected": 100000,
+            "link_basis": "shared_settlement_batch",
+            "ownership_conflict": false,
+            "payout_ids": [
+              "PR-P2-PAYOUT-A",
+              "PR-P2-PAYOUT-B"
+            ],
+            "truncated": false
+          },
+          "title": "复算出款与入账",
+          "tool": "recalculate_settlement"
+        }
+      ]
+    },
+    "gap": {
+      "attempts": 1,
+      "can_retry": false,
+      "created_at": "2026-12-05T13:58:50.919625+00:00",
+      "id": "677032c619e44bf1a101d5e4dc8d0336",
+      "issue": null,
+      "question": "这笔出款没有银行入账。银行账单具体漏了哪天？",
+      "result": {
+        "answer": "在本次查询窗口内没有找到符合筛选条件的入账候选。\n已查银行账期 2026-06-07 至 2026-06-10。请补传银行账单 2026-06-08。\n当前工单应计 USD 400.00，实记 未取得，差额 未取得。",
+        "candidates": [],
+        "history_messages": 0,
+        "incomplete": false,
+        "issue": null,
+        "model": "qwen-local",
+        "seconds": 5.797,
+        "tool_count": 3,
+        "usage": {
+          "input": 1556,
+          "output": 59,
+          "total": 1615
+        }
+      },
+      "reviews": {},
+      "snapshot": "732a0fad75b8465fb04e20282eefa0df",
+      "state": "COMPLETE",
+      "steps": [
+        {
+          "bank_reference": "",
+          "evidence": [],
+          "facts": {
+            "candidates": [],
+            "from": "2026-06-07T01:00:00+00:00",
+            "to": "2026-06-10T04:55:00+00:00",
+            "truncated": false
+          },
+          "title": "查找银行入账候选",
+          "tool": "find_bank_candidates"
+        },
+        {
+          "bank_reference": "",
+          "evidence": [
+            {
+              "amount_text": "USD 400.00",
+              "batch": "",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "69ff0f2fa2e54c8b307da502ec56c7e6c80343745573ae4a82d8380ae73f2c9e",
+              "id": "T:677032c619e44bf1a101d5e4dc8d0336:1:2:E1",
+              "kind": "payout",
+              "minor": 40000,
+              "record": "PR-WD-LATE",
+              "reference": "",
+              "row": 2,
+              "source_system": "channel",
+              "time": "2026-06-07T09:00:00+08:00"
+            }
+          ],
+          "facts": {
+            "covered": [
+              {
+                "channel": "JadePay",
+                "currency": "USD",
+                "from": "2026-06-07",
+                "source": "bank",
+                "to": "2026-06-07"
+              },
+              {
+                "channel": "JadePay",
+                "currency": "USD",
+                "from": "2026-06-09",
+                "source": "bank",
+                "to": "2026-06-10"
+              }
+            ],
+            "file_bound": true,
+            "missing": [
+              {
+                "channel": "JadePay",
+                "currency": "USD",
+                "from": "2026-06-08",
+                "source": "bank",
+                "to": "2026-06-08"
+              }
+            ],
+            "observed_at": "2026-06-10T04:55:00.000Z",
+            "scope": {
+              "channel": "JadePay",
+              "currency": "USD",
+              "from": "2026-06-07",
+              "source": "bank",
+              "to": "2026-06-10"
+            }
+          },
+          "title": "核对银行账单覆盖",
+          "tool": "check_statement_coverage"
+        },
+        {
+          "bank_reference": "",
+          "evidence": [
+            {
+              "amount_text": "USD 400.00",
+              "batch": "",
+              "currency": "USD",
+              "evidence_type": "original_record",
+              "file": "69ff0f2fa2e54c8b307da502ec56c7e6c80343745573ae4a82d8380ae73f2c9e",
+              "id": "T:677032c619e44bf1a101d5e4dc8d0336:1:3:E1",
+              "kind": "payout",
+              "minor": 40000,
+              "record": "PR-WD-LATE",
+              "reference": "",
+              "row": 2,
+              "source_system": "channel",
+              "time": "2026-06-07T09:00:00+08:00"
+            }
+          ],
+          "facts": {
+            "actual": null,
+            "basis": "case_snapshot",
+            "currency": "USD",
+            "difference": null,
+            "expected": 40000
+          },
+          "title": "复算出款与入账",
+          "tool": "recalculate_settlement"
+        }
+      ]
+    },
+    "browser": {
+      "refresh_evidence": true,
+      "human_close": true,
+      "viewport": [
+        1440,
+        390
+      ]
+    }
+  }
+}

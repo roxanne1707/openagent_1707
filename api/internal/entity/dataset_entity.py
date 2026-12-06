@@ -54,6 +54,7 @@ class RetrievalStrategy(str, Enum):
     FULL_TEXT = "full_text"
     SEMANTIC = "semantic"
     HYBRID = "hybrid"
+    ADVANCED = "advanced"
 
 class RetrievalSource(str, Enum):
     """检索来源"""

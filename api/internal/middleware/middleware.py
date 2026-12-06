@@ -30,7 +30,7 @@ class Middleware:
         g.current_access_token_payload = None
 
         # 1.单独位llmops路由蓝图创建请求加载器
-        if request.blueprint == "llmops":
+        if request.blueprint in {"llmops", "payrecon"}:
             # 2.校验获取access_token
             access_token = self._validate_credential(request)
 

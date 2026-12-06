@@ -1,0 +1,59 @@
+{
+  "revision": "0f453c02d5268d60517a16608f438dd13400b60b",
+  "local_worktree": {
+    "payrecon_ui_sha256": "61e304c493eb0f67c706180ce5b441a06103faa84ec4b8e3fcf44dbf47b5ae32"
+  },
+  "specialized": "30 passed, 5 warnings in 8.06s",
+  "backend": "11 failed, 2764 passed, 24 skipped, 15 warnings, 3 errors in 37.42s",
+  "failures": [
+    "ERROR test/internal/service/test_public_app_service.py::TestPublicAppService::test_get_public_apps_with_page_should_return_basic_fields_and_fork_status",
+    "ERROR test/internal/service/test_public_workflow_service.py::TestPublicWorkflowService::test_get_public_workflow_detail_should_return_detail_and_fork_status",
+    "ERROR test/internal/service/test_public_workflow_service.py::TestPublicWorkflowService::test_get_public_workflows_with_page_should_return_basic_fields_and_fork_status",
+    "FAILED test/internal/core/agent/test_deep_thinking_agent.py::TestBaiduCfcSandboxBackend::test_create_sandbox_bypasses_upstream_validation_for_baidu_cfc",
+    "FAILED test/internal/core/agent/test_deep_thinking_agent.py::TestBaiduCfcSandboxBackend::test_create_sandbox_keeps_upstream_validation_for_e2b_keys",
+    "FAILED test/internal/core/agent/test_deep_thinking_agent.py::TestBaiduCfcSandboxBackend::test_create_sandbox_without_template_keeps_legacy_behavior",
+    "FAILED test/internal/core/workflow/test_nodes_runtime.py::TestCodeNode::test_code_node_import_should_allow_missing_sandbox_url",
+    "FAILED test/internal/extension/test_extension_modules.py::test_logging_extension_should_cover_debug_dev_and_prod_branches[True-production-False-10-2-True]",
+    "FAILED test/internal/server/test_api_entrypoint.py::test_api_entrypoint_should_default_to_single_gunicorn_worker_for_socketio_compatibility",
+    "FAILED test/internal/server/test_api_entrypoint.py::test_api_entrypoint_should_force_single_gunicorn_worker_when_gthread_is_explicitly_scaled_out",
+    "FAILED test/internal/server/test_http_bootstrap.py::test_app_module_main_should_invoke_http_run",
+    "FAILED test/internal/server/test_nginx_entrypoint.py::test_nginx_entrypoint_should_generate_socketio_proxy_in_https_mode",
+    "FAILED test/internal/server/test_nginx_entrypoint.py::test_nginx_entrypoint_should_generate_socketio_proxy_with_upgrade_headers_in_http_mode",
+    "FAILED test/internal/service/test_analysis_service.py::TestAnalysisService::test_calculate_trend_by_messages_should_maintain_utc_x_axis_under_local_timezone"
+  ],
+  "new_failure_ids": [],
+  "removed_failure_ids": [],
+  "baseline_http": {
+    "GET /payrecon/board": [
+      "cases",
+      "distribution",
+      "files",
+      "runs"
+    ],
+    "GET /payrecon/cases/<key>": [
+      "audit",
+      "detail",
+      "human_review",
+      "id",
+      "report",
+      "run",
+      "state",
+      "version"
+    ],
+    "GET /payrecon/cases/<key>/evidence/<evidence_id>": [
+      "columns",
+      "name",
+      "row",
+      "sha256",
+      "values"
+    ]
+  },
+  "round1_artifacts_sha256": {
+    "business.json": "68751ace9533fe8e0df656493bc6cdd97814bba63c73f53e60c50ba35e3e4927",
+    "agent.json": "b0c7a1c57d33f00ab5f7a21538a533eb74f56efe165070a922367d40d8772068",
+    "original.json": "f157ac13ac1390d15d37b68c55c677f240e0ca9643fed5cce1163e1868a57a7b",
+    "rule.json": "348e27208f6465cd5e3381f1921fdb4445df33ca67c580a8b88f29bce77c116c",
+    "offline-cases.json": "6b8b9d01ba4d169f9d20b9ed3bd8809bb781e58a2cc1aca4283f2da49ec17492",
+    "recbench.json": "3009266b702fca335b9d3228ed04190c8b4ed170f9602a0b46e1c83314f7dc16"
+  }
+}

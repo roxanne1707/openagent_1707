@@ -401,6 +401,7 @@ onMounted(() => {
           :options="[
             { label: t('workflowEditor.datasetRetrieval.strategyHybrid'), value: 'hybrid' },
             { label: t('workflowEditor.datasetRetrieval.strategyFullText'), value: 'full_text' },
+              { label: 'BM25 + Dense (RRF)', value: 'advanced' },
             { label: t('workflowEditor.datasetRetrieval.strategySemantic'), value: 'semantic' },
           ]"
         />

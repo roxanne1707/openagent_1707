@@ -14,6 +14,8 @@ const router = createRouter({
           path: '',
           redirect: 'home',
         },
+        { path: 'payrecon/benchmark', name: 'payrecon-benchmark', component: () => import('@/views/pages/PayReconBenchmark.vue') },
+        { path: 'payrecon', name: 'payrecon', component: () => import('@/views/pages/PayRecon.vue') },
         {
           path: 'home',
           name: 'pages-home',

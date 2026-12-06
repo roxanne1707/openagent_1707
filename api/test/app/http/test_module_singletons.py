@@ -7,6 +7,7 @@ from internal.service.public_agent_registry_service import PublicAgentRegistrySe
 
 
 def _build_injector_with_stubbed_infra(monkeypatch):
+    monkeypatch.delenv("OPENAGENT_MINILM_DIR", raising=False)
     fake_vector_store = object()
     fake_store = object()
     fake_embeddings_client = object()

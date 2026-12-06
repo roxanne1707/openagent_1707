@@ -1,0 +1,26 @@
+model: qwen-local
+label: Qwen2.5 1.5B Instruct（本机 CPU）
+model_type: chat
+features:
+- tool_call
+context_window: 8192
+max_output_tokens: 1024
+attributes:
+  model: qwen-local
+  base_url: http://127.0.0.1:8091/v1
+  api_key: local-only
+  max_retries: 0
+parameters:
+- name: temperature
+  use_template: temperature
+  default: 0
+- name: max_tokens
+  use_template: max_tokens
+  default: 512
+metadata:
+  pricing:
+    input: 0
+    output: 0
+    unit: 0.001
+    currency: RMB
+

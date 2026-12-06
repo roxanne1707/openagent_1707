@@ -49,6 +49,8 @@ class TestRouterFullMatrix:
             '/apps/<uuid:app_id>/conversations/delete-debug-conversation': {'POST'},
             '/apps/<uuid:app_id>/conversations/messages': {'GET'},
             '/apps/<uuid:app_id>/conversations/tasks/<uuid:task_id>/stop': {'POST'},
+            '/apps/<uuid:app_id>/research': {'POST'},
+            '/apps/<uuid:app_id>/research/memory': {'GET', 'POST'},
             '/apps/<uuid:app_id>/copy': {'POST'},
             '/apps/<uuid:app_id>/delete': {'POST'},
             '/apps/<uuid:app_id>/draft-app-config': {'GET', 'POST'},
@@ -145,6 +147,22 @@ class TestRouterFullMatrix:
             '/openapi/api-keys/<uuid:api_key_id>/delete': {'POST'},
             '/openapi/api-keys/<uuid:api_key_id>/is-active': {'POST'},
             '/openapi/chat': {'POST'},
+            '/payrecon/cases/<key>/evidence/<evidence_id>': {'GET'},
+            '/payrecon/board': {'GET'},
+            '/payrecon/cases/<key>': {'GET'},
+            '/payrecon/imports/preview': {'POST'},
+            '/payrecon/workday': {'GET'},
+            '/payrecon/cases/<key>/conversation': {'GET'},
+            '/payrecon/cases/<key>/conversation/turns': {'POST'},
+            '/payrecon/cases/<key>/conversation/turns/<turn_id>/retry': {'POST'},
+            '/payrecon/cases/<key>/conversation/candidates/<turn_id>/<int:candidate>/review': {'POST'},
+            '/payrecon/cases/<key>/recheck': {'POST'},
+            '/payrecon/demo': {'POST'},
+            '/payrecon/imports': {'POST'},
+            '/payrecon/runs': {'POST'},
+            '/payrecon/cases/<key>/investigate': {'POST'},
+            '/payrecon/cases/<key>/review': {'POST'},
+            '/payrecon/memories/<key>': {'DELETE'},
             '/ping': {'GET'},
             '/platform/<uuid:app_id>/wechat-config': {'GET', 'POST'},
             '/public/apps': {'GET'},
@@ -200,7 +218,7 @@ class TestRouterFullMatrix:
         assert dict(route_methods) == expected
 
     def test_should_keep_blueprint_and_method_constraints(self, app):
-        assert set(app.blueprints.keys()) == {"llmops", "openapi"}
+        assert set(app.blueprints.keys()) == {"llmops", "openapi", "payrecon"}
 
         rules = [rule for rule in app.url_map.iter_rules() if rule.endpoint != "static"]
         by_blueprint = defaultdict(int)
@@ -211,6 +229,7 @@ class TestRouterFullMatrix:
             assert len(_methods(rule)) >= 1
 
         assert by_blueprint["openapi"] == 1
-        assert by_blueprint["llmops"] == len(rules) - 1
+        assert by_blueprint["payrecon"] == 16
+        assert by_blueprint["llmops"] == 206
         # 当前系统的接口总量是一个重要契约，避免漏挂导致线上能力消失。
-        assert len(rules) == 205
+        assert len(rules) == 223

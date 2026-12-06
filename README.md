@@ -1,5 +1,33 @@
 <a id="readme-top"></a>
 
+# PayRecon · 支付清结算异常调查 Agent
+
+PayRecon 基于 [OpenAgent](https://github.com/Haohao-end/openagent) 二次开发，面向电商财务的每日渠道对账。把商户、渠道和银行的合成账单导入工作台后，可以从差错工单追到原始凭证，发起多轮调查，并由财务人员复核关单。
+
+[操作与演示](docs/payrecon/README.md) · [设计与实现](docs/payrecon/README.md#架构与调用) · [Benchmark](docs/payrecon/ROUND2_PHASE3_BENCHMARK.md)
+
+## 二次开发
+
+- **三方对账与覆盖检查**。匹配交易、结算批次、出款和银行流水。按账单覆盖和渠道结算时点分流，让缺账单、等结算和需要调查的差错进入各自的处理流程。
+- **可执行的工单调查**。工单绑定 OpenAgent 会话。追问可以触发新的只读业务工具，查银行候选、验证凭证归属并把证据回写工单。
+- **资金复算与人工复核**。确定性代码按最小货币单位复算差额，保留 CSV 行号和核算过程。支持合并、分笔到账和候选冲突复核，由财务人员确认根因或保留待查。
+- **可复现的评测**。用同一异常表现、不同真实原因的合成留出集对比首轮系统、动态追问和固定查账。36 个工单产生 288 次运行。动态追问和固定顺序基线在本批样本均达到严格通过标准，详细口径和开销见报告。
+
+## 本机演示
+
+```bash
+git clone --branch feat/payrecon --single-branch https://github.com/roxanne1707/openagent_1707.git
+cd openagent_1707
+```
+
+按[本机部署说明](docs/openagent-pro/DEPLOYMENT.md)和[工作台运行说明](docs/payrecon/README.md#本机运行)准备环境。启动后在 `/payrecon` 点击「导入合成示例」，或用「试用分笔到账调查」验证等额候选无法唯一匹配时的保留处理。
+
+早期实验文档中的提交号来自本地开发记录，公开分支包含当前源码、测试和已归档的评测轨迹。
+
+下面保留 OpenAgent 上游文档及致谢。原项目版权和 MIT 条款见 [LICENSE](LICENSE)。
+
+## OpenAgent
+
 <div align="center">
   <img src="https://github.com/user-attachments/assets/15024f52-cb4d-4222-bd8e-b7aa385a6f3e" alt="OpenAgent Logo" width="360" />
 

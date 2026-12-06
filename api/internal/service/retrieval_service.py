@@ -74,14 +74,12 @@ class RetrievalService(BaseService):
 
         # 2.构建不同种类的检索器
         from internal.core.retrievers import SemanticRetriever, FullTextRetriever
-        semantic_retriever = SemanticRetriever(
-            dataset_ids=dataset_ids,
-            vector_store=self.vector_database_service.vector_store,
-            search_kwargs={
-                "k": k,
-                "score_threshold": score,
-            },
-        )
+        def make_semantic_retriever():
+            return SemanticRetriever(
+                dataset_ids=dataset_ids,
+                vector_store=self.vector_database_service.vector_store,
+                search_kwargs={"k": k, "score_threshold": score},
+            )
         full_text_retriever = FullTextRetriever(
             db=self.db,
             dataset_ids=dataset_ids,
@@ -90,15 +88,18 @@ class RetrievalService(BaseService):
                 "k": k
             },
         )
-        hybrid_retriever = EnsembleRetriever(
-            retrievers=[semantic_retriever, full_text_retriever],
-            weights=[0.5, 0.5],
-        )
 
         # 3.根据不同的检索策略执行检索
-        if retrieval_strategy == RetrievalStrategy.FULL_TEXT.value:
+        if retrieval_strategy == RetrievalStrategy.ADVANCED.value:
+            import os
+            from internal.core.research.retrieval import advanced_search
+            lc_documents = advanced_search(self, make_semantic_retriever(), dataset_ids, query, k,
+                                           os.getenv("OPENAGENT_CROSS_ENCODER_DIR"))
+        elif retrieval_strategy == RetrievalStrategy.FULL_TEXT.value:
             lc_documents = full_text_retriever.invoke(query)
         else:
+            semantic_retriever = make_semantic_retriever()
+            hybrid_retriever = EnsembleRetriever(retrievers=[semantic_retriever, full_text_retriever], weights=[0.5, 0.5])
             candidate_k, seen_ids = max(k, 1), set()
             while True:
                 semantic_retriever.search_kwargs["k"] = full_text_retriever.search_kwargs["k"] = candidate_k

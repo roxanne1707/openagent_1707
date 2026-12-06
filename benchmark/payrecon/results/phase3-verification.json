@@ -1,0 +1,177 @@
+{
+  "step": "P3",
+  "date": "2026-12-05",
+  "specialized": {
+    "passed": 46
+  },
+  "backend": {
+    "passed": 2764,
+    "skipped": 24,
+    "failed": 11,
+    "errors": 3,
+    "seconds": "42.34s",
+    "new_failure_ids": [],
+    "baseline": "phase1-regression.json",
+    "failure_ids": [
+      "ERROR test/internal/service/test_public_app_service.py::TestPublicAppService::test_get_public_apps_with_page_should_return_basic_fields_and_fork_status",
+      "ERROR test/internal/service/test_public_workflow_service.py::TestPublicWorkflowService::test_get_public_workflow_detail_should_return_detail_and_fork_status",
+      "ERROR test/internal/service/test_public_workflow_service.py::TestPublicWorkflowService::test_get_public_workflows_with_page_should_return_basic_fields_and_fork_status",
+      "FAILED test/internal/core/agent/test_deep_thinking_agent.py::TestBaiduCfcSandboxBackend::test_create_sandbox_bypasses_upstream_validation_for_baidu_cfc",
+      "FAILED test/internal/core/agent/test_deep_thinking_agent.py::TestBaiduCfcSandboxBackend::test_create_sandbox_keeps_upstream_validation_for_e2b_keys",
+      "FAILED test/internal/core/agent/test_deep_thinking_agent.py::TestBaiduCfcSandboxBackend::test_create_sandbox_without_template_keeps_legacy_behavior",
+      "FAILED test/internal/core/workflow/test_nodes_runtime.py::TestCodeNode::test_code_node_import_should_allow_missing_sandbox_url",
+      "FAILED test/internal/extension/test_extension_modules.py::test_logging_extension_should_cover_debug_dev_and_prod_branches[True-production-False-10-2-True]",
+      "FAILED test/internal/server/test_api_entrypoint.py::test_api_entrypoint_should_default_to_single_gunicorn_worker_for_socketio_compatibility",
+      "FAILED test/internal/server/test_api_entrypoint.py::test_api_entrypoint_should_force_single_gunicorn_worker_when_gthread_is_explicitly_scaled_out",
+      "FAILED test/internal/server/test_http_bootstrap.py::test_app_module_main_should_invoke_http_run",
+      "FAILED test/internal/server/test_nginx_entrypoint.py::test_nginx_entrypoint_should_generate_socketio_proxy_in_https_mode",
+      "FAILED test/internal/server/test_nginx_entrypoint.py::test_nginx_entrypoint_should_generate_socketio_proxy_with_upgrade_headers_in_http_mode",
+      "FAILED test/internal/service/test_analysis_service.py::TestAnalysisService::test_calculate_trend_by_messages_should_maintain_utc_x_axis_under_local_timezone"
+    ]
+  },
+  "frontend": {
+    "type_check": "pass",
+    "build": "pass",
+    "browser": "Local Chrome via Playwright",
+    "browser_path": "Dedicated Browser plugin and skill unavailable",
+    "external_static_image": "picsum.photos was blocked by the QA network on desktop. The required local flows completed.",
+    "results": {
+      "workflow": [
+        {
+          "url": "http://127.0.0.1:3000/payrecon",
+          "title": "OpenAgent",
+          "heading": "支付差错调查",
+          "blank": false,
+          "overlay": false,
+          "wait": true,
+          "missing": "2026-06-08",
+          "case": "8f6bcaa5d84a487a824a94b5db285836",
+          "matched_minor": 40000,
+          "original_row": true,
+          "explicit_review": true,
+          "final_state": "RESOLVED",
+          "console_errors": [],
+          "application_errors": []
+        }
+      ],
+      "conversation": [
+        {
+          "url": "http://127.0.0.1:3000/payrecon",
+          "title": "OpenAgent",
+          "heading": "支付差错调查",
+          "blank": false,
+          "overlay": false,
+          "turns": [
+            {
+              "state": "COMPLETE",
+              "tool_count": 5,
+              "tools": [
+                "find_bank_candidates",
+                "lookup_payout_group",
+                "check_match_ownership",
+                "recalculate_settlement",
+                "check_statement_coverage"
+              ],
+              "tokens": 2020
+            },
+            {
+              "state": "COMPLETE",
+              "tool_count": 5,
+              "tools": [
+                "lookup_payout_group",
+                "check_statement_coverage",
+                "check_match_ownership",
+                "find_bank_candidates",
+                "recalculate_settlement"
+              ],
+              "tokens": 3268
+            }
+          ],
+          "preserved_after_reload": true,
+          "human_confirmed": true,
+          "final_state": "RESOLVED",
+          "console_errors": [
+            {
+              "failed": "picsum.photos",
+              "type": "image",
+              "message": "net::ERR_NETWORK_ACCESS_DENIED"
+            },
+            {
+              "console": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+              "site": "picsum.photos"
+            },
+            {
+              "failed": "picsum.photos",
+              "type": "image",
+              "message": "net::ERR_NETWORK_ACCESS_DENIED"
+            },
+            {
+              "console": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+              "site": "picsum.photos"
+            }
+          ],
+          "application_errors": []
+        }
+      ],
+      "benchmark": [
+        {
+          "url": "http://127.0.0.1:3000/payrecon/benchmark",
+          "title": "OpenAgent",
+          "heading": "PayRecon 评测记录",
+          "blank": false,
+          "overlay": false,
+          "methods": 4,
+          "scenarios": 6,
+          "width": 1440,
+          "reachable_workbench": true,
+          "console_errors": [],
+          "application_errors": []
+        },
+        {
+          "url": "http://127.0.0.1:3000/payrecon/benchmark",
+          "title": "OpenAgent",
+          "heading": "PayRecon 评测记录",
+          "blank": false,
+          "overlay": false,
+          "methods": 4,
+          "scenarios": 6,
+          "width": 390,
+          "reachable_workbench": true,
+          "console_errors": [],
+          "application_errors": []
+        }
+      ]
+    }
+  },
+  "local_model": {
+    "id": "qwen-local",
+    "quantization": "Q4_K_Medium",
+    "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "manual_oracle_spot_checks": [
+    {
+      "id": "PR-2244D7A3C",
+      "verified": "At 07:40 +08:00 the 09:40 JadePay bank deadline is still pending."
+    },
+    {
+      "id": "PR-8D80744C5",
+      "verified": "Bank statement coverage declares May 3 and 5; May 4 is missing."
+    },
+    {
+      "id": "PR-59D520BE9",
+      "verified": "CedarPay payout rows 2 and 8 sum 206.97 + 296.06 = 503.03 USD. Bank row 2 names both payout IDs."
+    },
+    {
+      "id": "PR-5015BEB56",
+      "verified": "Bank row 3 for USD 450.61 names PA6DAC8. P1B316D has the same amount and a different batch."
+    },
+    {
+      "id": "PR-18651FF93",
+      "verified": "Files cover May 7-9 and the payout's deadline is May 8 at 09:50 +08:00. Only bank row is for USD 82.04 and another reference."
+    },
+    {
+      "id": "PR-205707287",
+      "verified": "USD 722.81 anchor plus either USD 199.67 payout yields bank USD 922.48. The credit has no business payout reference."
+    }
+  ]
+}

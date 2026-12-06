@@ -1,0 +1,105 @@
+{
+  "generator": "round2 P0 hand-authored fixture",
+  "model": "qwen-local",
+  "temperature": 0,
+  "format": "native OpenAgent FunctionCallAgent",
+  "turns": [
+    {
+      "query": "Can this USD 400 payout be part of a combined bank credit? Check the available bank candidate and then compare related payouts.",
+      "answer": "",
+      "tool_events": [
+        "find_bank_candidates"
+      ],
+      "executions": [
+        {
+          "tool": "find_bank_candidates",
+          "args": {},
+          "result": {
+            "candidates": [
+              {
+                "id": "bank-8e302c",
+                "file": "e5e8aef43faa6866c1e296fed4f548592c91ef51f2733bb34476d35e026f9c4c",
+                "row": 2,
+                "kind": "deposit",
+                "currency": "USD",
+                "amount": 100000,
+                "bank_reference": "bank-8e302c"
+              }
+            ],
+            "truncated": false
+          },
+          "elapsed_ms": 1.5
+        }
+      ],
+      "agent_end": true,
+      "seconds": 8.299,
+      "history_messages": 0,
+      "case_id": "7ff3611ae7204584b9fc32a821e0689a",
+      "snapshot": "96202958dc6e4f46a18e132287147831",
+      "message_id": "3959fdea-66fe-4750-95e1-a230533e9bed",
+      "reread_status": 200,
+      "foreign_owner_status": 404,
+      "same_evidence": true
+    },
+    {
+      "query": "For this same payout, which days of bank statement coverage were supplied? Check the coverage.",
+      "answer": "",
+      "tool_events": [
+        "check_statement_coverage"
+      ],
+      "executions": [
+        {
+          "tool": "check_statement_coverage",
+          "args": {},
+          "result": {
+            "missing_dates": [],
+            "ranges": [
+              {
+                "source": "bank",
+                "channel": "JadePay",
+                "currency": "USD",
+                "from": "2026-06-07",
+                "to": "2026-06-10"
+              }
+            ],
+            "snapshot": "96202958dc6e4f46a18e132287147831"
+          },
+          "elapsed_ms": 1.33
+        }
+      ],
+      "agent_end": true,
+      "seconds": 4.028,
+      "history_messages": 2,
+      "case_id": "7ff3611ae7204584b9fc32a821e0689a",
+      "snapshot": "96202958dc6e4f46a18e132287147831",
+      "message_id": "abb3f534-4cbe-49ea-9520-c248ae904134",
+      "reread_status": 200,
+      "foreign_owner_status": 404,
+      "same_evidence": true
+    },
+    {
+      "query": "The bank credit for this payout is missing. Check statement coverage. Which specific day of bank data is missing?",
+      "answer": "",
+      "tool_events": [],
+      "executions": [],
+      "agent_end": true,
+      "seconds": 1.929,
+      "history_messages": 0,
+      "case_id": "b7a3bb0151064324b9a9f513b94e4922",
+      "snapshot": "96202958dc6e4f46a18e132287147831",
+      "message_id": "a0863d9a-86fd-4c23-91e7-e36b44306739",
+      "reread_status": 200,
+      "foreign_owner_status": 404,
+      "same_evidence": true
+    }
+  ],
+  "checks": {
+    "new_bank_evidence": true,
+    "native_dependent_call": false,
+    "multi_turn_coverage": true,
+    "correct_gap": false,
+    "reread_persisted": true,
+    "tenant_denied": true,
+    "human_state_preserved": true
+  }
+}

@@ -43,6 +43,7 @@ const { t } = useI18n()
 const isLoggedIn = computed(() => isCredentialLoggedIn(credentialStore.credential))
 const sidebarWidth = computed(() => (sidebarCollapsed.value ? 80 : 240))
 const isSearchActive = computed(() => route.path === '/search')
+const isPayRecon = computed(() => route.name === 'payrecon' || route.name === 'payrecon-benchmark')
 
 const openLoginModal = (redirect = '') => {
   loginRedirectPath.value = redirect
@@ -233,7 +234,7 @@ watch(settingModalVisible, async (visible) => {
 </script>
 
 <template>
-  <div class="h-full w-full overflow-hidden flex">
+  <div class="h-full w-full overflow-hidden flex" :class="{ 'payrecon-layout': isPayRecon }">
     <!-- 侧边栏 - 固定定位，不随右侧滚动 -->
     <a-layout-sider
       class="bg-gray-50 p-2 shadow-none flex-shrink-0 overflow-hidden sidebar-sider"
@@ -436,6 +437,17 @@ watch(settingModalVisible, async (visible) => {
   height: auto !important;
   flex: 1 1 0 !important;
   min-height: 0 !important;
+}
+
+@media (max-width: 680px) {
+  .payrecon-layout .sidebar-sider {
+    display: none;
+  }
+
+  .payrecon-layout .layout-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
 }
 
 /* 隐藏滚条 */

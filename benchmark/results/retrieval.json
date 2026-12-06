@@ -1,0 +1,4842 @@
+{
+  "date": "2026-12-03T19:45:31.970671+00:00",
+  "cases": 120,
+  "metrics": {
+    "keyword": {
+      "recall5": 1,
+      "rr10": 0.4567,
+      "ndcg10": 0.5897,
+      "ms": 0.4104,
+      "context_tokens": 80,
+      "p95_ms": 0.5893
+    },
+    "original_hybrid_replica": {
+      "recall5": 1,
+      "rr10": 0.9917,
+      "ndcg10": 0.9938,
+      "ms": 4.9378,
+      "context_tokens": 80.0083,
+      "p95_ms": 6.591
+    },
+    "advanced_local": {
+      "recall5": 1,
+      "rr10": 0.9847,
+      "ndcg10": 0.9886,
+      "ms": 5.0638,
+      "context_tokens": 78.9417,
+      "p95_ms": 6.7824
+    },
+    "advanced_local_cross": {
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 274.5402,
+      "context_tokens": 78.1917,
+      "p95_ms": 342.4562
+    }
+  },
+  "raw": [
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Aster Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.7832,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Aster Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 15.2776,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Aster Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 17.3739,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Aster Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 280.1207,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Aster Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.454,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Aster Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.973,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Aster Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.1145,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Aster Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 335.8892,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Aster Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.4734,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Aster Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.6879,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Aster Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.9652,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Aster Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 237.0937,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Aster Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.3248,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Aster Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.7808,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Aster Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.9226,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Aster Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 299.8732,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Aster Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.434,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Aster Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.1967,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Aster Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.3486,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Aster Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 292.4172,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Aster Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.4579,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Aster Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.5809,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Aster Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.7363,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Aster Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 214.2523,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Aster Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3079,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Aster Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.1137,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Aster Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.2994,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Aster Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 342.0573,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Aster Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.343,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Aster Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.7621,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Aster Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.8261,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Aster Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 253.357,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Aster Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.789,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Aster Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.8525,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Aster Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.439,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Aster Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 270.6272,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Aster Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3287,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Aster Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.8408,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Aster Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.0235,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Aster Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 275.48,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Birch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.5318,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Birch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 7.1767,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Birch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 7.22,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Birch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 203.9317,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Birch Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.4433,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Birch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.9666,
+      "context_tokens": 87
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Birch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.9911,
+      "context_tokens": 88
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Birch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 311.8638,
+      "context_tokens": 87
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Birch Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.329,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Birch Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.1189,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Birch Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.1953,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Birch Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 218.2161,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Birch Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.314,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Birch Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4807,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Birch Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.5293,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Birch Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 258.4598,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Birch Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.4441,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Birch Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.81,
+      "context_tokens": 87
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Birch Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.8237,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Birch Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 263.8384,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Birch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3807,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Birch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9721,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Birch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.0849,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Birch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 193.1109,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Birch Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.4565,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Birch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.1589,
+      "context_tokens": 87
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Birch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.34,
+      "context_tokens": 88
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Birch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 330.339,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Birch Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.3564,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Birch Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4524,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Birch Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.5826,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Birch Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 234.3771,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Birch Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.3551,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Birch Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.8663,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Birch Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.1633,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Birch Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 254.6364,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Birch Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3174,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Birch Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.8385,
+      "context_tokens": 86
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Birch Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.8962,
+      "context_tokens": 86
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Birch Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 271.3744,
+      "context_tokens": 85
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Cedar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3567,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Cedar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.3127,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Cedar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.4184,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Cedar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 213.9336,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Cedar Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3333,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Cedar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6049,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Cedar Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 4.7633,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Cedar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 312.7012,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Cedar Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.4048,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Cedar Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4425,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Cedar Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.5149,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Cedar Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 217.8533,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Cedar Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.7921,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Cedar Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.3564,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Cedar Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.0625,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Cedar Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 252.9697,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Cedar Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3107,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Cedar Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.5126,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Cedar Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.5669,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Cedar Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 265.258,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Cedar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.313,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Cedar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.8178,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Cedar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9638,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Cedar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 205.5763,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Cedar Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.4101,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Cedar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.2584,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Cedar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4573,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Cedar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 312.2231,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Cedar Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.3434,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Cedar Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6187,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Cedar Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6817,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Cedar Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 222.3438,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Cedar Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.5374,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Cedar Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.3537,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Cedar Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.5278,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Cedar Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 273.2532,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Cedar Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3397,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Cedar Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.1307,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Cedar Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.1418,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Cedar Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 277.2212,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Elm Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3144,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Elm Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4752,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Elm Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6217,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Elm Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 198.928,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Elm Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3474,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Elm Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9761,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Elm Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.2695,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Elm Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 313.9369,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Elm Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.4341,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Elm Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.7625,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Elm Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.8003,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Elm Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 199.4123,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Elm Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.4259,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Elm Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.0398,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Elm Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.1293,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Elm Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 258.7925,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Elm Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3955,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Elm Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.5094,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Elm Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6085,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Elm Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 285.3009,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Elm Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.4836,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Elm Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.9253,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Elm Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.1542,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Elm Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 201.7028,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Elm Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3992,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Elm Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9327,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Elm Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.1579,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Elm Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 313.5824,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Elm Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.3702,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Elm Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.7326,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Elm Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.7883,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Elm Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 224.1043,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Elm Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.4756,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Elm Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.0669,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Elm Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.9556,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Elm Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 254.8787,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Elm Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3356,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Elm Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.5189,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Elm Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6066,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Elm Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 274.5658,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Maple Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.5006,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Maple Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4118,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Maple Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.5278,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Maple Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 188.9715,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Maple Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3277,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Maple Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.787,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Maple Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9273,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Maple Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 312.3832,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Maple Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.353,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Maple Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.3283,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Maple Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4769,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Maple Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 221.4519,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Maple Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.3035,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Maple Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.8063,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Maple Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.8697,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Maple Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 281.4749,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Maple Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3103,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Maple Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.633,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Maple Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.6945,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Maple Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 284.044,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Maple Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.322,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Maple Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.8091,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Maple Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9549,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Maple Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 213.0323,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Maple Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.4288,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Maple Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4424,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Maple Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6312,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Maple Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 296.5869,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Maple Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.3167,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Maple Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.7779,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Maple Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.8487,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Maple Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 224.8744,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Maple Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.5818,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Maple Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6513,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Maple Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.7135,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Maple Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 255.0726,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Maple Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3029,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Maple Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.5241,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Maple Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.6104,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Maple Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 269.3609,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Larch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3229,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Larch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6483,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Larch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.7921,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Larch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 207.8116,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Larch Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.347,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Larch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.3592,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Larch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4781,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Larch Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 304.4155,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Larch Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.3341,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Larch Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.959,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Larch Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.019,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Larch Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 226.3427,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Larch Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.4741,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Larch Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.2835,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Larch Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.3674,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Larch Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 291.3901,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Larch Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.4615,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Larch Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.2429,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Larch Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.1889,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Larch Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 274.3631,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Larch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3388,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Larch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.3755,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Larch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6479,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Larch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 203.3661,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Larch Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3476,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Larch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.5409,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Larch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.7395,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Larch Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 323.4304,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Larch Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.3386,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Larch Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.025,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Larch Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.0663,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Larch Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 228.8332,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Larch Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.3037,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Larch Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.2438,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Larch Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.3047,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Larch Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 290.7266,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Larch Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.5757,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Larch Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.7909,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Larch Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.8666,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Larch Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 413.6201,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Juniper Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.5758,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Juniper Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.5703,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Juniper Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.7722,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Juniper Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 336.2375,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Juniper Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.4352,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Juniper Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.2897,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Juniper Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.6103,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Juniper Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 726.0067,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Juniper Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.4237,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Juniper Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.5817,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Juniper Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.7376,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Juniper Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 263.0359,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Juniper Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.4164,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Juniper Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4057,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Juniper Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4878,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Juniper Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 271.9524,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Juniper Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3026,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Juniper Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.768,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Juniper Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.8428,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Juniper Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 270.1911,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Juniper Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3344,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Juniper Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9298,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Juniper Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.0834,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Juniper Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 198.9395,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Juniper Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3078,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Juniper Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.2574,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Juniper Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.3964,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Juniper Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 308.8683,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Juniper Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.4203,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Juniper Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.603,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Juniper Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.59,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Juniper Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 247.2457,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Juniper Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.3617,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Juniper Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6994,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Juniper Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.8534,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Juniper Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 310.849,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Juniper Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3397,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Juniper Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.389,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Juniper Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.4582,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Juniper Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 298.3723,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Willow Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.5312,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Willow Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.5726,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Willow Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6501,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Willow Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 211.4733,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Willow Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3214,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Willow Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6403,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Willow Core?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 4.7597,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Willow Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 315.8488,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Willow Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.4562,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Willow Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6622,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Willow Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6084,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Willow Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 218.9197,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Willow Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.3266,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Willow Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.8207,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Willow Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9033,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Willow Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 285.2538,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Willow Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.4419,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Willow Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.4785,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Willow Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.5119,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Willow Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 292.5371,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Willow Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.4024,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Willow Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9499,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Willow Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9888,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Willow Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 248.2306,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Willow Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3923,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Willow Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.587,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Willow Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.6726,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Willow Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 374.3145,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Willow Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.397,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Willow Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.3266,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Willow Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.5747,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Willow Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 276.7625,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Willow Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.3391,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Willow Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4604,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Willow Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4981,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Willow Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 339.0661,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Willow Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.5253,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Willow Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 9.831,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Willow Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 9.836,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Willow Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 315.3654,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Ash Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3198,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Ash Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.7807,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Ash Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9328,
+      "context_tokens": 73
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Ash Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 212.5445,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Ash Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3133,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Ash Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6869,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Ash Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.8337,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Ash Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 350.2717,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Ash Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.4567,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Ash Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.4737,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Ash Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.6544,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Ash Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 276.4502,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Ash Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.5287,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Ash Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.4425,
+      "context_tokens": 73
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Ash Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.6219,
+      "context_tokens": 73
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Ash Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 316.5499,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Ash Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3102,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Ash Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.6307,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Ash Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.6844,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Ash Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 280.1598,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Ash Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.4595,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Ash Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.9966,
+      "context_tokens": 73
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Ash Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.0198,
+      "context_tokens": 73
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Ash Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 198.6553,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Ash Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.318,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Ash Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.854,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Ash Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.0247,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Ash Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 327.6557,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Ash Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.4336,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Ash Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.0798,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Ash Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.0599,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Ash Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 242.3944,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Ash Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.297,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Ash Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.6928,
+      "context_tokens": 73
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Ash Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.7604,
+      "context_tokens": 71
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Ash Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 267.7146,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Ash Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3631,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Ash Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9178,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Ash Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9491,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Ash Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 292.5666,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Poplar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3076,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Poplar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.2077,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Poplar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.3518,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Poplar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 211.791,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Poplar Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3767,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Poplar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.5663,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Poplar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.6727,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Poplar Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 338.1347,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Poplar Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.3241,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Poplar Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.2708,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Poplar Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.3655,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Poplar Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 253.6135,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Poplar Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.3455,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Poplar Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.7306,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Poplar Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.7912,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Poplar Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 280.9036,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Poplar Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.5003,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Poplar Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.184,
+      "context_tokens": 84
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Poplar Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.5258,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Poplar Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 314.7565,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Poplar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3208,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Poplar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.0805,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Poplar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.1962,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Poplar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 223.7072,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Poplar Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3414,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Poplar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.262,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Poplar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.4164,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Poplar Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 374.7014,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Poplar Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.7318,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Poplar Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 10.5422,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Poplar Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 10.6875,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Poplar Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 281.952,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Poplar Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.446,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Poplar Plus rotate its backups?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 5.275,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Poplar Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.5559,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Poplar Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 301.5479,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Poplar Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3202,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Poplar Plus provide?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 5.2562,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Poplar Plus provide?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 5.5169,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Poplar Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 305.3062,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Spruce Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3377,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Spruce Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.0756,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Spruce Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.1692,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Spruce Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 204.9923,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Spruce Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3731,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Spruce Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.6324,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Spruce Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.7505,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Spruce Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 320.8176,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Spruce Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.4987,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Spruce Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.3543,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Spruce Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.42,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Spruce Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 241.9035,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Spruce Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.7841,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Spruce Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.2351,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Spruce Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.4838,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Spruce Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 270.8401,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Spruce Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.3801,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Spruce Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.2597,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Spruce Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.3302,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Spruce Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 263.171,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Spruce Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3511,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Spruce Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.7821,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Spruce Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 3.9183,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Spruce Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 208.3715,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Spruce Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.4496,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Spruce Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.9544,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Spruce Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.9882,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Spruce Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 312.8442,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Spruce Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.4369,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Spruce Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.7183,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Spruce Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.9253,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Spruce Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 245.9139,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Spruce Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.4358,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Spruce Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.7249,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Spruce Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.8036,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Spruce Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 282.6688,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Spruce Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.2934,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Spruce Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.2788,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Spruce Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.3589,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Spruce Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 278.6416,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Alder Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.4304,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Alder Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.1579,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Alder Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.3309,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Alder Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 226.2824,
+      "context_tokens": 74
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Alder Core?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.3616,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Alder Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.205,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Alder Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.5332,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Alder Core?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 340.3461,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Alder Core disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.427,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Alder Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 7.0867,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Alder Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 7.227,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Alder Core disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 259.4983,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Alder Core rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.5411,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Alder Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.2568,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Alder Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.3497,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Alder Core rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 308.3889,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Alder Core provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.4053,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Alder Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.7808,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Alder Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.0033,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Alder Core provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 314.9445,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "keyword",
+      "query": "How long are audit logs kept for Alder Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 0.3295,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How long are audit logs kept for Alder Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.3988,
+      "context_tokens": 78
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How long are audit logs kept for Alder Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.5371,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How long are audit logs kept for Alder Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 231.145,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What is the parallel job limit for Alder Plus?",
+      "rank": 2,
+      "recall5": 1,
+      "rr10": 0.5,
+      "ndcg10": 0.6309297535714575,
+      "ms": 0.91,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What is the parallel job limit for Alder Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.9851,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What is the parallel job limit for Alder Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 6.9758,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What is the parallel job limit for Alder Plus?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 350.0346,
+      "context_tokens": 82
+    },
+    {
+      "strategy": "keyword",
+      "query": "When does Alder Plus disconnect an inactive client?",
+      "rank": 3,
+      "recall5": 1,
+      "rr10": 0.3333333333333333,
+      "ndcg10": 0.5,
+      "ms": 0.516,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "When does Alder Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.7846,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "When does Alder Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.8889,
+      "context_tokens": 81
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "When does Alder Plus disconnect an inactive client?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 227.5282,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "keyword",
+      "query": "How often does Alder Plus rotate its backups?",
+      "rank": 4,
+      "recall5": 1,
+      "rr10": 0.25,
+      "ndcg10": 0.43067655807339306,
+      "ms": 0.3155,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "How often does Alder Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.0849,
+      "context_tokens": 77
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "How often does Alder Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 4.1461,
+      "context_tokens": 75
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "How often does Alder Plus rotate its backups?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 281.763,
+      "context_tokens": 76
+    },
+    {
+      "strategy": "keyword",
+      "query": "What storage allowance does Alder Plus provide?",
+      "rank": 5,
+      "recall5": 1,
+      "rr10": 0.2,
+      "ndcg10": 0.38685280723454163,
+      "ms": 0.4629,
+      "context_tokens": 80
+    },
+    {
+      "strategy": "original_hybrid_replica",
+      "query": "What storage allowance does Alder Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.1334,
+      "context_tokens": 83
+    },
+    {
+      "strategy": "advanced_local",
+      "query": "What storage allowance does Alder Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 5.2734,
+      "context_tokens": 79
+    },
+    {
+      "strategy": "advanced_local_cross",
+      "query": "What storage allowance does Alder Plus provide?",
+      "rank": 1,
+      "recall5": 1,
+      "rr10": 1.0,
+      "ndcg10": 1.0,
+      "ms": 282.4816,
+      "context_tokens": 80
+    }
+  ],
+  "generator": "12 product names x 2 tiers x 5 attributes, single relevant segment",
+  "paid_calls": 0
+}

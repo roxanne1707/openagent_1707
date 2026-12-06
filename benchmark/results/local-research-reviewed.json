@@ -1,0 +1,845 @@
+[
+  {
+    "query": "Compare the audit retention periods of Aster Core and Aster Plus. Cite the exact sentences.",
+    "single": true,
+    "seconds": 31.08,
+    "claims": [
+      {
+        "counter": [],
+        "id": "C1",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "证据不足以给出经审查的结论。"
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "content_hash": "cc49f516b12b369f1ecd86fe10df7acb59fd687d9e1f4097a7c77f4014b9177e",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "9976d050-8561-4ee2-9f8d-e90cb0b2c998",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:43:13.655803+00:00",
+        "segment_id": "2149f920-98f7-4c5c-91d5-cac10b48c281",
+        "text": "Aster Core retains audit logs for 7 days. Aster Core permits 4 concurrent builds."
+      },
+      "E2": {
+        "content_hash": "c6385db1b44351e4a4f564d807c5649c82efb91019685a5b0f146aea8a161996",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "bd86cec8-b27b-46b9-a2ba-c83e3898824b",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:43:13.655803+00:00",
+        "segment_id": "3941cde9-1d34-4346-b0bf-eba3fa3da22f",
+        "text": "Aster Plus retains audit logs for 30 days. Aster Plus permits 12 concurrent builds."
+      }
+    },
+    "execution": {
+      "blocked": [],
+      "calls": 1,
+      "elapsed_ms": 1714.78,
+      "history": [
+        {
+          "id": "source",
+          "query": "Compare the audit retention periods of Aster Core and Aster Plus. Cite the exact sentences.",
+          "status": "completed"
+        }
+      ],
+      "plan": {
+        "tasks": [
+          {
+            "id": "source",
+            "min_sources": 1,
+            "needs": [],
+            "query": "Compare the audit retention periods of Aster Core and Aster Plus. Cite the exact sentences."
+          }
+        ]
+      },
+      "replans": 0,
+      "status": "completed"
+    },
+    "fallback": [
+      "analysis"
+    ],
+    "findings": [],
+    "model": "qwen-local",
+    "model_calls": [
+      {
+        "elapsed_ms": 29234,
+        "error_type": "LengthFinishReasonError",
+        "input_tokens": null,
+        "ok": false,
+        "output": null,
+        "output_tokens": null,
+        "role": "analyst",
+        "tokens": null
+      }
+    ],
+    "recalled": [
+      {
+        "slot": "format",
+        "value": "concise"
+      }
+    ],
+    "retrieval_strategy": "full_text",
+    "status": "needs_review"
+  },
+  {
+    "query": "Compare the audit retention periods of Aster Core and Aster Plus. Cite the exact sentences.",
+    "single": false,
+    "seconds": 59.54,
+    "claims": [
+      {
+        "counter": [],
+        "id": "C1",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "证据不足以给出经审查的结论。"
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "content_hash": "cc49f516b12b369f1ecd86fe10df7acb59fd687d9e1f4097a7c77f4014b9177e",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "9976d050-8561-4ee2-9f8d-e90cb0b2c998",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:43:51.571078+00:00",
+        "segment_id": "2149f920-98f7-4c5c-91d5-cac10b48c281",
+        "text": "Aster Core retains audit logs for 7 days. Aster Core permits 4 concurrent builds."
+      },
+      "E2": {
+        "content_hash": "c6385db1b44351e4a4f564d807c5649c82efb91019685a5b0f146aea8a161996",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "bd86cec8-b27b-46b9-a2ba-c83e3898824b",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:43:51.571078+00:00",
+        "segment_id": "3941cde9-1d34-4346-b0bf-eba3fa3da22f",
+        "text": "Aster Plus retains audit logs for 30 days. Aster Plus permits 12 concurrent builds."
+      }
+    },
+    "execution": {
+      "blocked": [],
+      "calls": 2,
+      "elapsed_ms": 4171.84,
+      "history": [
+        {
+          "id": "a",
+          "query": "What is the audit retention period for Aster Core?",
+          "status": "completed"
+        },
+        {
+          "id": "b",
+          "query": "What is the audit retention period for Aster Plus?",
+          "status": "completed"
+        }
+      ],
+      "plan": {
+        "tasks": [
+          {
+            "id": "a",
+            "min_sources": 1,
+            "needs": [],
+            "query": "What is the audit retention period for Aster Core?"
+          },
+          {
+            "id": "b",
+            "min_sources": 1,
+            "needs": [],
+            "query": "What is the audit retention period for Aster Plus?"
+          }
+        ]
+      },
+      "replans": 0,
+      "status": "completed"
+    },
+    "fallback": [
+      "review",
+      "analysis"
+    ],
+    "findings": [],
+    "model": "qwen-local",
+    "model_calls": [
+      {
+        "elapsed_ms": 4480,
+        "error_type": null,
+        "input_tokens": 115,
+        "ok": true,
+        "output": {
+          "tasks": [
+            {
+              "id": "a",
+              "min_sources": 1,
+              "needs": [],
+              "query": "What is the audit retention period for Aster Core?"
+            },
+            {
+              "id": "b",
+              "min_sources": 1,
+              "needs": [],
+              "query": "What is the audit retention period for Aster Plus?"
+            }
+          ]
+        },
+        "output_tokens": 68,
+        "role": "planner",
+        "tokens": 183
+      },
+      {
+        "elapsed_ms": 2228,
+        "error_type": null,
+        "input_tokens": 92,
+        "ok": true,
+        "output": {
+          "query": "Compare the audit retention periods of Aster Core and Aster Plus. Cite the exact sentences. What is the audit retention period for Aster Core?"
+        },
+        "output_tokens": 34,
+        "role": "researcher",
+        "tokens": 126
+      },
+      {
+        "elapsed_ms": 4146,
+        "error_type": null,
+        "input_tokens": 92,
+        "ok": true,
+        "output": {
+          "query": "Compare the audit retention periods of Aster Core and Aster Plus. Cite the exact sentences. What is the audit retention period for Aster Plus?"
+        },
+        "output_tokens": 34,
+        "role": "researcher",
+        "tokens": 126
+      },
+      {
+        "elapsed_ms": 29006,
+        "error_type": "LengthFinishReasonError",
+        "input_tokens": null,
+        "ok": false,
+        "output": null,
+        "output_tokens": null,
+        "role": "analyst",
+        "tokens": null
+      },
+      {
+        "elapsed_ms": 21857,
+        "error_type": "LengthFinishReasonError",
+        "input_tokens": null,
+        "ok": false,
+        "output": null,
+        "output_tokens": null,
+        "role": "analyst",
+        "tokens": null
+      }
+    ],
+    "recalled": [
+      {
+        "slot": "format",
+        "value": "concise"
+      }
+    ],
+    "retrieval_strategy": "full_text",
+    "status": "needs_review"
+  },
+  {
+    "query": "Compare the build concurrency limits for Aster Core and Aster Plus. Cite the exact sentences.",
+    "single": true,
+    "seconds": 10.14,
+    "claims": [
+      {
+        "counter": [],
+        "id": "C1",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Core allows up to 4 concurrent builds, while Aster Plus supports up to 12 concurrent builds."
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "content_hash": "cc49f516b12b369f1ecd86fe10df7acb59fd687d9e1f4097a7c77f4014b9177e",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "9976d050-8561-4ee2-9f8d-e90cb0b2c998",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:44:42.508665+00:00",
+        "segment_id": "2149f920-98f7-4c5c-91d5-cac10b48c281",
+        "text": "Aster Core retains audit logs for 7 days. Aster Core permits 4 concurrent builds."
+      },
+      "E2": {
+        "content_hash": "c6385db1b44351e4a4f564d807c5649c82efb91019685a5b0f146aea8a161996",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "bd86cec8-b27b-46b9-a2ba-c83e3898824b",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:44:42.508665+00:00",
+        "segment_id": "3941cde9-1d34-4346-b0bf-eba3fa3da22f",
+        "text": "Aster Plus retains audit logs for 30 days. Aster Plus permits 12 concurrent builds."
+      }
+    },
+    "execution": {
+      "blocked": [],
+      "calls": 1,
+      "elapsed_ms": 32.66,
+      "history": [
+        {
+          "id": "source",
+          "query": "Compare the build concurrency limits for Aster Core and Aster Plus. Cite the exact sentences.",
+          "status": "completed"
+        }
+      ],
+      "plan": {
+        "tasks": [
+          {
+            "id": "source",
+            "min_sources": 1,
+            "needs": [],
+            "query": "Compare the build concurrency limits for Aster Core and Aster Plus. Cite the exact sentences."
+          }
+        ]
+      },
+      "replans": 0,
+      "status": "completed"
+    },
+    "fallback": [],
+    "findings": [],
+    "model": "qwen-local",
+    "model_calls": [
+      {
+        "elapsed_ms": 10073,
+        "error_type": null,
+        "input_tokens": 617,
+        "ok": true,
+        "output": {
+          "claims": [
+            {
+              "support": [
+                {
+                  "id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+                  "quote": "Aster Core permits 4 concurrent builds."
+                },
+                {
+                  "id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+                  "quote": "Aster Plus permits 12 concurrent builds."
+                }
+              ],
+              "text": "Aster Core allows up to 4 concurrent builds, while Aster Plus supports up to 12 concurrent builds."
+            }
+          ]
+        },
+        "output_tokens": 161,
+        "role": "analyst",
+        "tokens": 778
+      }
+    ],
+    "recalled": [
+      {
+        "slot": "format",
+        "value": "concise"
+      }
+    ],
+    "retrieval_strategy": "full_text",
+    "status": "needs_review"
+  },
+  {
+    "query": "Compare the build concurrency limits for Aster Core and Aster Plus. Cite the exact sentences.",
+    "single": false,
+    "seconds": 20.04,
+    "claims": [
+      {
+        "counter": [],
+        "id": "C1",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Core allows up to 4 concurrent builds, while Aster Plus supports up to 12 concurrent builds."
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "content_hash": "cc49f516b12b369f1ecd86fe10df7acb59fd687d9e1f4097a7c77f4014b9177e",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "9976d050-8561-4ee2-9f8d-e90cb0b2c998",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:44:58.493752+00:00",
+        "segment_id": "2149f920-98f7-4c5c-91d5-cac10b48c281",
+        "text": "Aster Core retains audit logs for 7 days. Aster Core permits 4 concurrent builds."
+      },
+      "E2": {
+        "content_hash": "c6385db1b44351e4a4f564d807c5649c82efb91019685a5b0f146aea8a161996",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "bd86cec8-b27b-46b9-a2ba-c83e3898824b",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:44:58.493752+00:00",
+        "segment_id": "3941cde9-1d34-4346-b0bf-eba3fa3da22f",
+        "text": "Aster Plus retains audit logs for 30 days. Aster Plus permits 12 concurrent builds."
+      }
+    },
+    "execution": {
+      "blocked": [],
+      "calls": 2,
+      "elapsed_ms": 3094.5,
+      "history": [
+        {
+          "id": "a",
+          "query": "What is the build concurrency limit for Aster Core?",
+          "status": "completed"
+        },
+        {
+          "id": "b",
+          "query": "What is the build concurrency limit for Aster Plus?",
+          "status": "completed"
+        }
+      ],
+      "plan": {
+        "tasks": [
+          {
+            "id": "a",
+            "min_sources": 1,
+            "needs": [],
+            "query": "What is the build concurrency limit for Aster Core?"
+          },
+          {
+            "id": "b",
+            "min_sources": 1,
+            "needs": [],
+            "query": "What is the build concurrency limit for Aster Plus?"
+          }
+        ]
+      },
+      "replans": 0,
+      "status": "completed"
+    },
+    "fallback": [],
+    "findings": [],
+    "model": "qwen-local",
+    "model_calls": [
+      {
+        "elapsed_ms": 2781,
+        "error_type": null,
+        "input_tokens": 115,
+        "ok": true,
+        "output": {
+          "tasks": [
+            {
+              "id": "a",
+              "min_sources": 1,
+              "needs": [],
+              "query": "What is the build concurrency limit for Aster Core?"
+            },
+            {
+              "id": "b",
+              "min_sources": 1,
+              "needs": [],
+              "query": "What is the build concurrency limit for Aster Plus?"
+            }
+          ]
+        },
+        "output_tokens": 68,
+        "role": "planner",
+        "tokens": 183
+      },
+      {
+        "elapsed_ms": 1569,
+        "error_type": null,
+        "input_tokens": 92,
+        "ok": true,
+        "output": {
+          "query": "Compare the build concurrency limits for Aster Core and Aster Plus. Cite the exact sentences.\nWhat is the build concurrency limit for Aster Core?"
+        },
+        "output_tokens": 35,
+        "role": "researcher",
+        "tokens": 127
+      },
+      {
+        "elapsed_ms": 3070,
+        "error_type": null,
+        "input_tokens": 92,
+        "ok": true,
+        "output": {
+          "query": "Compare the build concurrency limits for Aster Core and Aster Plus. Cite the exact sentences.\nWhat is the build concurrency limit for Aster Plus?"
+        },
+        "output_tokens": 35,
+        "role": "researcher",
+        "tokens": 127
+      },
+      {
+        "elapsed_ms": 8592,
+        "error_type": null,
+        "input_tokens": 617,
+        "ok": true,
+        "output": {
+          "claims": [
+            {
+              "support": [
+                {
+                  "id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+                  "quote": "Aster Core permits 4 concurrent builds."
+                },
+                {
+                  "id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+                  "quote": "Aster Plus permits 12 concurrent builds."
+                }
+              ],
+              "text": "Aster Core allows up to 4 concurrent builds, while Aster Plus supports up to 12 concurrent builds."
+            }
+          ]
+        },
+        "output_tokens": 161,
+        "role": "analyst",
+        "tokens": 778
+      },
+      {
+        "elapsed_ms": 5542,
+        "error_type": null,
+        "input_tokens": 759,
+        "ok": true,
+        "output": {
+          "findings": []
+        },
+        "output_tokens": 13,
+        "role": "critic",
+        "tokens": 772
+      }
+    ],
+    "recalled": [
+      {
+        "slot": "format",
+        "value": "concise"
+      }
+    ],
+    "retrieval_strategy": "full_text",
+    "status": "needs_review"
+  },
+  {
+    "query": "What does the Aster Core handbook say about the price per workspace?",
+    "single": true,
+    "seconds": 9.27,
+    "claims": [
+      {
+        "counter": [],
+        "id": "C1",
+        "status": "INSUFFICIENT",
+        "support": [
+          {
+            "id": "E1",
+            "quote": "Aster Core retains audit logs for 7 days."
+          }
+        ],
+        "text": "Aster Core retains audit logs for 7 days and permits 4 concurrent builds."
+      },
+      {
+        "counter": [],
+        "id": "C2",
+        "status": "INSUFFICIENT",
+        "support": [
+          {
+            "id": "E2",
+            "quote": "Aster Plus retains audit logs for 30 days."
+          }
+        ],
+        "text": "Aster Plus retains audit logs for 30 days and permits 12 concurrent builds."
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "content_hash": "cc49f516b12b369f1ecd86fe10df7acb59fd687d9e1f4097a7c77f4014b9177e",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "9976d050-8561-4ee2-9f8d-e90cb0b2c998",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:45:12.674050+00:00",
+        "segment_id": "2149f920-98f7-4c5c-91d5-cac10b48c281",
+        "text": "Aster Core retains audit logs for 7 days. Aster Core permits 4 concurrent builds."
+      },
+      "E2": {
+        "content_hash": "c6385db1b44351e4a4f564d807c5649c82efb91019685a5b0f146aea8a161996",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "bd86cec8-b27b-46b9-a2ba-c83e3898824b",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:45:12.674050+00:00",
+        "segment_id": "3941cde9-1d34-4346-b0bf-eba3fa3da22f",
+        "text": "Aster Plus retains audit logs for 30 days. Aster Plus permits 12 concurrent builds."
+      }
+    },
+    "execution": {
+      "blocked": [],
+      "calls": 1,
+      "elapsed_ms": 22.59,
+      "history": [
+        {
+          "id": "source",
+          "query": "What does the Aster Core handbook say about the price per workspace?",
+          "status": "completed"
+        }
+      ],
+      "plan": {
+        "tasks": [
+          {
+            "id": "source",
+            "min_sources": 1,
+            "needs": [],
+            "query": "What does the Aster Core handbook say about the price per workspace?"
+          }
+        ]
+      },
+      "replans": 0,
+      "status": "completed"
+    },
+    "fallback": [],
+    "findings": [],
+    "model": "qwen-local",
+    "model_calls": [
+      {
+        "elapsed_ms": 9222,
+        "error_type": null,
+        "input_tokens": 612,
+        "ok": true,
+        "output": {
+          "claims": [
+            {
+              "support": [
+                {
+                  "id": "E1",
+                  "quote": "Aster Core retains audit logs for 7 days."
+                }
+              ],
+              "text": "Aster Core retains audit logs for 7 days and permits 4 concurrent builds."
+            },
+            {
+              "support": [
+                {
+                  "id": "E2",
+                  "quote": "Aster Plus retains audit logs for 30 days."
+                }
+              ],
+              "text": "Aster Plus retains audit logs for 30 days and permits 12 concurrent builds."
+            }
+          ]
+        },
+        "output_tokens": 132,
+        "role": "analyst",
+        "tokens": 744
+      }
+    ],
+    "recalled": [
+      {
+        "slot": "format",
+        "value": "concise"
+      }
+    ],
+    "retrieval_strategy": "full_text",
+    "status": "needs_review"
+  },
+  {
+    "query": "What does the Aster Core handbook say about the price per workspace?",
+    "single": false,
+    "seconds": 18.49,
+    "claims": [
+      {
+        "counter": [],
+        "id": "C1",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Core allows up to 4 concurrent builds."
+      },
+      {
+        "counter": [],
+        "id": "C2",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Plus allows up to 12 concurrent builds."
+      },
+      {
+        "counter": [],
+        "id": "C3",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Core retains audit logs for 7 days."
+      },
+      {
+        "counter": [],
+        "id": "C4",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Plus retains audit logs for 30 days."
+      },
+      {
+        "counter": [],
+        "id": "C5",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Core permits 4 concurrent builds."
+      },
+      {
+        "counter": [],
+        "id": "C6",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Plus permits 12 concurrent builds."
+      },
+      {
+        "counter": [],
+        "id": "C7",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Core retains audit logs for 7 days."
+      },
+      {
+        "counter": [],
+        "id": "C8",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Plus retains audit logs for 30 days."
+      },
+      {
+        "counter": [],
+        "id": "C9",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Core retains audit logs for 7 days."
+      },
+      {
+        "counter": [],
+        "id": "C10",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Plus retains audit logs for 30 days."
+      },
+      {
+        "counter": [],
+        "id": "C11",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Core retains audit logs for 7 days."
+      },
+      {
+        "counter": [],
+        "id": "C12",
+        "status": "INSUFFICIENT",
+        "support": [],
+        "text": "Aster Plus retains audit logs for 30 days."
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "content_hash": "cc49f516b12b369f1ecd86fe10df7acb59fd687d9e1f4097a7c77f4014b9177e",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "9976d050-8561-4ee2-9f8d-e90cb0b2c998",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:45:21.967123+00:00",
+        "segment_id": "2149f920-98f7-4c5c-91d5-cac10b48c281",
+        "text": "Aster Core retains audit logs for 7 days. Aster Core permits 4 concurrent builds."
+      },
+      "E2": {
+        "content_hash": "c6385db1b44351e4a4f564d807c5649c82efb91019685a5b0f146aea8a161996",
+        "dataset_id": "c401c370-f98d-4aac-ae3f-eceb64b25034",
+        "document_id": "bd86cec8-b27b-46b9-a2ba-c83e3898824b",
+        "kind": "knowledge_segment",
+        "retrieved_at": "2026-12-03T09:45:21.967123+00:00",
+        "segment_id": "3941cde9-1d34-4346-b0bf-eba3fa3da22f",
+        "text": "Aster Plus retains audit logs for 30 days. Aster Plus permits 12 concurrent builds."
+      }
+    },
+    "execution": {
+      "blocked": [],
+      "calls": 1,
+      "elapsed_ms": 23.16,
+      "history": [
+        {
+          "id": "source",
+          "query": "What does the Aster Core handbook say about the price per workspace?",
+          "status": "completed"
+        }
+      ],
+      "plan": {
+        "tasks": [
+          {
+            "id": "source",
+            "min_sources": 1,
+            "needs": [],
+            "query": "What does the Aster Core handbook say about the price per workspace?"
+          }
+        ]
+      },
+      "replans": 0,
+      "status": "completed"
+    },
+    "fallback": [],
+    "findings": [],
+    "model": "qwen-local",
+    "model_calls": [
+      {
+        "elapsed_ms": 11957,
+        "error_type": null,
+        "input_tokens": 612,
+        "ok": true,
+        "output": {
+          "claims": [
+            {
+              "support": [],
+              "text": "Aster Core allows up to 4 concurrent builds."
+            },
+            {
+              "support": [],
+              "text": "Aster Plus allows up to 12 concurrent builds."
+            },
+            {
+              "support": [],
+              "text": "Aster Core retains audit logs for 7 days."
+            },
+            {
+              "support": [],
+              "text": "Aster Plus retains audit logs for 30 days."
+            },
+            {
+              "support": [],
+              "text": "Aster Core permits 4 concurrent builds."
+            },
+            {
+              "support": [],
+              "text": "Aster Plus permits 12 concurrent builds."
+            },
+            {
+              "support": [],
+              "text": "Aster Core retains audit logs for 7 days."
+            },
+            {
+              "support": [],
+              "text": "Aster Plus retains audit logs for 30 days."
+            },
+            {
+              "support": [],
+              "text": "Aster Core retains audit logs for 7 days."
+            },
+            {
+              "support": [],
+              "text": "Aster Plus retains audit logs for 30 days."
+            },
+            {
+              "support": [],
+              "text": "Aster Core retains audit logs for 7 days."
+            },
+            {
+              "support": [],
+              "text": "Aster Plus retains audit logs for 30 days."
+            }
+          ]
+        },
+        "output_tokens": 248,
+        "role": "analyst",
+        "tokens": 860
+      },
+      {
+        "elapsed_ms": 6464,
+        "error_type": null,
+        "input_tokens": 867,
+        "ok": true,
+        "output": {
+          "findings": []
+        },
+        "output_tokens": 13,
+        "role": "critic",
+        "tokens": 880
+      }
+    ],
+    "recalled": [
+      {
+        "slot": "format",
+        "value": "concise"
+      }
+    ],
+    "retrieval_strategy": "full_text",
+    "status": "needs_review"
+  }
+]

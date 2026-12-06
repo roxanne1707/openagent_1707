@@ -88,7 +88,7 @@ def test_dataset_entity_should_keep_expected_rule_shape_and_enums():
     assert _enum_values(ProcessType) == ["automatic", "custom"]
     assert _enum_values(DocumentStatus) == ["waiting", "parsing", "splitting", "indexing", "completed", "error"]
     assert _enum_values(SegmentStatus) == ["waiting", "indexing", "completed", "error"]
-    assert _enum_values(RetrievalStrategy) == ["full_text", "semantic", "hybrid"]
+    assert _enum_values(RetrievalStrategy) == ["full_text", "semantic", "hybrid", "advanced"]
     assert _enum_values(RetrievalSource) == ["hit_testing", "app"]
 
     assert "{name}" in DEFAULT_DATASET_DESCRIPTION_FORMATTER

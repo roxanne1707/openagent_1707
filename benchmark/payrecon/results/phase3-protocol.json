@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "model": {
+    "id": "qwen-local",
+    "owned_by": "llamacpp",
+    "meta": {
+      "vocab_type": 2,
+      "n_vocab": 151936,
+      "n_ctx": 8192,
+      "n_ctx_train": 32768,
+      "n_embd": 1536,
+      "n_params": 1777088000,
+      "size": 1111370240,
+      "ftype": "Q4_K - Medium"
+    }
+  },
+  "temperature": 0,
+  "schedule_seed": 694023,
+  "settings": {
+    "dynamic_output_limit": 100,
+    "dynamic_decisions": 7,
+    "bank_tool_limit": 5,
+    "previous_output_limit": 40,
+    "previous_decisions": 5,
+    "holdout_model_repeats": 3
+  },
+  "seeds": {
+    "dev": 72863,
+    "heldout": 917439
+  },
+  "inputs": {
+    "dev": {
+      "cases": 12,
+      "input_sha256": "3b7de999d9f8c6b1a63d770d153b7809512c82d6a4a1f7a2ba4ef0dddc896cd7",
+      "truth_sha256": "9dd985e98bdf54e6a63c388f317b20a5b4c71e7919586278b81a5d6e7e24a4e8"
+    },
+    "heldout": {
+      "cases": 36,
+      "input_sha256": "19f491d91445ea3e78a41f81c3804a34f38f50bcc1cac29fc39b84d110c8f2bb",
+      "truth_sha256": "add5dd714e354779856b8af864b820c6d08a86ceb543aa1ea19dede95f25cffa"
+    }
+  },
+  "code": {
+    "benchmark/payrecon/phase3.py": "15c37482c995b7e6aef105b9538e7f1a02aff3d6cf8d400f6239e57f7b51f6ff",
+    "benchmark/payrecon/phase3_fixtures.py": "5cc60efe2b0f16b3b63788c36660314692ca2baf0bde8ebd779c3ca2492cb36c",
+    "benchmark/payrecon/phase3_report.py": "60f0ed751e2744e4c79d947c96b324147ba5f5d40a304e7820b80b1721369dbd",
+    "api/internal/payrecon/adjudication.py": "ef2f14579a237b37fe2250800678088c14d378d3adc1628e8d11454c7a1fdb89",
+    "api/internal/payrecon/domain.py": "e9ced6d742c55097f0e7ee122832bc9fd3765bc339d7b73f484636e00d4acbfb",
+    "api/internal/payrecon/fixtures.py": "97a93877c6b6d48b01285d9261a2f56ba1557a422487db5062ee412643ff3ee8",
+    "api/internal/payrecon/followup.py": "84f12584e2f96f4ac698f56f2dd5b910bb6c622edf0252e1da7cac5f1d1ff887",
+    "api/internal/payrecon/followup_state.py": "0d87915f682f59fa31113f42c5715c8540ca8264b21362305fdadfd497a4be9a",
+    "api/internal/payrecon/followup_tools.py": "54484df2bdecc530374e16e487fd2216e4257a3644eee252f98b696cc05b9bce",
+    "api/internal/payrecon/investigate.py": "56e53a06b73ab31ce4f1d44b2689f0efa1364f5bcc4885062a68f0a0c027e421",
+    "api/internal/payrecon/knowledge.py": "19dcddc0323d0b8b9d3dc020e59a946d1a1e92c898347073ee3406dac628b230",
+    "api/internal/payrecon/reconcile.py": "58d0784ce914150a6293ee83cc22585188ba4e02b10c816868d151489d35a501",
+    "api/internal/payrecon/store.py": "9fc9d24cb69893082fa29a242102a76871727b3f18d5fab5ded88ce0414704c5",
+    "api/internal/payrecon/tools.py": "baaeccc9e67821bfc22bafdf412d761a3bf5f5180f3f58978f4b2b8da1adee32",
+    "api/internal/payrecon/web.py": "bcab09b96056623d45aa5b2d63ab11ad9e938a82502e0d459d3e30b0c21917e5",
+    "api/internal/payrecon/workday.py": "a9d20401b9750ccbdd7e813ea02d56068c1fb3f84d9ce2be7bbdef816e91853f"
+  }
+}

@@ -39,6 +39,37 @@ class AppHandler:
     language_model_manager: LanguageModelManager
 
     @login_required
+    def research(self, app_id):
+        from internal.service.research_service import run_studio
+        body = request.get_json(silent=True) or {}
+        query = body.get("query") if isinstance(body, dict) else None
+        if not isinstance(query, str) or not 1 <= len(query.strip()) <= 1500:
+            return validate_error_json({"query": ["请输入1至1500字的研究问题"]})
+        try:
+            result = run_studio(self.app_service, self.retrieval_service, app_id,
+                                current_user, query.strip(), body.get("single") is True)
+        except ValueError:
+            return validate_error_json({"research": ["请检查应用模型、知识库与结构化输出配置"]})
+        return success_json(result)
+
+    @login_required
+    def research_memory(self, app_id):
+        from internal.service.research_service import scoped_memory
+        config = self.app_service.get_draft_app_config(app_id, current_user)
+        memory = scoped_memory(current_user.id, app_id, config)
+        if request.method == "POST":
+            body = request.get_json(silent=True)
+            if not isinstance(body, dict):
+                return validate_error_json({"memory": ["无效的记忆操作"]})
+            if isinstance(body.get("delete"), str):
+                memory.delete(body["delete"])
+            elif memory.enabled and body.get("format") in ("concise", "detailed", "table"):
+                memory.preference(body["format"])
+            else:
+                return validate_error_json({"memory": ["请先启用应用长期记忆并选择有效偏好"]})
+        return success_json({"enabled": memory.enabled, "items": memory.items()})
+
+    @login_required
     def create_app(self):
         """调用服务创建新的APP记录"""
         # 1.提取请求并校验

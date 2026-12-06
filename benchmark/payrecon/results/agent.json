@@ -1,0 +1,3050 @@
+[
+  {
+    "arm": "domain_single",
+    "repeat": 0,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": false,
+    "calls": 2,
+    "model_tokens": 162,
+    "seconds": 3.545386799989501,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 72,
+        "ok": true,
+        "choice": "bank",
+        "ms": 275
+      },
+      {
+        "role": "Investigator",
+        "tokens": 90,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 356
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "domain_multi",
+    "repeat": 0,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": false,
+    "calls": 3,
+    "model_tokens": 244,
+    "seconds": 0.753237299999455,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 72,
+        "ok": true,
+        "choice": "bank",
+        "ms": 74
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 90,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 318
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 332
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "full",
+    "repeat": 0,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 635,
+    "seconds": 2.8534898000070825,
+    "continuations": 1,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 158,
+        "ok": true,
+        "choice": "bank",
+        "ms": 581
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 183,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 804
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 212,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 1130
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 305
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E1",
+      "E2",
+      "SCOPE"
+    ]
+  },
+  {
+    "arm": "no_replan",
+    "repeat": 0,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "review",
+    "top1": false,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": false,
+    "calls": 3,
+    "model_tokens": 414,
+    "seconds": 0.5449298000021372,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 158,
+        "ok": true,
+        "choice": "bank",
+        "ms": 91
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 174,
+        "ok": true,
+        "choice": "review",
+        "ms": 157
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 266
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_rag",
+    "repeat": 0,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 635,
+    "seconds": 0.7864735000039218,
+    "continuations": 1,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 158,
+        "ok": true,
+        "choice": "bank",
+        "ms": 70
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 183,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 272
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 212,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 173
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 264
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E1",
+      "E2",
+      "SCOPE"
+    ]
+  },
+  {
+    "arm": "no_multi",
+    "repeat": 0,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 2,
+    "model_tokens": 341,
+    "seconds": 0.8500810999976238,
+    "continuations": 1,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 158,
+        "ok": true,
+        "choice": "bank",
+        "ms": 76
+      },
+      {
+        "role": "Investigator",
+        "tokens": 183,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 745
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E1",
+      "E2",
+      "SCOPE"
+    ]
+  },
+  {
+    "arm": "no_evidence",
+    "repeat": 0,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "payout_off_batch",
+    "top1": false,
+    "top3": true,
+    "ranked": [
+      "payout_off_batch",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 635,
+    "seconds": 0.6173381000116933,
+    "continuations": 1,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 158,
+        "ok": true,
+        "choice": "bank",
+        "ms": 100
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 183,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 186
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 212,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 178
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 123
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E1",
+      "E2",
+      "SCOPE"
+    ]
+  },
+  {
+    "arm": "no_memory",
+    "repeat": 0,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 376,
+    "seconds": 0.8520944999909261,
+    "continuations": 1,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 72,
+        "ok": true,
+        "choice": "bank",
+        "ms": 150
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 97,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 290
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 125,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 261
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 121
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E1",
+      "E2",
+      "SCOPE"
+    ]
+  },
+  {
+    "arm": "domain_single",
+    "repeat": 1,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": false,
+    "calls": 2,
+    "model_tokens": 162,
+    "seconds": 0.3615903000027174,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 72,
+        "ok": true,
+        "choice": "bank",
+        "ms": 74
+      },
+      {
+        "role": "Investigator",
+        "tokens": 90,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 258
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "domain_multi",
+    "repeat": 1,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": false,
+    "calls": 3,
+    "model_tokens": 244,
+    "seconds": 0.6025913000048604,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 72,
+        "ok": true,
+        "choice": "bank",
+        "ms": 73
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 90,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 198
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 301
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "full",
+    "repeat": 1,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 635,
+    "seconds": 2.5470955000055255,
+    "continuations": 1,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 158,
+        "ok": true,
+        "choice": "bank",
+        "ms": 610
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 183,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 766
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 212,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 849
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 292
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E1",
+      "E2",
+      "SCOPE"
+    ]
+  },
+  {
+    "arm": "no_replan",
+    "repeat": 1,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "review",
+    "top1": false,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": false,
+    "calls": 3,
+    "model_tokens": 414,
+    "seconds": 0.7026973999891197,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 158,
+        "ok": true,
+        "choice": "bank",
+        "ms": 151
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 174,
+        "ok": true,
+        "choice": "review",
+        "ms": 153
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 354
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_rag",
+    "repeat": 1,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 635,
+    "seconds": 0.8992850999929942,
+    "continuations": 1,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 158,
+        "ok": true,
+        "choice": "bank",
+        "ms": 87
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 183,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 308
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 212,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 192
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 306
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E1",
+      "E2",
+      "SCOPE"
+    ]
+  },
+  {
+    "arm": "no_multi",
+    "repeat": 1,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 2,
+    "model_tokens": 341,
+    "seconds": 0.9061710000096355,
+    "continuations": 1,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 158,
+        "ok": true,
+        "choice": "bank",
+        "ms": 80
+      },
+      {
+        "role": "Investigator",
+        "tokens": 183,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 797
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E1",
+      "E2",
+      "SCOPE"
+    ]
+  },
+  {
+    "arm": "no_evidence",
+    "repeat": 1,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "payout_off_batch",
+    "top1": false,
+    "top3": true,
+    "ranked": [
+      "payout_off_batch",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 635,
+    "seconds": 0.6499174999917159,
+    "continuations": 1,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 158,
+        "ok": true,
+        "choice": "bank",
+        "ms": 91
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 183,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 192
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 212,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 201
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 126
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E1",
+      "E2",
+      "SCOPE"
+    ]
+  },
+  {
+    "arm": "no_memory",
+    "repeat": 1,
+    "case": "Pe7dd4ba1d089cb",
+    "gold": "deposit_absent",
+    "prediction": "deposit_absent",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 376,
+    "seconds": 0.8634566999971867,
+    "continuations": 1,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "sop-v1",
+      "casebook-v1",
+      "lifecycle-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 72,
+        "ok": true,
+        "choice": "bank",
+        "ms": 144
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 97,
+        "ok": true,
+        "choice": "payout_off_batch",
+        "ms": 294
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 125,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 285
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 107
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E1",
+      "E2",
+      "SCOPE"
+    ]
+  },
+  {
+    "arm": "domain_single",
+    "repeat": 0,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 2,
+    "model_tokens": 190,
+    "seconds": 0.6561822999938158,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 76,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 278
+      },
+      {
+        "role": "Investigator",
+        "tokens": 114,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 268
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "domain_multi",
+    "repeat": 0,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 400,
+    "seconds": 1.748523699992802,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 76,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 131
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 114,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 588
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 128,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 613
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 321
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "full",
+    "repeat": 0,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 691,
+    "seconds": 2.445698399998946,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 173,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 669
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 211,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 809
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 225,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 775
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 108
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "no_replan",
+    "repeat": 0,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 691,
+    "seconds": 0.6174113000015495,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 173,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 87
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 211,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 153
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 225,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 165
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 133
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "no_rag",
+    "repeat": 0,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "review",
+    "top1": false,
+    "top3": true,
+    "ranked": [
+      "review",
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 691,
+    "seconds": 0.681488399990485,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 173,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 73
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 211,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 185
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 225,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 157
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 258
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_multi",
+    "repeat": 0,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 2,
+    "model_tokens": 384,
+    "seconds": 0.9154261999938171,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 173,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 78
+      },
+      {
+        "role": "Investigator",
+        "tokens": 211,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 750
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "no_evidence",
+    "repeat": 0,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 691,
+    "seconds": 0.7531106999958865,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 173,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 92
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 211,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 150
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 225,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 144
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 285
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "no_memory",
+    "repeat": 0,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 400,
+    "seconds": 1.1432670999929542,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 76,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 155
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 114,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 383
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 128,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 364
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 161
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "domain_single",
+    "repeat": 1,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 2,
+    "model_tokens": 190,
+    "seconds": 0.3681219999998575,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 76,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 125
+      },
+      {
+        "role": "Investigator",
+        "tokens": 114,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 146
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "domain_multi",
+    "repeat": 1,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 400,
+    "seconds": 0.6830279999994673,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 76,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 103
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 114,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 203
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 128,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 153
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 140
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "full",
+    "repeat": 1,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 691,
+    "seconds": 2.609260900004301,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 173,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 701
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 211,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 844
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 225,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 853
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 124
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "no_replan",
+    "repeat": 1,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 691,
+    "seconds": 0.6570938999939244,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 173,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 96
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 211,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 169
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 225,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 181
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 114
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "no_rag",
+    "repeat": 1,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "review",
+    "top1": false,
+    "top3": true,
+    "ranked": [
+      "review",
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 691,
+    "seconds": 0.6407401000033133,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 173,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 81
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 211,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 146
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 225,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 145
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 260
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_multi",
+    "repeat": 1,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 2,
+    "model_tokens": 384,
+    "seconds": 0.3230547999992268,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 173,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 93
+      },
+      {
+        "role": "Investigator",
+        "tokens": 211,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 144
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "no_evidence",
+    "repeat": 1,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 691,
+    "seconds": 0.7453000999958022,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 1,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 173,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 76
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 211,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 152
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 225,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 144
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 277
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "no_memory",
+    "repeat": 1,
+    "case": "Tba939bc825c0d0",
+    "gold": "fee_off_schedule",
+    "prediction": "fee_off_schedule",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "fee_off_schedule"
+    ],
+    "required_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "observed_tasks": [
+      "calculate_difference",
+      "ledger",
+      "settlement"
+    ],
+    "complete_tasks": true,
+    "calls": 4,
+    "model_tokens": 400,
+    "seconds": 0.901220599989756,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 3,
+    "knowledge_ids": [
+      "lifecycle-v1",
+      "cedar-v1",
+      "casebook-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 76,
+        "ok": true,
+        "choice": "ledger",
+        "ms": 153
+      },
+      {
+        "role": "Ledger Agent",
+        "tokens": 114,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 268
+      },
+      {
+        "role": "Settlement Agent",
+        "tokens": 128,
+        "ok": true,
+        "choice": "fee_off_schedule",
+        "ms": 268
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 82,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 128
+      }
+    ],
+    "anchored": true,
+    "citations": [
+      "E2",
+      "E3",
+      "RULE/cedar-v1"
+    ]
+  },
+  {
+    "arm": "domain_single",
+    "repeat": 0,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "deposit_absent",
+    "top1": false,
+    "top3": false,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 2,
+    "model_tokens": 175,
+    "seconds": 0.7241848999983631,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 247
+      },
+      {
+        "role": "Investigator",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 449
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "domain_multi",
+    "repeat": 0,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "deposit_absent",
+    "top1": false,
+    "top3": false,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.88375459999952,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 77
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 444
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 333
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "full",
+    "repeat": 0,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "review",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.37748839998675976,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 93
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 146
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 109
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_replan",
+    "repeat": 0,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "review",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.3656988000002457,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 87
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 139
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 112
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_rag",
+    "repeat": 0,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "review",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.32079859999066684,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 71
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 135
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 108
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_multi",
+    "repeat": 0,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "review",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 2,
+    "model_tokens": 175,
+    "seconds": 0.2572296999860555,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 85
+      },
+      {
+        "role": "Investigator",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 139
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_evidence",
+    "repeat": 0,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "deposit_absent",
+    "top1": false,
+    "top3": false,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.376197300007334,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 88
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 154
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 103
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_memory",
+    "repeat": 0,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "review",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.3621719000075245,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 80
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 136
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 116
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "domain_single",
+    "repeat": 1,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "deposit_absent",
+    "top1": false,
+    "top3": false,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 2,
+    "model_tokens": 175,
+    "seconds": 0.2645769999944605,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 75
+      },
+      {
+        "role": "Investigator",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 161
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "domain_multi",
+    "repeat": 1,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "deposit_absent",
+    "top1": false,
+    "top3": false,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.3803252999932738,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 78
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 149
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 125
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "full",
+    "repeat": 1,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "review",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.3491630000062287,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 72
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 141
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 106
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_replan",
+    "repeat": 1,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "review",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.388686799997231,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 76
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 153
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 130
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_rag",
+    "repeat": 1,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "review",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.3521266000025207,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 69
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 148
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 127
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_multi",
+    "repeat": 1,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "review",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 2,
+    "model_tokens": 175,
+    "seconds": 0.26707030000397936,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 77
+      },
+      {
+        "role": "Investigator",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 159
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_evidence",
+    "repeat": 1,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "deposit_absent",
+    "top1": false,
+    "top3": false,
+    "ranked": [
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.3915125000057742,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 95
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 158
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 110
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  },
+  {
+    "arm": "no_memory",
+    "repeat": 1,
+    "case": "P3de019e573e0ff",
+    "gold": "review",
+    "prediction": "review",
+    "top1": true,
+    "top3": true,
+    "ranked": [
+      "review",
+      "deposit_absent"
+    ],
+    "required_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "observed_tasks": [
+      "bank",
+      "calculate_difference"
+    ],
+    "complete_tasks": true,
+    "calls": 3,
+    "model_tokens": 254,
+    "seconds": 0.36189879999437835,
+    "continuations": 0,
+    "retries": 0,
+    "completed": true,
+    "tool_calls": 2,
+    "knowledge_ids": [
+      "casebook-v1",
+      "lifecycle-v1",
+      "sop-v1"
+    ],
+    "memories": 0,
+    "model_trace": [
+      {
+        "role": "Payment Planner",
+        "tokens": 69,
+        "ok": true,
+        "choice": "bank",
+        "ms": 87
+      },
+      {
+        "role": "Bank Agent",
+        "tokens": 106,
+        "ok": true,
+        "choice": "deposit_absent",
+        "ms": 134
+      },
+      {
+        "role": "Critic Agent",
+        "tokens": 79,
+        "ok": true,
+        "choice": "REVIEW",
+        "ms": 114
+      }
+    ],
+    "anchored": null,
+    "citations": []
+  }
+]

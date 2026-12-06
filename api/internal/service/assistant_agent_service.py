@@ -303,14 +303,16 @@ class AssistantAgentService(BaseService):
         agent_thoughts = {}
 
         def save_agent_thoughts():
-            self.conversation_service.save_agent_thoughts(
-                account_id=account.id,
-                app_id=assistant_agent_id,
-                app_config={"long_term_memory": {"enable": True}},
-                conversation_id=conversation.id,
-                message_id=message.id,
-                agent_thoughts=list(agent_thoughts.values()),
-            )
+            from .conversation_service import use_auxiliary_llm
+            with use_auxiliary_llm(llm if getattr(llm, "model_name", None) == "qwen-local" else None):
+                self.conversation_service.save_agent_thoughts(
+                    account_id=account.id,
+                    app_id=assistant_agent_id,
+                    app_config={"long_term_memory": {"enable": True}},
+                    conversation_id=conversation.id,
+                    message_id=message.id,
+                    agent_thoughts=list(agent_thoughts.values()),
+                )
 
         task_id = uuid4()
         agent_state = {
@@ -513,13 +515,15 @@ class AssistantAgentService(BaseService):
             f"辅助Agent介绍缓存未命中，调用LLM生成，账号ID: {account.id}, 指纹: {fingerprint}"
         )
 
-        # 7.准备DeepSeek模型并构建提示消息
-        llm = DeepSeekChat(
-            model="deepseek-chat",
-            temperature=0.7,
-            features=[ModelFeature.TOOL_CALL.value, ModelFeature.AGENT_THOUGHT.value],
-            metadata={},
-        )
+        config = LanguageModelService.get_assistant_agent_model_config()
+        if config["model"] == "qwen-local" and self.language_model_service is not None:
+            llm = self.language_model_service.load_language_model(config)
+        else:
+            llm = DeepSeekChat(
+                model="deepseek-chat", temperature=0.7,
+                features=[ModelFeature.TOOL_CALL.value, ModelFeature.AGENT_THOUGHT.value],
+                metadata={},
+            )
 
         prompt_messages = self._build_introduction_prompt_messages(
             account=account,

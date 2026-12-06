@@ -131,11 +131,9 @@ services:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
 
   llmops-weaviate:
-    image: semitechnologies/weaviate:1.39.13
+    image: ${WEAVIATE_IMAGE:-semitechnologies/weaviate:1.39.13}
     container_name: llmops-weaviate
     restart: always
-    env_file:
-      - ../api/.env
     environment:
       QUERY_DEFAULTS_LIMIT: 25
       AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'false'
@@ -148,7 +146,7 @@ services:
       AUTHORIZATION_ADMINLIST_ENABLED: 'true'
       AUTHORIZATION_ADMINLIST_USERS: ${WEAVIATE_USER:-admin@localhost}
     volumes:
-      - ./volumes/weaviate:/var/lib/weaviate
+      - ${WEAVIATE_STORAGE:-./volumes/weaviate}:/var/lib/weaviate
     ports:
       - "127.0.0.1:${WEAVIATE_HTTP_PORT:-8080}:8080"
       - "127.0.0.1:${WEAVIATE_GRPC_PORT:-50051}:50051"
@@ -178,3 +176,6 @@ services:
     ports:
       - "${NGINX_HTTP_PORT:-80}:80"
       - "${NGINX_HTTPS_PORT:-443}:443"
+
+volumes:
+  openagent_vectors:

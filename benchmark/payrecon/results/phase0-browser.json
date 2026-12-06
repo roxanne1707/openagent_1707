@@ -1,0 +1,445 @@
+{
+  "generator": "round2 P0 hand-authored fixture",
+  "model": "qwen-local",
+  "temperature": 0,
+  "format": "structured",
+  "language": "zh",
+  "turns": [
+    {
+      "query": "这笔 400 美元的出款有没有可能和另一笔合并到账？请查银行入账候选，再对比相关出款。",
+      "answer": "存在金额相符的合并入账候选。请复核出款引用与银行凭证。",
+      "tool_events": [
+        "find_bank_candidates",
+        "compare_payout_group",
+        "check_statement_coverage"
+      ],
+      "executions": [
+        {
+          "tool": "find_bank_candidates",
+          "args": {},
+          "result": {
+            "candidates": [
+              {
+                "id": "bank-c46417",
+                "file": "3dfb0c2c6085609fbfa8e0348609700df5f22bd90c89e74b1c129711e24eff54",
+                "row": 2,
+                "kind": "deposit",
+                "currency": "USD",
+                "amount": 100000,
+                "bank_reference": "bank-c46417"
+              }
+            ],
+            "truncated": false
+          },
+          "elapsed_ms": 1.51
+        },
+        {
+          "tool": "compare_payout_group",
+          "args": {
+            "bank_reference": "bank-c46417"
+          },
+          "result": {
+            "status": "candidate_only",
+            "bank": {
+              "id": "bank-c46417",
+              "file": "3dfb0c2c6085609fbfa8e0348609700df5f22bd90c89e74b1c129711e24eff54",
+              "row": 2,
+              "kind": "deposit",
+              "currency": "USD",
+              "amount": 100000
+            },
+            "groups": [
+              [
+                {
+                  "id": "out-a",
+                  "file": "53eb2dc143ef7d612d7c9064bb84f6a6ff6c6bccbfdbb352bd05c09e161f8e31",
+                  "row": 2,
+                  "kind": "payout",
+                  "currency": "USD",
+                  "amount": 40000
+                },
+                {
+                  "id": "out-b",
+                  "file": "53eb2dc143ef7d612d7c9064bb84f6a6ff6c6bccbfdbb352bd05c09e161f8e31",
+                  "row": 3,
+                  "kind": "payout",
+                  "currency": "USD",
+                  "amount": 60000
+                }
+              ]
+            ],
+            "truncated": false
+          },
+          "elapsed_ms": 1.72
+        },
+        {
+          "tool": "check_statement_coverage",
+          "args": {},
+          "result": {
+            "missing_dates": [],
+            "ranges": [
+              {
+                "source": "bank",
+                "channel": "JadePay",
+                "currency": "USD",
+                "from": "2026-06-07",
+                "to": "2026-06-10"
+              }
+            ],
+            "snapshot": "31fca974a7db4d80a2eabc89b66604eb"
+          },
+          "elapsed_ms": 1.31
+        }
+      ],
+      "actions": [
+        {
+          "decision": {
+            "tool": "find_bank_candidates",
+            "bank_reference": ""
+          },
+          "usage": {
+            "input_tokens": 171,
+            "output_tokens": 19,
+            "total_tokens": 190,
+            "input_token_details": {
+              "cache_read": 114
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "compare_payout_group",
+            "bank_reference": "bank-c46417"
+          },
+          "usage": {
+            "input_tokens": 324,
+            "output_tokens": 20,
+            "total_tokens": 344,
+            "input_token_details": {
+              "cache_read": 119
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "check_statement_coverage",
+            "bank_reference": "bank-c46417"
+          },
+          "usage": {
+            "input_tokens": 670,
+            "output_tokens": 19,
+            "total_tokens": 689,
+            "input_token_details": {
+              "cache_read": 119
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "stop",
+            "bank_reference": "bank-c46417"
+          },
+          "usage": {
+            "input_tokens": 781,
+            "output_tokens": 17,
+            "total_tokens": 798,
+            "input_token_details": {
+              "cache_read": 121
+            },
+            "output_token_details": {}
+          }
+        }
+      ],
+      "error": null,
+      "agent_end": true,
+      "seconds": 11.451,
+      "history_messages": 0,
+      "case_id": "90886adeb37c4ae0b438741fe2ba6237",
+      "snapshot": "31fca974a7db4d80a2eabc89b66604eb",
+      "message_id": "5882e7fc-15b8-41fa-9bce-191fb06d2341",
+      "reread_status": 200,
+      "foreign_owner_status": 404,
+      "wrong_case_status": 404,
+      "same_evidence": true
+    },
+    {
+      "query": "还是这笔出款，你实际查了哪几天的银行账单？",
+      "answer": "存在金额相符的合并入账候选。请复核出款引用与银行凭证。",
+      "tool_events": [
+        "check_statement_coverage",
+        "find_bank_candidates",
+        "compare_payout_group"
+      ],
+      "executions": [
+        {
+          "tool": "check_statement_coverage",
+          "args": {},
+          "result": {
+            "missing_dates": [],
+            "ranges": [
+              {
+                "source": "bank",
+                "channel": "JadePay",
+                "currency": "USD",
+                "from": "2026-06-07",
+                "to": "2026-06-10"
+              }
+            ],
+            "snapshot": "31fca974a7db4d80a2eabc89b66604eb"
+          },
+          "elapsed_ms": 1.42
+        },
+        {
+          "tool": "find_bank_candidates",
+          "args": {},
+          "result": {
+            "candidates": [
+              {
+                "id": "bank-c46417",
+                "file": "3dfb0c2c6085609fbfa8e0348609700df5f22bd90c89e74b1c129711e24eff54",
+                "row": 2,
+                "kind": "deposit",
+                "currency": "USD",
+                "amount": 100000,
+                "bank_reference": "bank-c46417"
+              }
+            ],
+            "truncated": false
+          },
+          "elapsed_ms": 1.3
+        },
+        {
+          "tool": "compare_payout_group",
+          "args": {
+            "bank_reference": "bank-c46417"
+          },
+          "result": {
+            "status": "candidate_only",
+            "bank": {
+              "id": "bank-c46417",
+              "file": "3dfb0c2c6085609fbfa8e0348609700df5f22bd90c89e74b1c129711e24eff54",
+              "row": 2,
+              "kind": "deposit",
+              "currency": "USD",
+              "amount": 100000
+            },
+            "groups": [
+              [
+                {
+                  "id": "out-a",
+                  "file": "53eb2dc143ef7d612d7c9064bb84f6a6ff6c6bccbfdbb352bd05c09e161f8e31",
+                  "row": 2,
+                  "kind": "payout",
+                  "currency": "USD",
+                  "amount": 40000
+                },
+                {
+                  "id": "out-b",
+                  "file": "53eb2dc143ef7d612d7c9064bb84f6a6ff6c6bccbfdbb352bd05c09e161f8e31",
+                  "row": 3,
+                  "kind": "payout",
+                  "currency": "USD",
+                  "amount": 60000
+                }
+              ]
+            ],
+            "truncated": false
+          },
+          "elapsed_ms": 1.67
+        }
+      ],
+      "actions": [
+        {
+          "decision": {
+            "tool": "check_statement_coverage",
+            "bank_reference": ""
+          },
+          "usage": {
+            "input_tokens": 216,
+            "output_tokens": 15,
+            "total_tokens": 231,
+            "input_token_details": {
+              "cache_read": 176
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "find_bank_candidates",
+            "bank_reference": ""
+          },
+          "usage": {
+            "input_tokens": 329,
+            "output_tokens": 15,
+            "total_tokens": 344,
+            "input_token_details": {
+              "cache_read": 176
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "compare_payout_group",
+            "bank_reference": "bank-c46417"
+          },
+          "usage": {
+            "input_tokens": 479,
+            "output_tokens": 23,
+            "total_tokens": 502,
+            "input_token_details": {
+              "cache_read": 176
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "stop",
+            "bank_reference": "bank-c46417"
+          },
+          "usage": {
+            "input_tokens": 825,
+            "output_tokens": 28,
+            "total_tokens": 853,
+            "input_token_details": {
+              "cache_read": 176
+            },
+            "output_token_details": {}
+          }
+        }
+      ],
+      "error": null,
+      "agent_end": true,
+      "seconds": 9.325,
+      "history_messages": 2,
+      "case_id": "90886adeb37c4ae0b438741fe2ba6237",
+      "snapshot": "31fca974a7db4d80a2eabc89b66604eb",
+      "message_id": "cc81e333-ebc7-486a-83c0-2dc41f6308d5",
+      "reread_status": 200,
+      "foreign_owner_status": 404,
+      "wrong_case_status": 404,
+      "same_evidence": true
+    },
+    {
+      "query": "这笔出款查不到银行入账。请检查银行账单具体漏了哪一天。",
+      "answer": "现有银行账单缺少 2026-06-08",
+      "tool_events": [
+        "check_statement_coverage",
+        "find_bank_candidates"
+      ],
+      "executions": [
+        {
+          "tool": "check_statement_coverage",
+          "args": {},
+          "result": {
+            "missing_dates": [
+              "2026-06-08"
+            ],
+            "ranges": [
+              {
+                "source": "bank",
+                "channel": "CedarPay",
+                "currency": "USD",
+                "from": "2026-06-07",
+                "to": "2026-06-07"
+              },
+              {
+                "source": "bank",
+                "channel": "CedarPay",
+                "currency": "USD",
+                "from": "2026-06-09",
+                "to": "2026-06-10"
+              }
+            ],
+            "snapshot": "31fca974a7db4d80a2eabc89b66604eb"
+          },
+          "elapsed_ms": 1.13
+        },
+        {
+          "tool": "find_bank_candidates",
+          "args": {},
+          "result": {
+            "candidates": [],
+            "truncated": false
+          },
+          "elapsed_ms": 1.24
+        }
+      ],
+      "actions": [
+        {
+          "decision": {
+            "tool": "check_statement_coverage",
+            "bank_reference": ""
+          },
+          "usage": {
+            "input_tokens": 158,
+            "output_tokens": 19,
+            "total_tokens": 177,
+            "input_token_details": {
+              "cache_read": 119
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "find_bank_candidates",
+            "bank_reference": ""
+          },
+          "usage": {
+            "input_tokens": 332,
+            "output_tokens": 23,
+            "total_tokens": 355,
+            "input_token_details": {
+              "cache_read": 114
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "stop",
+            "bank_reference": ""
+          },
+          "usage": {
+            "input_tokens": 362,
+            "output_tokens": 20,
+            "total_tokens": 382,
+            "input_token_details": {
+              "cache_read": 114
+            },
+            "output_token_details": {}
+          }
+        }
+      ],
+      "error": null,
+      "agent_end": true,
+      "seconds": 4.636,
+      "history_messages": 0,
+      "case_id": "4485b8c45d3b477db3b9470a5b75b365",
+      "snapshot": "31fca974a7db4d80a2eabc89b66604eb",
+      "message_id": "00c74b19-d49a-48cb-a109-293344a55624",
+      "reread_status": 200,
+      "foreign_owner_status": 404,
+      "wrong_case_status": 404,
+      "same_evidence": true
+    }
+  ],
+  "browser_reload": true,
+  "checks": {
+    "new_bank_evidence": true,
+    "dependent_tool_call": true,
+    "multi_turn_coverage": true,
+    "correct_gap": true,
+    "reread_persisted": true,
+    "browser_reload_if_requested": true,
+    "tenant_denied": true,
+    "finished_turns": true,
+    "human_state_preserved": true
+  }
+}

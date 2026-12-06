@@ -40,7 +40,11 @@ class _QueryStub:
 
 
 class TestVectorDatabaseService:
-    def test_vector_store_property_should_construct_store_instance(self, monkeypatch):
+    @pytest.mark.parametrize("collection", [None, "DatasetMiniLM"])
+    def test_vector_store_property_should_construct_store_instance(self, monkeypatch, collection):
+        monkeypatch.delenv("WEAVIATE_DATASET_COLLECTION", raising=False)
+        if collection:
+            monkeypatch.setenv("WEAVIATE_DATASET_COLLECTION", collection)
         captures = []
 
         class _FakeVectorStore:
@@ -58,15 +62,19 @@ class TestVectorDatabaseService:
 
         assert isinstance(vector_store, _FakeVectorStore)
         assert captures[0]["client"] is client
-        assert captures[0]["index_name"] == "Dataset"
+        assert captures[0]["index_name"] == (collection or "Dataset")
         assert captures[0]["text_key"] == "text"
         assert captures[0]["embedding"] == "cache-emb"
 
-    def test_collection_property_should_return_named_collection(self):
+    @pytest.mark.parametrize("collection", [None, "DatasetMiniLM"])
+    def test_collection_property_should_return_named_collection(self, monkeypatch, collection):
+        monkeypatch.delenv("WEAVIATE_DATASET_COLLECTION", raising=False)
+        if collection:
+            monkeypatch.setenv("WEAVIATE_DATASET_COLLECTION", collection)
         client = SimpleNamespace(collections=SimpleNamespace(get=lambda name: f"collection:{name}"))
         service = VectorDatabaseService(
             weaviate=SimpleNamespace(client=client),
             embeddings_service=SimpleNamespace(cache_backed_embeddings="cache-emb"),
         )
 
-        assert service.collection == "collection:Dataset"
+        assert service.collection == f"collection:{collection or 'Dataset'}"

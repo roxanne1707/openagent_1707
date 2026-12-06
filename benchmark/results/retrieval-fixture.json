@@ -1,0 +1,1566 @@
+{
+  "segments": [
+    {
+      "text": "Aster Core operations handbook. Audit events remain available for 7 days.",
+      "document_id": "Aster Core",
+      "segment_id": "Aster-Core-retention"
+    },
+    {
+      "text": "Aster Core operations handbook. 4 build jobs may execute at the same time.",
+      "document_id": "Aster Core",
+      "segment_id": "Aster-Core-concurrency"
+    },
+    {
+      "text": "Aster Core operations handbook. An idle connection is closed after 15 minutes.",
+      "document_id": "Aster Core",
+      "segment_id": "Aster-Core-timeout"
+    },
+    {
+      "text": "Aster Core operations handbook. Offline snapshots are rotated every 24 hours.",
+      "document_id": "Aster Core",
+      "segment_id": "Aster-Core-archive"
+    },
+    {
+      "text": "Aster Core operations handbook. Each workspace can store 50 gigabytes of artifacts.",
+      "document_id": "Aster Core",
+      "segment_id": "Aster-Core-quota"
+    },
+    {
+      "text": "Aster Plus operations handbook. Audit events remain available for 14 days.",
+      "document_id": "Aster Plus",
+      "segment_id": "Aster-Plus-retention"
+    },
+    {
+      "text": "Aster Plus operations handbook. 8 build jobs may execute at the same time.",
+      "document_id": "Aster Plus",
+      "segment_id": "Aster-Plus-concurrency"
+    },
+    {
+      "text": "Aster Plus operations handbook. An idle connection is closed after 30 minutes.",
+      "document_id": "Aster Plus",
+      "segment_id": "Aster-Plus-timeout"
+    },
+    {
+      "text": "Aster Plus operations handbook. Offline snapshots are rotated every 48 hours.",
+      "document_id": "Aster Plus",
+      "segment_id": "Aster-Plus-archive"
+    },
+    {
+      "text": "Aster Plus operations handbook. Each workspace can store 100 gigabytes of artifacts.",
+      "document_id": "Aster Plus",
+      "segment_id": "Aster-Plus-quota"
+    },
+    {
+      "text": "Birch Core operations handbook. Audit events remain available for 14 days.",
+      "document_id": "Birch Core",
+      "segment_id": "Birch-Core-retention"
+    },
+    {
+      "text": "Birch Core operations handbook. 6 build jobs may execute at the same time.",
+      "document_id": "Birch Core",
+      "segment_id": "Birch-Core-concurrency"
+    },
+    {
+      "text": "Birch Core operations handbook. An idle connection is closed after 20 minutes.",
+      "document_id": "Birch Core",
+      "segment_id": "Birch-Core-timeout"
+    },
+    {
+      "text": "Birch Core operations handbook. Offline snapshots are rotated every 30 hours.",
+      "document_id": "Birch Core",
+      "segment_id": "Birch-Core-archive"
+    },
+    {
+      "text": "Birch Core operations handbook. Each workspace can store 60 gigabytes of artifacts.",
+      "document_id": "Birch Core",
+      "segment_id": "Birch-Core-quota"
+    },
+    {
+      "text": "Birch Plus operations handbook. Audit events remain available for 28 days.",
+      "document_id": "Birch Plus",
+      "segment_id": "Birch-Plus-retention"
+    },
+    {
+      "text": "Birch Plus operations handbook. 12 build jobs may execute at the same time.",
+      "document_id": "Birch Plus",
+      "segment_id": "Birch-Plus-concurrency"
+    },
+    {
+      "text": "Birch Plus operations handbook. An idle connection is closed after 40 minutes.",
+      "document_id": "Birch Plus",
+      "segment_id": "Birch-Plus-timeout"
+    },
+    {
+      "text": "Birch Plus operations handbook. Offline snapshots are rotated every 60 hours.",
+      "document_id": "Birch Plus",
+      "segment_id": "Birch-Plus-archive"
+    },
+    {
+      "text": "Birch Plus operations handbook. Each workspace can store 120 gigabytes of artifacts.",
+      "document_id": "Birch Plus",
+      "segment_id": "Birch-Plus-quota"
+    },
+    {
+      "text": "Cedar Core operations handbook. Audit events remain available for 21 days.",
+      "document_id": "Cedar Core",
+      "segment_id": "Cedar-Core-retention"
+    },
+    {
+      "text": "Cedar Core operations handbook. 8 build jobs may execute at the same time.",
+      "document_id": "Cedar Core",
+      "segment_id": "Cedar-Core-concurrency"
+    },
+    {
+      "text": "Cedar Core operations handbook. An idle connection is closed after 25 minutes.",
+      "document_id": "Cedar Core",
+      "segment_id": "Cedar-Core-timeout"
+    },
+    {
+      "text": "Cedar Core operations handbook. Offline snapshots are rotated every 36 hours.",
+      "document_id": "Cedar Core",
+      "segment_id": "Cedar-Core-archive"
+    },
+    {
+      "text": "Cedar Core operations handbook. Each workspace can store 70 gigabytes of artifacts.",
+      "document_id": "Cedar Core",
+      "segment_id": "Cedar-Core-quota"
+    },
+    {
+      "text": "Cedar Plus operations handbook. Audit events remain available for 42 days.",
+      "document_id": "Cedar Plus",
+      "segment_id": "Cedar-Plus-retention"
+    },
+    {
+      "text": "Cedar Plus operations handbook. 16 build jobs may execute at the same time.",
+      "document_id": "Cedar Plus",
+      "segment_id": "Cedar-Plus-concurrency"
+    },
+    {
+      "text": "Cedar Plus operations handbook. An idle connection is closed after 50 minutes.",
+      "document_id": "Cedar Plus",
+      "segment_id": "Cedar-Plus-timeout"
+    },
+    {
+      "text": "Cedar Plus operations handbook. Offline snapshots are rotated every 72 hours.",
+      "document_id": "Cedar Plus",
+      "segment_id": "Cedar-Plus-archive"
+    },
+    {
+      "text": "Cedar Plus operations handbook. Each workspace can store 140 gigabytes of artifacts.",
+      "document_id": "Cedar Plus",
+      "segment_id": "Cedar-Plus-quota"
+    },
+    {
+      "text": "Elm Core operations handbook. Audit events remain available for 28 days.",
+      "document_id": "Elm Core",
+      "segment_id": "Elm-Core-retention"
+    },
+    {
+      "text": "Elm Core operations handbook. 10 build jobs may execute at the same time.",
+      "document_id": "Elm Core",
+      "segment_id": "Elm-Core-concurrency"
+    },
+    {
+      "text": "Elm Core operations handbook. An idle connection is closed after 30 minutes.",
+      "document_id": "Elm Core",
+      "segment_id": "Elm-Core-timeout"
+    },
+    {
+      "text": "Elm Core operations handbook. Offline snapshots are rotated every 42 hours.",
+      "document_id": "Elm Core",
+      "segment_id": "Elm-Core-archive"
+    },
+    {
+      "text": "Elm Core operations handbook. Each workspace can store 80 gigabytes of artifacts.",
+      "document_id": "Elm Core",
+      "segment_id": "Elm-Core-quota"
+    },
+    {
+      "text": "Elm Plus operations handbook. Audit events remain available for 56 days.",
+      "document_id": "Elm Plus",
+      "segment_id": "Elm-Plus-retention"
+    },
+    {
+      "text": "Elm Plus operations handbook. 20 build jobs may execute at the same time.",
+      "document_id": "Elm Plus",
+      "segment_id": "Elm-Plus-concurrency"
+    },
+    {
+      "text": "Elm Plus operations handbook. An idle connection is closed after 60 minutes.",
+      "document_id": "Elm Plus",
+      "segment_id": "Elm-Plus-timeout"
+    },
+    {
+      "text": "Elm Plus operations handbook. Offline snapshots are rotated every 84 hours.",
+      "document_id": "Elm Plus",
+      "segment_id": "Elm-Plus-archive"
+    },
+    {
+      "text": "Elm Plus operations handbook. Each workspace can store 160 gigabytes of artifacts.",
+      "document_id": "Elm Plus",
+      "segment_id": "Elm-Plus-quota"
+    },
+    {
+      "text": "Maple Core operations handbook. Audit events remain available for 35 days.",
+      "document_id": "Maple Core",
+      "segment_id": "Maple-Core-retention"
+    },
+    {
+      "text": "Maple Core operations handbook. 12 build jobs may execute at the same time.",
+      "document_id": "Maple Core",
+      "segment_id": "Maple-Core-concurrency"
+    },
+    {
+      "text": "Maple Core operations handbook. An idle connection is closed after 35 minutes.",
+      "document_id": "Maple Core",
+      "segment_id": "Maple-Core-timeout"
+    },
+    {
+      "text": "Maple Core operations handbook. Offline snapshots are rotated every 48 hours.",
+      "document_id": "Maple Core",
+      "segment_id": "Maple-Core-archive"
+    },
+    {
+      "text": "Maple Core operations handbook. Each workspace can store 90 gigabytes of artifacts.",
+      "document_id": "Maple Core",
+      "segment_id": "Maple-Core-quota"
+    },
+    {
+      "text": "Maple Plus operations handbook. Audit events remain available for 70 days.",
+      "document_id": "Maple Plus",
+      "segment_id": "Maple-Plus-retention"
+    },
+    {
+      "text": "Maple Plus operations handbook. 24 build jobs may execute at the same time.",
+      "document_id": "Maple Plus",
+      "segment_id": "Maple-Plus-concurrency"
+    },
+    {
+      "text": "Maple Plus operations handbook. An idle connection is closed after 70 minutes.",
+      "document_id": "Maple Plus",
+      "segment_id": "Maple-Plus-timeout"
+    },
+    {
+      "text": "Maple Plus operations handbook. Offline snapshots are rotated every 96 hours.",
+      "document_id": "Maple Plus",
+      "segment_id": "Maple-Plus-archive"
+    },
+    {
+      "text": "Maple Plus operations handbook. Each workspace can store 180 gigabytes of artifacts.",
+      "document_id": "Maple Plus",
+      "segment_id": "Maple-Plus-quota"
+    },
+    {
+      "text": "Larch Core operations handbook. Audit events remain available for 42 days.",
+      "document_id": "Larch Core",
+      "segment_id": "Larch-Core-retention"
+    },
+    {
+      "text": "Larch Core operations handbook. 14 build jobs may execute at the same time.",
+      "document_id": "Larch Core",
+      "segment_id": "Larch-Core-concurrency"
+    },
+    {
+      "text": "Larch Core operations handbook. An idle connection is closed after 40 minutes.",
+      "document_id": "Larch Core",
+      "segment_id": "Larch-Core-timeout"
+    },
+    {
+      "text": "Larch Core operations handbook. Offline snapshots are rotated every 54 hours.",
+      "document_id": "Larch Core",
+      "segment_id": "Larch-Core-archive"
+    },
+    {
+      "text": "Larch Core operations handbook. Each workspace can store 100 gigabytes of artifacts.",
+      "document_id": "Larch Core",
+      "segment_id": "Larch-Core-quota"
+    },
+    {
+      "text": "Larch Plus operations handbook. Audit events remain available for 84 days.",
+      "document_id": "Larch Plus",
+      "segment_id": "Larch-Plus-retention"
+    },
+    {
+      "text": "Larch Plus operations handbook. 28 build jobs may execute at the same time.",
+      "document_id": "Larch Plus",
+      "segment_id": "Larch-Plus-concurrency"
+    },
+    {
+      "text": "Larch Plus operations handbook. An idle connection is closed after 80 minutes.",
+      "document_id": "Larch Plus",
+      "segment_id": "Larch-Plus-timeout"
+    },
+    {
+      "text": "Larch Plus operations handbook. Offline snapshots are rotated every 108 hours.",
+      "document_id": "Larch Plus",
+      "segment_id": "Larch-Plus-archive"
+    },
+    {
+      "text": "Larch Plus operations handbook. Each workspace can store 200 gigabytes of artifacts.",
+      "document_id": "Larch Plus",
+      "segment_id": "Larch-Plus-quota"
+    },
+    {
+      "text": "Juniper Core operations handbook. Audit events remain available for 49 days.",
+      "document_id": "Juniper Core",
+      "segment_id": "Juniper-Core-retention"
+    },
+    {
+      "text": "Juniper Core operations handbook. 16 build jobs may execute at the same time.",
+      "document_id": "Juniper Core",
+      "segment_id": "Juniper-Core-concurrency"
+    },
+    {
+      "text": "Juniper Core operations handbook. An idle connection is closed after 45 minutes.",
+      "document_id": "Juniper Core",
+      "segment_id": "Juniper-Core-timeout"
+    },
+    {
+      "text": "Juniper Core operations handbook. Offline snapshots are rotated every 60 hours.",
+      "document_id": "Juniper Core",
+      "segment_id": "Juniper-Core-archive"
+    },
+    {
+      "text": "Juniper Core operations handbook. Each workspace can store 110 gigabytes of artifacts.",
+      "document_id": "Juniper Core",
+      "segment_id": "Juniper-Core-quota"
+    },
+    {
+      "text": "Juniper Plus operations handbook. Audit events remain available for 98 days.",
+      "document_id": "Juniper Plus",
+      "segment_id": "Juniper-Plus-retention"
+    },
+    {
+      "text": "Juniper Plus operations handbook. 32 build jobs may execute at the same time.",
+      "document_id": "Juniper Plus",
+      "segment_id": "Juniper-Plus-concurrency"
+    },
+    {
+      "text": "Juniper Plus operations handbook. An idle connection is closed after 90 minutes.",
+      "document_id": "Juniper Plus",
+      "segment_id": "Juniper-Plus-timeout"
+    },
+    {
+      "text": "Juniper Plus operations handbook. Offline snapshots are rotated every 120 hours.",
+      "document_id": "Juniper Plus",
+      "segment_id": "Juniper-Plus-archive"
+    },
+    {
+      "text": "Juniper Plus operations handbook. Each workspace can store 220 gigabytes of artifacts.",
+      "document_id": "Juniper Plus",
+      "segment_id": "Juniper-Plus-quota"
+    },
+    {
+      "text": "Willow Core operations handbook. Audit events remain available for 56 days.",
+      "document_id": "Willow Core",
+      "segment_id": "Willow-Core-retention"
+    },
+    {
+      "text": "Willow Core operations handbook. 18 build jobs may execute at the same time.",
+      "document_id": "Willow Core",
+      "segment_id": "Willow-Core-concurrency"
+    },
+    {
+      "text": "Willow Core operations handbook. An idle connection is closed after 50 minutes.",
+      "document_id": "Willow Core",
+      "segment_id": "Willow-Core-timeout"
+    },
+    {
+      "text": "Willow Core operations handbook. Offline snapshots are rotated every 66 hours.",
+      "document_id": "Willow Core",
+      "segment_id": "Willow-Core-archive"
+    },
+    {
+      "text": "Willow Core operations handbook. Each workspace can store 120 gigabytes of artifacts.",
+      "document_id": "Willow Core",
+      "segment_id": "Willow-Core-quota"
+    },
+    {
+      "text": "Willow Plus operations handbook. Audit events remain available for 112 days.",
+      "document_id": "Willow Plus",
+      "segment_id": "Willow-Plus-retention"
+    },
+    {
+      "text": "Willow Plus operations handbook. 36 build jobs may execute at the same time.",
+      "document_id": "Willow Plus",
+      "segment_id": "Willow-Plus-concurrency"
+    },
+    {
+      "text": "Willow Plus operations handbook. An idle connection is closed after 100 minutes.",
+      "document_id": "Willow Plus",
+      "segment_id": "Willow-Plus-timeout"
+    },
+    {
+      "text": "Willow Plus operations handbook. Offline snapshots are rotated every 132 hours.",
+      "document_id": "Willow Plus",
+      "segment_id": "Willow-Plus-archive"
+    },
+    {
+      "text": "Willow Plus operations handbook. Each workspace can store 240 gigabytes of artifacts.",
+      "document_id": "Willow Plus",
+      "segment_id": "Willow-Plus-quota"
+    },
+    {
+      "text": "Ash Core operations handbook. Audit events remain available for 63 days.",
+      "document_id": "Ash Core",
+      "segment_id": "Ash-Core-retention"
+    },
+    {
+      "text": "Ash Core operations handbook. 20 build jobs may execute at the same time.",
+      "document_id": "Ash Core",
+      "segment_id": "Ash-Core-concurrency"
+    },
+    {
+      "text": "Ash Core operations handbook. An idle connection is closed after 55 minutes.",
+      "document_id": "Ash Core",
+      "segment_id": "Ash-Core-timeout"
+    },
+    {
+      "text": "Ash Core operations handbook. Offline snapshots are rotated every 72 hours.",
+      "document_id": "Ash Core",
+      "segment_id": "Ash-Core-archive"
+    },
+    {
+      "text": "Ash Core operations handbook. Each workspace can store 130 gigabytes of artifacts.",
+      "document_id": "Ash Core",
+      "segment_id": "Ash-Core-quota"
+    },
+    {
+      "text": "Ash Plus operations handbook. Audit events remain available for 126 days.",
+      "document_id": "Ash Plus",
+      "segment_id": "Ash-Plus-retention"
+    },
+    {
+      "text": "Ash Plus operations handbook. 40 build jobs may execute at the same time.",
+      "document_id": "Ash Plus",
+      "segment_id": "Ash-Plus-concurrency"
+    },
+    {
+      "text": "Ash Plus operations handbook. An idle connection is closed after 110 minutes.",
+      "document_id": "Ash Plus",
+      "segment_id": "Ash-Plus-timeout"
+    },
+    {
+      "text": "Ash Plus operations handbook. Offline snapshots are rotated every 144 hours.",
+      "document_id": "Ash Plus",
+      "segment_id": "Ash-Plus-archive"
+    },
+    {
+      "text": "Ash Plus operations handbook. Each workspace can store 260 gigabytes of artifacts.",
+      "document_id": "Ash Plus",
+      "segment_id": "Ash-Plus-quota"
+    },
+    {
+      "text": "Poplar Core operations handbook. Audit events remain available for 70 days.",
+      "document_id": "Poplar Core",
+      "segment_id": "Poplar-Core-retention"
+    },
+    {
+      "text": "Poplar Core operations handbook. 22 build jobs may execute at the same time.",
+      "document_id": "Poplar Core",
+      "segment_id": "Poplar-Core-concurrency"
+    },
+    {
+      "text": "Poplar Core operations handbook. An idle connection is closed after 60 minutes.",
+      "document_id": "Poplar Core",
+      "segment_id": "Poplar-Core-timeout"
+    },
+    {
+      "text": "Poplar Core operations handbook. Offline snapshots are rotated every 78 hours.",
+      "document_id": "Poplar Core",
+      "segment_id": "Poplar-Core-archive"
+    },
+    {
+      "text": "Poplar Core operations handbook. Each workspace can store 140 gigabytes of artifacts.",
+      "document_id": "Poplar Core",
+      "segment_id": "Poplar-Core-quota"
+    },
+    {
+      "text": "Poplar Plus operations handbook. Audit events remain available for 140 days.",
+      "document_id": "Poplar Plus",
+      "segment_id": "Poplar-Plus-retention"
+    },
+    {
+      "text": "Poplar Plus operations handbook. 44 build jobs may execute at the same time.",
+      "document_id": "Poplar Plus",
+      "segment_id": "Poplar-Plus-concurrency"
+    },
+    {
+      "text": "Poplar Plus operations handbook. An idle connection is closed after 120 minutes.",
+      "document_id": "Poplar Plus",
+      "segment_id": "Poplar-Plus-timeout"
+    },
+    {
+      "text": "Poplar Plus operations handbook. Offline snapshots are rotated every 156 hours.",
+      "document_id": "Poplar Plus",
+      "segment_id": "Poplar-Plus-archive"
+    },
+    {
+      "text": "Poplar Plus operations handbook. Each workspace can store 280 gigabytes of artifacts.",
+      "document_id": "Poplar Plus",
+      "segment_id": "Poplar-Plus-quota"
+    },
+    {
+      "text": "Spruce Core operations handbook. Audit events remain available for 77 days.",
+      "document_id": "Spruce Core",
+      "segment_id": "Spruce-Core-retention"
+    },
+    {
+      "text": "Spruce Core operations handbook. 24 build jobs may execute at the same time.",
+      "document_id": "Spruce Core",
+      "segment_id": "Spruce-Core-concurrency"
+    },
+    {
+      "text": "Spruce Core operations handbook. An idle connection is closed after 65 minutes.",
+      "document_id": "Spruce Core",
+      "segment_id": "Spruce-Core-timeout"
+    },
+    {
+      "text": "Spruce Core operations handbook. Offline snapshots are rotated every 84 hours.",
+      "document_id": "Spruce Core",
+      "segment_id": "Spruce-Core-archive"
+    },
+    {
+      "text": "Spruce Core operations handbook. Each workspace can store 150 gigabytes of artifacts.",
+      "document_id": "Spruce Core",
+      "segment_id": "Spruce-Core-quota"
+    },
+    {
+      "text": "Spruce Plus operations handbook. Audit events remain available for 154 days.",
+      "document_id": "Spruce Plus",
+      "segment_id": "Spruce-Plus-retention"
+    },
+    {
+      "text": "Spruce Plus operations handbook. 48 build jobs may execute at the same time.",
+      "document_id": "Spruce Plus",
+      "segment_id": "Spruce-Plus-concurrency"
+    },
+    {
+      "text": "Spruce Plus operations handbook. An idle connection is closed after 130 minutes.",
+      "document_id": "Spruce Plus",
+      "segment_id": "Spruce-Plus-timeout"
+    },
+    {
+      "text": "Spruce Plus operations handbook. Offline snapshots are rotated every 168 hours.",
+      "document_id": "Spruce Plus",
+      "segment_id": "Spruce-Plus-archive"
+    },
+    {
+      "text": "Spruce Plus operations handbook. Each workspace can store 300 gigabytes of artifacts.",
+      "document_id": "Spruce Plus",
+      "segment_id": "Spruce-Plus-quota"
+    },
+    {
+      "text": "Alder Core operations handbook. Audit events remain available for 84 days.",
+      "document_id": "Alder Core",
+      "segment_id": "Alder-Core-retention"
+    },
+    {
+      "text": "Alder Core operations handbook. 26 build jobs may execute at the same time.",
+      "document_id": "Alder Core",
+      "segment_id": "Alder-Core-concurrency"
+    },
+    {
+      "text": "Alder Core operations handbook. An idle connection is closed after 70 minutes.",
+      "document_id": "Alder Core",
+      "segment_id": "Alder-Core-timeout"
+    },
+    {
+      "text": "Alder Core operations handbook. Offline snapshots are rotated every 90 hours.",
+      "document_id": "Alder Core",
+      "segment_id": "Alder-Core-archive"
+    },
+    {
+      "text": "Alder Core operations handbook. Each workspace can store 160 gigabytes of artifacts.",
+      "document_id": "Alder Core",
+      "segment_id": "Alder-Core-quota"
+    },
+    {
+      "text": "Alder Plus operations handbook. Audit events remain available for 168 days.",
+      "document_id": "Alder Plus",
+      "segment_id": "Alder-Plus-retention"
+    },
+    {
+      "text": "Alder Plus operations handbook. 52 build jobs may execute at the same time.",
+      "document_id": "Alder Plus",
+      "segment_id": "Alder-Plus-concurrency"
+    },
+    {
+      "text": "Alder Plus operations handbook. An idle connection is closed after 140 minutes.",
+      "document_id": "Alder Plus",
+      "segment_id": "Alder-Plus-timeout"
+    },
+    {
+      "text": "Alder Plus operations handbook. Offline snapshots are rotated every 180 hours.",
+      "document_id": "Alder Plus",
+      "segment_id": "Alder-Plus-archive"
+    },
+    {
+      "text": "Alder Plus operations handbook. Each workspace can store 320 gigabytes of artifacts.",
+      "document_id": "Alder Plus",
+      "segment_id": "Alder-Plus-quota"
+    }
+  ],
+  "questions": [
+    {
+      "question": "How long are audit logs kept for Aster Core?",
+      "answer": "Audit events remain available for 7 days.",
+      "document": "Aster Core",
+      "gold": [
+        "Aster-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Aster Core?",
+      "answer": "4 build jobs may execute at the same time.",
+      "document": "Aster Core",
+      "gold": [
+        "Aster-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Aster Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 15 minutes.",
+      "document": "Aster Core",
+      "gold": [
+        "Aster-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Aster Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 24 hours.",
+      "document": "Aster Core",
+      "gold": [
+        "Aster-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Aster Core provide?",
+      "answer": "Each workspace can store 50 gigabytes of artifacts.",
+      "document": "Aster Core",
+      "gold": [
+        "Aster-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Aster Plus?",
+      "answer": "Audit events remain available for 14 days.",
+      "document": "Aster Plus",
+      "gold": [
+        "Aster-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Aster Plus?",
+      "answer": "8 build jobs may execute at the same time.",
+      "document": "Aster Plus",
+      "gold": [
+        "Aster-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Aster Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 30 minutes.",
+      "document": "Aster Plus",
+      "gold": [
+        "Aster-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Aster Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 48 hours.",
+      "document": "Aster Plus",
+      "gold": [
+        "Aster-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Aster Plus provide?",
+      "answer": "Each workspace can store 100 gigabytes of artifacts.",
+      "document": "Aster Plus",
+      "gold": [
+        "Aster-Plus-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Birch Core?",
+      "answer": "Audit events remain available for 14 days.",
+      "document": "Birch Core",
+      "gold": [
+        "Birch-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Birch Core?",
+      "answer": "6 build jobs may execute at the same time.",
+      "document": "Birch Core",
+      "gold": [
+        "Birch-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Birch Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 20 minutes.",
+      "document": "Birch Core",
+      "gold": [
+        "Birch-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Birch Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 30 hours.",
+      "document": "Birch Core",
+      "gold": [
+        "Birch-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Birch Core provide?",
+      "answer": "Each workspace can store 60 gigabytes of artifacts.",
+      "document": "Birch Core",
+      "gold": [
+        "Birch-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Birch Plus?",
+      "answer": "Audit events remain available for 28 days.",
+      "document": "Birch Plus",
+      "gold": [
+        "Birch-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Birch Plus?",
+      "answer": "12 build jobs may execute at the same time.",
+      "document": "Birch Plus",
+      "gold": [
+        "Birch-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Birch Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 40 minutes.",
+      "document": "Birch Plus",
+      "gold": [
+        "Birch-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Birch Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 60 hours.",
+      "document": "Birch Plus",
+      "gold": [
+        "Birch-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Birch Plus provide?",
+      "answer": "Each workspace can store 120 gigabytes of artifacts.",
+      "document": "Birch Plus",
+      "gold": [
+        "Birch-Plus-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Cedar Core?",
+      "answer": "Audit events remain available for 21 days.",
+      "document": "Cedar Core",
+      "gold": [
+        "Cedar-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Cedar Core?",
+      "answer": "8 build jobs may execute at the same time.",
+      "document": "Cedar Core",
+      "gold": [
+        "Cedar-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Cedar Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 25 minutes.",
+      "document": "Cedar Core",
+      "gold": [
+        "Cedar-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Cedar Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 36 hours.",
+      "document": "Cedar Core",
+      "gold": [
+        "Cedar-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Cedar Core provide?",
+      "answer": "Each workspace can store 70 gigabytes of artifacts.",
+      "document": "Cedar Core",
+      "gold": [
+        "Cedar-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Cedar Plus?",
+      "answer": "Audit events remain available for 42 days.",
+      "document": "Cedar Plus",
+      "gold": [
+        "Cedar-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Cedar Plus?",
+      "answer": "16 build jobs may execute at the same time.",
+      "document": "Cedar Plus",
+      "gold": [
+        "Cedar-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Cedar Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 50 minutes.",
+      "document": "Cedar Plus",
+      "gold": [
+        "Cedar-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Cedar Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 72 hours.",
+      "document": "Cedar Plus",
+      "gold": [
+        "Cedar-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Cedar Plus provide?",
+      "answer": "Each workspace can store 140 gigabytes of artifacts.",
+      "document": "Cedar Plus",
+      "gold": [
+        "Cedar-Plus-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Elm Core?",
+      "answer": "Audit events remain available for 28 days.",
+      "document": "Elm Core",
+      "gold": [
+        "Elm-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Elm Core?",
+      "answer": "10 build jobs may execute at the same time.",
+      "document": "Elm Core",
+      "gold": [
+        "Elm-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Elm Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 30 minutes.",
+      "document": "Elm Core",
+      "gold": [
+        "Elm-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Elm Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 42 hours.",
+      "document": "Elm Core",
+      "gold": [
+        "Elm-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Elm Core provide?",
+      "answer": "Each workspace can store 80 gigabytes of artifacts.",
+      "document": "Elm Core",
+      "gold": [
+        "Elm-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Elm Plus?",
+      "answer": "Audit events remain available for 56 days.",
+      "document": "Elm Plus",
+      "gold": [
+        "Elm-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Elm Plus?",
+      "answer": "20 build jobs may execute at the same time.",
+      "document": "Elm Plus",
+      "gold": [
+        "Elm-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Elm Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 60 minutes.",
+      "document": "Elm Plus",
+      "gold": [
+        "Elm-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Elm Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 84 hours.",
+      "document": "Elm Plus",
+      "gold": [
+        "Elm-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Elm Plus provide?",
+      "answer": "Each workspace can store 160 gigabytes of artifacts.",
+      "document": "Elm Plus",
+      "gold": [
+        "Elm-Plus-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Maple Core?",
+      "answer": "Audit events remain available for 35 days.",
+      "document": "Maple Core",
+      "gold": [
+        "Maple-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Maple Core?",
+      "answer": "12 build jobs may execute at the same time.",
+      "document": "Maple Core",
+      "gold": [
+        "Maple-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Maple Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 35 minutes.",
+      "document": "Maple Core",
+      "gold": [
+        "Maple-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Maple Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 48 hours.",
+      "document": "Maple Core",
+      "gold": [
+        "Maple-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Maple Core provide?",
+      "answer": "Each workspace can store 90 gigabytes of artifacts.",
+      "document": "Maple Core",
+      "gold": [
+        "Maple-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Maple Plus?",
+      "answer": "Audit events remain available for 70 days.",
+      "document": "Maple Plus",
+      "gold": [
+        "Maple-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Maple Plus?",
+      "answer": "24 build jobs may execute at the same time.",
+      "document": "Maple Plus",
+      "gold": [
+        "Maple-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Maple Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 70 minutes.",
+      "document": "Maple Plus",
+      "gold": [
+        "Maple-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Maple Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 96 hours.",
+      "document": "Maple Plus",
+      "gold": [
+        "Maple-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Maple Plus provide?",
+      "answer": "Each workspace can store 180 gigabytes of artifacts.",
+      "document": "Maple Plus",
+      "gold": [
+        "Maple-Plus-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Larch Core?",
+      "answer": "Audit events remain available for 42 days.",
+      "document": "Larch Core",
+      "gold": [
+        "Larch-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Larch Core?",
+      "answer": "14 build jobs may execute at the same time.",
+      "document": "Larch Core",
+      "gold": [
+        "Larch-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Larch Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 40 minutes.",
+      "document": "Larch Core",
+      "gold": [
+        "Larch-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Larch Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 54 hours.",
+      "document": "Larch Core",
+      "gold": [
+        "Larch-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Larch Core provide?",
+      "answer": "Each workspace can store 100 gigabytes of artifacts.",
+      "document": "Larch Core",
+      "gold": [
+        "Larch-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Larch Plus?",
+      "answer": "Audit events remain available for 84 days.",
+      "document": "Larch Plus",
+      "gold": [
+        "Larch-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Larch Plus?",
+      "answer": "28 build jobs may execute at the same time.",
+      "document": "Larch Plus",
+      "gold": [
+        "Larch-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Larch Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 80 minutes.",
+      "document": "Larch Plus",
+      "gold": [
+        "Larch-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Larch Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 108 hours.",
+      "document": "Larch Plus",
+      "gold": [
+        "Larch-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Larch Plus provide?",
+      "answer": "Each workspace can store 200 gigabytes of artifacts.",
+      "document": "Larch Plus",
+      "gold": [
+        "Larch-Plus-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Juniper Core?",
+      "answer": "Audit events remain available for 49 days.",
+      "document": "Juniper Core",
+      "gold": [
+        "Juniper-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Juniper Core?",
+      "answer": "16 build jobs may execute at the same time.",
+      "document": "Juniper Core",
+      "gold": [
+        "Juniper-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Juniper Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 45 minutes.",
+      "document": "Juniper Core",
+      "gold": [
+        "Juniper-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Juniper Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 60 hours.",
+      "document": "Juniper Core",
+      "gold": [
+        "Juniper-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Juniper Core provide?",
+      "answer": "Each workspace can store 110 gigabytes of artifacts.",
+      "document": "Juniper Core",
+      "gold": [
+        "Juniper-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Juniper Plus?",
+      "answer": "Audit events remain available for 98 days.",
+      "document": "Juniper Plus",
+      "gold": [
+        "Juniper-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Juniper Plus?",
+      "answer": "32 build jobs may execute at the same time.",
+      "document": "Juniper Plus",
+      "gold": [
+        "Juniper-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Juniper Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 90 minutes.",
+      "document": "Juniper Plus",
+      "gold": [
+        "Juniper-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Juniper Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 120 hours.",
+      "document": "Juniper Plus",
+      "gold": [
+        "Juniper-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Juniper Plus provide?",
+      "answer": "Each workspace can store 220 gigabytes of artifacts.",
+      "document": "Juniper Plus",
+      "gold": [
+        "Juniper-Plus-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Willow Core?",
+      "answer": "Audit events remain available for 56 days.",
+      "document": "Willow Core",
+      "gold": [
+        "Willow-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Willow Core?",
+      "answer": "18 build jobs may execute at the same time.",
+      "document": "Willow Core",
+      "gold": [
+        "Willow-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Willow Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 50 minutes.",
+      "document": "Willow Core",
+      "gold": [
+        "Willow-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Willow Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 66 hours.",
+      "document": "Willow Core",
+      "gold": [
+        "Willow-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Willow Core provide?",
+      "answer": "Each workspace can store 120 gigabytes of artifacts.",
+      "document": "Willow Core",
+      "gold": [
+        "Willow-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Willow Plus?",
+      "answer": "Audit events remain available for 112 days.",
+      "document": "Willow Plus",
+      "gold": [
+        "Willow-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Willow Plus?",
+      "answer": "36 build jobs may execute at the same time.",
+      "document": "Willow Plus",
+      "gold": [
+        "Willow-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Willow Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 100 minutes.",
+      "document": "Willow Plus",
+      "gold": [
+        "Willow-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Willow Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 132 hours.",
+      "document": "Willow Plus",
+      "gold": [
+        "Willow-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Willow Plus provide?",
+      "answer": "Each workspace can store 240 gigabytes of artifacts.",
+      "document": "Willow Plus",
+      "gold": [
+        "Willow-Plus-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Ash Core?",
+      "answer": "Audit events remain available for 63 days.",
+      "document": "Ash Core",
+      "gold": [
+        "Ash-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Ash Core?",
+      "answer": "20 build jobs may execute at the same time.",
+      "document": "Ash Core",
+      "gold": [
+        "Ash-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Ash Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 55 minutes.",
+      "document": "Ash Core",
+      "gold": [
+        "Ash-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Ash Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 72 hours.",
+      "document": "Ash Core",
+      "gold": [
+        "Ash-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Ash Core provide?",
+      "answer": "Each workspace can store 130 gigabytes of artifacts.",
+      "document": "Ash Core",
+      "gold": [
+        "Ash-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Ash Plus?",
+      "answer": "Audit events remain available for 126 days.",
+      "document": "Ash Plus",
+      "gold": [
+        "Ash-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Ash Plus?",
+      "answer": "40 build jobs may execute at the same time.",
+      "document": "Ash Plus",
+      "gold": [
+        "Ash-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Ash Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 110 minutes.",
+      "document": "Ash Plus",
+      "gold": [
+        "Ash-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Ash Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 144 hours.",
+      "document": "Ash Plus",
+      "gold": [
+        "Ash-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Ash Plus provide?",
+      "answer": "Each workspace can store 260 gigabytes of artifacts.",
+      "document": "Ash Plus",
+      "gold": [
+        "Ash-Plus-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Poplar Core?",
+      "answer": "Audit events remain available for 70 days.",
+      "document": "Poplar Core",
+      "gold": [
+        "Poplar-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Poplar Core?",
+      "answer": "22 build jobs may execute at the same time.",
+      "document": "Poplar Core",
+      "gold": [
+        "Poplar-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Poplar Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 60 minutes.",
+      "document": "Poplar Core",
+      "gold": [
+        "Poplar-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Poplar Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 78 hours.",
+      "document": "Poplar Core",
+      "gold": [
+        "Poplar-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Poplar Core provide?",
+      "answer": "Each workspace can store 140 gigabytes of artifacts.",
+      "document": "Poplar Core",
+      "gold": [
+        "Poplar-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Poplar Plus?",
+      "answer": "Audit events remain available for 140 days.",
+      "document": "Poplar Plus",
+      "gold": [
+        "Poplar-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Poplar Plus?",
+      "answer": "44 build jobs may execute at the same time.",
+      "document": "Poplar Plus",
+      "gold": [
+        "Poplar-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Poplar Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 120 minutes.",
+      "document": "Poplar Plus",
+      "gold": [
+        "Poplar-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Poplar Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 156 hours.",
+      "document": "Poplar Plus",
+      "gold": [
+        "Poplar-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Poplar Plus provide?",
+      "answer": "Each workspace can store 280 gigabytes of artifacts.",
+      "document": "Poplar Plus",
+      "gold": [
+        "Poplar-Plus-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Spruce Core?",
+      "answer": "Audit events remain available for 77 days.",
+      "document": "Spruce Core",
+      "gold": [
+        "Spruce-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Spruce Core?",
+      "answer": "24 build jobs may execute at the same time.",
+      "document": "Spruce Core",
+      "gold": [
+        "Spruce-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Spruce Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 65 minutes.",
+      "document": "Spruce Core",
+      "gold": [
+        "Spruce-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Spruce Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 84 hours.",
+      "document": "Spruce Core",
+      "gold": [
+        "Spruce-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Spruce Core provide?",
+      "answer": "Each workspace can store 150 gigabytes of artifacts.",
+      "document": "Spruce Core",
+      "gold": [
+        "Spruce-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Spruce Plus?",
+      "answer": "Audit events remain available for 154 days.",
+      "document": "Spruce Plus",
+      "gold": [
+        "Spruce-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Spruce Plus?",
+      "answer": "48 build jobs may execute at the same time.",
+      "document": "Spruce Plus",
+      "gold": [
+        "Spruce-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Spruce Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 130 minutes.",
+      "document": "Spruce Plus",
+      "gold": [
+        "Spruce-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Spruce Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 168 hours.",
+      "document": "Spruce Plus",
+      "gold": [
+        "Spruce-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Spruce Plus provide?",
+      "answer": "Each workspace can store 300 gigabytes of artifacts.",
+      "document": "Spruce Plus",
+      "gold": [
+        "Spruce-Plus-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Alder Core?",
+      "answer": "Audit events remain available for 84 days.",
+      "document": "Alder Core",
+      "gold": [
+        "Alder-Core-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Alder Core?",
+      "answer": "26 build jobs may execute at the same time.",
+      "document": "Alder Core",
+      "gold": [
+        "Alder-Core-concurrency"
+      ]
+    },
+    {
+      "question": "When does Alder Core disconnect an inactive client?",
+      "answer": "An idle connection is closed after 70 minutes.",
+      "document": "Alder Core",
+      "gold": [
+        "Alder-Core-timeout"
+      ]
+    },
+    {
+      "question": "How often does Alder Core rotate its backups?",
+      "answer": "Offline snapshots are rotated every 90 hours.",
+      "document": "Alder Core",
+      "gold": [
+        "Alder-Core-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Alder Core provide?",
+      "answer": "Each workspace can store 160 gigabytes of artifacts.",
+      "document": "Alder Core",
+      "gold": [
+        "Alder-Core-quota"
+      ]
+    },
+    {
+      "question": "How long are audit logs kept for Alder Plus?",
+      "answer": "Audit events remain available for 168 days.",
+      "document": "Alder Plus",
+      "gold": [
+        "Alder-Plus-retention"
+      ]
+    },
+    {
+      "question": "What is the parallel job limit for Alder Plus?",
+      "answer": "52 build jobs may execute at the same time.",
+      "document": "Alder Plus",
+      "gold": [
+        "Alder-Plus-concurrency"
+      ]
+    },
+    {
+      "question": "When does Alder Plus disconnect an inactive client?",
+      "answer": "An idle connection is closed after 140 minutes.",
+      "document": "Alder Plus",
+      "gold": [
+        "Alder-Plus-timeout"
+      ]
+    },
+    {
+      "question": "How often does Alder Plus rotate its backups?",
+      "answer": "Offline snapshots are rotated every 180 hours.",
+      "document": "Alder Plus",
+      "gold": [
+        "Alder-Plus-archive"
+      ]
+    },
+    {
+      "question": "What storage allowance does Alder Plus provide?",
+      "answer": "Each workspace can store 320 gigabytes of artifacts.",
+      "document": "Alder Plus",
+      "gold": [
+        "Alder-Plus-quota"
+      ]
+    }
+  ]
+}

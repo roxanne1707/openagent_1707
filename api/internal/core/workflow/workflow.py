@@ -2,7 +2,7 @@ import inspect
 from typing import Any, Optional, Iterator
 from flask import current_app
 from pydantic import PrivateAttr, BaseModel, Field, create_model
-from langchain_core.runnables import RunnableConfig
+from langchain_core.runnables import Runnable, RunnableConfig
 from langchain_core.runnables.utils import Input, Output
 from langchain_core.tools import BaseTool
 from langgraph.graph import END, StateGraph
@@ -152,10 +152,18 @@ class Workflow(BaseTool):
                 has_active_predecessor = True
             return has_active_predecessor
 
-        class WorkflowNodeRunner:
+        class WorkflowNodeRunner(Runnable):
             def __init__(self, node_flag, node):
                 self.node_flag = node_flag
                 self.node = node
+
+            def invoke(self, state, config=None, **kwargs):
+                if not ready(self.node_flag, state):
+                    return {}
+                return self.node.invoke(state, config=config)
+
+            async def ainvoke(self, state, config=None, **kwargs):
+                return await self(state, config=config)
 
             async def __call__(self, state, config=None):
                 if not ready(self.node_flag, state):

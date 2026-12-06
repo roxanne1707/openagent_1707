@@ -466,6 +466,8 @@ class LanguageModelService(BaseService):
     @classmethod
     def get_assistant_agent_model_config(cls) -> dict[str, Any]:
         """返回辅助 Agent 的基础模型配置。"""
+        if os.getenv("OPENAGENT_LOCAL_ASSISTANT", "").lower() == "true":
+            return {"provider": "openai", "model": "qwen-local", "parameters": {"temperature": 0, "max_tokens": 512}}
         return {
             "provider": "deepseek",
             "model": "deepseek-chat",
@@ -706,6 +708,8 @@ class LanguageModelService(BaseService):
             llm = self._instantiate_language_model(normalized_model_config)
             effective_model_config = normalized_model_config
         except Exception:
+            if _normalize_model_ref(normalized_model_config) == {"provider": "openai", "model": "qwen-local"}:
+                raise
             llm = self.load_default_language_model()
             effective_model_config = self.get_default_model_config()
 
@@ -807,6 +811,8 @@ class LanguageModelService(BaseService):
     ) -> BaseLanguageModel:
         """为非默认文本模型添加运行时兜底代理。"""
         requested_model_ref = _normalize_model_ref(model_config)
+        if requested_model_ref == {"provider": "openai", "model": "qwen-local"}:
+            return llm
         if requested_model_ref == _normalize_model_ref(self.get_default_model_config()):
             return llm
 
@@ -855,7 +861,9 @@ class LanguageModelService(BaseService):
         """根据传递的模型配置加载大语言模型，并返回其实例"""
         try:
             llm = self._instantiate_language_model(model_config)
-        except Exception as _:
+        except Exception:
+            if _normalize_model_ref(model_config) == {"provider": "openai", "model": "qwen-local"}:
+                raise
             return self.load_default_language_model()
         return self._wrap_runtime_fallback_model(llm, model_config)
 

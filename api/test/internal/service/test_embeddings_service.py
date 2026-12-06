@@ -41,6 +41,7 @@ class _QueryStub:
 
 class TestEmbeddingsService:
     def test_init_should_construct_store_embeddings_and_cache(self, monkeypatch):
+        monkeypatch.delenv("OPENAGENT_MINILM_DIR", raising=False)
         store = object()
         embeddings = object()
         cache_embeddings = object()
@@ -56,6 +57,16 @@ class TestEmbeddingsService:
 
         assert service.embeddings is embeddings
         assert service.cache_backed_embeddings is cache_embeddings
+
+    def test_local_encoder_selected_with_separate_cache(self, monkeypatch):
+        monkeypatch.setenv("OPENAGENT_MINILM_DIR", "fixture-model")
+        monkeypatch.setattr("internal.service.embeddings_service.RedisStore", lambda client: object())
+        monkeypatch.setattr("internal.service.embeddings_service.CacheBackedEmbeddings.from_bytes_store",
+                            staticmethod(lambda model, store, namespace, key_encoder: namespace))
+        service = EmbeddingsService(redis=SimpleNamespace())
+        assert service.embeddings.directory == "fixture-model"
+        assert service.embedding_dimension == 384
+        assert service.cache_backed_embeddings == "all-minilm-l6-v2"
 
     def test_calculate_token_count_should_use_tiktoken_encoder(self, monkeypatch):
         monkeypatch.setattr(

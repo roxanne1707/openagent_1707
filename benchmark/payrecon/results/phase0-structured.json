@@ -1,0 +1,348 @@
+{
+  "generator": "round2 P0 hand-authored fixture",
+  "model": "qwen-local",
+  "temperature": 0,
+  "format": "structured",
+  "turns": [
+    {
+      "query": "Can this USD 400 payout be part of a combined bank credit? Check the available bank candidate and then compare related payouts.",
+      "answer": "存在金额相符的合并入账候选。请复核出款引用与银行凭证。",
+      "tool_events": [
+        "find_bank_candidates",
+        "compare_payout_group",
+        "check_statement_coverage"
+      ],
+      "executions": [
+        {
+          "tool": "find_bank_candidates",
+          "args": {},
+          "result": {
+            "candidates": [
+              {
+                "id": "bank-5d577b",
+                "file": "07649d1d77a50140aca1f13574e94160645859619978c314c868a28599cd771c",
+                "row": 2,
+                "kind": "deposit",
+                "currency": "USD",
+                "amount": 100000,
+                "bank_reference": "bank-5d577b"
+              }
+            ],
+            "truncated": false
+          },
+          "elapsed_ms": 2.15
+        },
+        {
+          "tool": "compare_payout_group",
+          "args": {
+            "bank_reference": "bank-5d577b"
+          },
+          "result": {
+            "status": "candidate_only",
+            "bank": {
+              "id": "bank-5d577b",
+              "file": "07649d1d77a50140aca1f13574e94160645859619978c314c868a28599cd771c",
+              "row": 2,
+              "kind": "deposit",
+              "currency": "USD",
+              "amount": 100000
+            },
+            "groups": [
+              [
+                {
+                  "id": "out-a",
+                  "file": "53eb2dc143ef7d612d7c9064bb84f6a6ff6c6bccbfdbb352bd05c09e161f8e31",
+                  "row": 2,
+                  "kind": "payout",
+                  "currency": "USD",
+                  "amount": 40000
+                },
+                {
+                  "id": "out-b",
+                  "file": "53eb2dc143ef7d612d7c9064bb84f6a6ff6c6bccbfdbb352bd05c09e161f8e31",
+                  "row": 3,
+                  "kind": "payout",
+                  "currency": "USD",
+                  "amount": 60000
+                }
+              ]
+            ],
+            "truncated": false
+          },
+          "elapsed_ms": 2.05
+        },
+        {
+          "tool": "check_statement_coverage",
+          "args": {},
+          "result": {
+            "missing_dates": [],
+            "ranges": [
+              {
+                "source": "bank",
+                "channel": "JadePay",
+                "currency": "USD",
+                "from": "2026-06-07",
+                "to": "2026-06-10"
+              }
+            ],
+            "snapshot": "b5b873806c184d53a802d56308a80099"
+          },
+          "elapsed_ms": 1.17
+        }
+      ],
+      "actions": [
+        {
+          "decision": {
+            "tool": "find_bank_candidates",
+            "bank_reference": "missing date or date range"
+          },
+          "usage": {
+            "input_tokens": 164,
+            "output_tokens": 28,
+            "total_tokens": 192,
+            "input_token_details": {
+              "cache_read": 3
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "compare_payout_group",
+            "bank_reference": "bank-5d577b"
+          },
+          "usage": {
+            "input_tokens": 323,
+            "output_tokens": 21,
+            "total_tokens": 344,
+            "input_token_details": {
+              "cache_read": 119
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "check_statement_coverage",
+            "bank_reference": "bank-5d577b"
+          },
+          "usage": {
+            "input_tokens": 675,
+            "output_tokens": 20,
+            "total_tokens": 695,
+            "input_token_details": {
+              "cache_read": 119
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "find_bank_candidates",
+            "bank_reference": "bank-5d577b"
+          },
+          "usage": {
+            "input_tokens": 791,
+            "output_tokens": 20,
+            "total_tokens": 811,
+            "input_token_details": {
+              "cache_read": 114
+            },
+            "output_token_details": {}
+          }
+        }
+      ],
+      "error": "tool_not_allowed",
+      "agent_end": false,
+      "seconds": 14.104,
+      "history_messages": 0,
+      "case_id": "84ebc8c41d104ddbb518dcf2f9273c47",
+      "snapshot": "b5b873806c184d53a802d56308a80099",
+      "message_id": "79480e0c-5f5e-47e3-9de8-ab8352eee5d7",
+      "reread_status": 200,
+      "foreign_owner_status": 404,
+      "same_evidence": true
+    },
+    {
+      "query": "For this same payout, which days of bank statement coverage were supplied? Check the coverage.",
+      "answer": "当前快照声明的银行范围覆盖所查日期。",
+      "tool_events": [
+        "check_statement_coverage"
+      ],
+      "executions": [
+        {
+          "tool": "check_statement_coverage",
+          "args": {},
+          "result": {
+            "missing_dates": [],
+            "ranges": [
+              {
+                "source": "bank",
+                "channel": "JadePay",
+                "currency": "USD",
+                "from": "2026-06-07",
+                "to": "2026-06-10"
+              }
+            ],
+            "snapshot": "b5b873806c184d53a802d56308a80099"
+          },
+          "elapsed_ms": 1.09
+        }
+      ],
+      "actions": [
+        {
+          "decision": {
+            "tool": "check_statement_coverage",
+            "bank_reference": "123456"
+          },
+          "usage": {
+            "input_tokens": 211,
+            "output_tokens": 21,
+            "total_tokens": 232,
+            "input_token_details": {
+              "cache_read": 109
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "check_statement_coverage",
+            "bank_reference": "b5b873806c184d53a802d56308a80099"
+          },
+          "usage": {
+            "input_tokens": 329,
+            "output_tokens": 47,
+            "total_tokens": 376,
+            "input_token_details": {
+              "cache_read": 170
+            },
+            "output_token_details": {}
+          }
+        }
+      ],
+      "error": "tool_not_allowed",
+      "agent_end": false,
+      "seconds": 3.661,
+      "history_messages": 2,
+      "case_id": "84ebc8c41d104ddbb518dcf2f9273c47",
+      "snapshot": "b5b873806c184d53a802d56308a80099",
+      "message_id": "f622e772-4043-4af3-bfb6-e510be9b5bb8",
+      "reread_status": 200,
+      "foreign_owner_status": 404,
+      "same_evidence": true
+    },
+    {
+      "query": "The bank credit for this payout is missing. Check statement coverage. Which specific day of bank data is missing?",
+      "answer": "现有银行账单缺少 2026-06-08",
+      "tool_events": [
+        "check_statement_coverage",
+        "find_bank_candidates"
+      ],
+      "executions": [
+        {
+          "tool": "check_statement_coverage",
+          "args": {},
+          "result": {
+            "missing_dates": [
+              "2026-06-08"
+            ],
+            "ranges": [
+              {
+                "source": "bank",
+                "channel": "CedarPay",
+                "currency": "USD",
+                "from": "2026-06-07",
+                "to": "2026-06-07"
+              },
+              {
+                "source": "bank",
+                "channel": "CedarPay",
+                "currency": "USD",
+                "from": "2026-06-09",
+                "to": "2026-06-10"
+              }
+            ],
+            "snapshot": "b5b873806c184d53a802d56308a80099"
+          },
+          "elapsed_ms": 1.03
+        },
+        {
+          "tool": "find_bank_candidates",
+          "args": {},
+          "result": {
+            "candidates": [],
+            "truncated": false
+          },
+          "elapsed_ms": 1.2
+        }
+      ],
+      "actions": [
+        {
+          "decision": {
+            "tool": "check_statement_coverage",
+            "bank_reference": "missing_date"
+          },
+          "usage": {
+            "input_tokens": 159,
+            "output_tokens": 25,
+            "total_tokens": 184,
+            "input_token_details": {
+              "cache_read": 119
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "find_bank_candidates",
+            "bank_reference": "b5b873806c184d53a802d56308a80099"
+          },
+          "usage": {
+            "input_tokens": 338,
+            "output_tokens": 45,
+            "total_tokens": 383,
+            "input_token_details": {
+              "cache_read": 114
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "decision": {
+            "tool": "check_statement_coverage",
+            "bank_reference": "b5b873806c184d53a802d56308a80099"
+          },
+          "usage": {
+            "input_tokens": 367,
+            "output_tokens": 55,
+            "total_tokens": 422,
+            "input_token_details": {
+              "cache_read": 114
+            },
+            "output_token_details": {}
+          }
+        }
+      ],
+      "error": "tool_not_allowed",
+      "agent_end": false,
+      "seconds": 8.249,
+      "history_messages": 0,
+      "case_id": "c2ff7bfc19a84fabaee18c7e396fce07",
+      "snapshot": "b5b873806c184d53a802d56308a80099",
+      "message_id": "67d8fad6-97d3-4f21-b8e7-1a7fc72e7553",
+      "reread_status": 200,
+      "foreign_owner_status": 404,
+      "same_evidence": true
+    }
+  ],
+  "checks": {
+    "new_bank_evidence": true,
+    "dependent_tool_call": true,
+    "multi_turn_coverage": true,
+    "correct_gap": true,
+    "reread_persisted": true,
+    "tenant_denied": true,
+    "human_state_preserved": true
+  }
+}

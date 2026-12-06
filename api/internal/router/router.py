@@ -86,6 +86,8 @@ class Router:
         bp.add_url_rule("/health", view_func=self.app_handler.health)
         bp.add_url_rule("/healthz", view_func=self.app_handler.healthz)
         bp.add_url_rule("/ping", view_func=self.app_handler.ping)
+        bp.add_url_rule("/apps/<uuid:app_id>/research", methods=["POST"], view_func=self.app_handler.research)
+        bp.add_url_rule("/apps/<uuid:app_id>/research/memory", methods=["GET", "POST"], view_func=self.app_handler.research_memory)
         bp.add_url_rule("/apps", view_func=self.app_handler.get_apps_with_page)
         bp.add_url_rule("/apps", methods=["POST"], view_func=self.app_handler.create_app)
         bp.add_url_rule("/apps/<uuid:app_id>", view_func=self.app_handler.get_app)
@@ -917,3 +919,5 @@ class Router:
         # 24.在应用上注册蓝图
         app.register_blueprint(bp)
         app.register_blueprint(openapi_bp)
+        from internal.payrecon.web import bp as payrecon_bp
+        app.register_blueprint(payrecon_bp)

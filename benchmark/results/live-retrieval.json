@@ -1,0 +1,58 @@
+[
+  {
+    "query": "Aster Core audit retention",
+    "strategy": "hybrid",
+    "top1": true,
+    "seconds": 4.398032900000544,
+    "model_tokens": 0
+  },
+  {
+    "query": "Aster Core audit retention",
+    "strategy": "advanced",
+    "top1": true,
+    "seconds": 0.3279232000022603,
+    "model_tokens": 0
+  },
+  {
+    "query": "Aster Core concurrent builds",
+    "strategy": "hybrid",
+    "top1": true,
+    "seconds": 0.032141399999090936,
+    "model_tokens": 0
+  },
+  {
+    "query": "Aster Core concurrent builds",
+    "strategy": "advanced",
+    "top1": true,
+    "seconds": 0.04178469999897061,
+    "model_tokens": 0
+  },
+  {
+    "query": "Aster Plus audit retention",
+    "strategy": "hybrid",
+    "top1": true,
+    "seconds": 0.033181900002091425,
+    "model_tokens": 0
+  },
+  {
+    "query": "Aster Plus audit retention",
+    "strategy": "advanced",
+    "top1": true,
+    "seconds": 0.046958200000517536,
+    "model_tokens": 0
+  },
+  {
+    "query": "Aster Plus concurrent builds",
+    "strategy": "hybrid",
+    "top1": true,
+    "seconds": 0.03302110000004177,
+    "model_tokens": 0
+  },
+  {
+    "query": "Aster Plus concurrent builds",
+    "strategy": "advanced",
+    "top1": true,
+    "seconds": 0.04151630000342266,
+    "model_tokens": 0
+  }
+]

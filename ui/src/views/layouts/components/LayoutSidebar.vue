@@ -461,6 +461,9 @@ onUnmounted(() => {
       <div v-show="!props.collapsed" class="text-gray-500 text-xs px-2 mt-1 mb-1">
         {{ $t('layout.sidebar.explore') }}
       </div>
+      <router-link to="/payrecon" class="flex items-center gap-2 h-9 px-2 rounded-lg text-gray-700 hover:bg-gray-200" title="支付差错调查">
+        <span aria-hidden="true">¥</span><span v-if="!props.collapsed">PayRecon 调查台</span>
+      </router-link>
       <router-link
         to="/store/public-apps"
         :class="`flex items-center h-9 rounded-lg transition-all text-gray-700 hover:text-gray-900 hover:bg-gray-200 flex-shrink-0 ${props.collapsed ? 'justify-center w-9' : 'gap-2 px-2'} ${route.path.startsWith('/store/public-apps') ? 'bg-gray-100' : ''}`"

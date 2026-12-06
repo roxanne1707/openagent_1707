@@ -1,0 +1,60 @@
+[
+  {
+    "case": "Pe7dd4ba1d089cb",
+    "repeat": 0,
+    "seconds": 5.234495500000776,
+    "tools": [],
+    "answer": "Based on the reference \"Pe7dd4ba1d089cb\" and the type \"BANK_MISSING\", the root cause label is \"ledger_absent\". To determine the exact root",
+    "tokens": 0,
+    "correct": false
+  },
+  {
+    "case": "Pe7dd4ba1d089cb",
+    "repeat": 1,
+    "seconds": 1.7194729000038933,
+    "tools": [],
+    "answer": "The root cause label for the issue described is \"ledger_absent\". This indicates that there is no precise record of the bank statement coverage within the specified interval. To address this, we would need to",
+    "tokens": 0,
+    "correct": false
+  },
+  {
+    "case": "Tba939bc825c0d0",
+    "repeat": 0,
+    "seconds": 9.00326519999362,
+    "tools": [
+      "settlement"
+    ],
+    "answer": "The root cause label for this issue is **settlement_absent**. The transaction was captured on June 1, 2026, with a fee of -346 USD and",
+    "tokens": 863,
+    "correct": false
+  },
+  {
+    "case": "Tba939bc825c0d0",
+    "repeat": 1,
+    "seconds": 7.840642700000899,
+    "tools": [
+      "settlement"
+    ],
+    "answer": "The root cause label for the settlement record is 'settlement_absent'. This indicates that the settlement was not completed or recorded in the system.",
+    "tokens": 864,
+    "correct": false
+  },
+  {
+    "case": "P3de019e573e0ff",
+    "repeat": 0,
+    "seconds": 2.0781165000080364,
+    "tools": [],
+    "answer": "The reference number provided is insufficient for determining the root cause. To identify the root cause, we need to query the source records.",
+    "tokens": 0,
+    "correct": false
+  },
+  {
+    "case": "P3de019e573e0ff",
+    "repeat": 1,
+    "seconds": 1.7112173000059556,
+    "tools": [],
+    "answer": "The reference number provided is insufficient for determining the root cause. To accurately identify the root cause, we need to query the source records. Please provide the reference number or additional information to proceed.",
+    "tokens": 0,
+    "correct": false
+  }
+]

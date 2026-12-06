@@ -1,0 +1,25 @@
+{
+  "specialized": "34 passed, 5 warnings in 8.57s",
+  "backend": "11 failed, 2764 passed, 24 skipped, 15 warnings, 3 errors in 39.34s",
+  "failure_ids": [
+    "ERROR test/internal/service/test_public_app_service.py::TestPublicAppService::test_get_public_apps_with_page_should_return_basic_fields_and_fork_status",
+    "ERROR test/internal/service/test_public_workflow_service.py::TestPublicWorkflowService::test_get_public_workflow_detail_should_return_detail_and_fork_status",
+    "ERROR test/internal/service/test_public_workflow_service.py::TestPublicWorkflowService::test_get_public_workflows_with_page_should_return_basic_fields_and_fork_status",
+    "FAILED test/internal/core/agent/test_deep_thinking_agent.py::TestBaiduCfcSandboxBackend::test_create_sandbox_bypasses_upstream_validation_for_baidu_cfc",
+    "FAILED test/internal/core/agent/test_deep_thinking_agent.py::TestBaiduCfcSandboxBackend::test_create_sandbox_keeps_upstream_validation_for_e2b_keys",
+    "FAILED test/internal/core/agent/test_deep_thinking_agent.py::TestBaiduCfcSandboxBackend::test_create_sandbox_without_template_keeps_legacy_behavior",
+    "FAILED test/internal/core/workflow/test_nodes_runtime.py::TestCodeNode::test_code_node_import_should_allow_missing_sandbox_url",
+    "FAILED test/internal/extension/test_extension_modules.py::test_logging_extension_should_cover_debug_dev_and_prod_branches[True-production-False-10-2-True]",
+    "FAILED test/internal/server/test_api_entrypoint.py::test_api_entrypoint_should_default_to_single_gunicorn_worker_for_socketio_compatibility",
+    "FAILED test/internal/server/test_api_entrypoint.py::test_api_entrypoint_should_force_single_gunicorn_worker_when_gthread_is_explicitly_scaled_out",
+    "FAILED test/internal/server/test_http_bootstrap.py::test_app_module_main_should_invoke_http_run",
+    "FAILED test/internal/server/test_nginx_entrypoint.py::test_nginx_entrypoint_should_generate_socketio_proxy_in_https_mode",
+    "FAILED test/internal/server/test_nginx_entrypoint.py::test_nginx_entrypoint_should_generate_socketio_proxy_with_upgrade_headers_in_http_mode",
+    "FAILED test/internal/service/test_analysis_service.py::TestAnalysisService::test_calculate_trend_by_messages_should_maintain_utc_x_axis_under_local_timezone"
+  ],
+  "new_failure_ids": [],
+  "removed_failure_ids": [],
+  "browser": "PASS desktop 1440px and mobile 390px; waiting, gap, overdue, preview, same-case recheck, source row, human close and benchmark route.",
+  "legacy_fee_browser": "Verified demo import, reconciliation, queued investigation, report and evidence.",
+  "build": "✓ built in 40.48s"
+}

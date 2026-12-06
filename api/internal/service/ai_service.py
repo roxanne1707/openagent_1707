@@ -17,7 +17,9 @@ from internal.exception import ForbiddenException
 from internal.model import Account, Message
 from pkg.sqlalchemy import SQLAlchemy
 from .base_service import BaseService
-from .conversation_service import ConversationService
+from .conversation_service import ConversationService, use_auxiliary_llm
+from .language_model_service import LanguageModelService
+from internal.entity.conversation_entity import InvokeFrom
 from ..core.language_model.entities.model_entity import ModelFeature
 
 
@@ -46,6 +48,7 @@ class AIService(BaseService):
     """AI服务"""
     db: SQLAlchemy
     conversation_service: ConversationService
+    language_model_service: LanguageModelService = None
 
     def generate_suggested_questions_from_message_id(self, message_id: UUID, account: Account) -> list[str]:
         """根据传递的消息id+账号生成建议问题列表"""
@@ -62,7 +65,13 @@ class AIService(BaseService):
         histories = f"Human: {message.query}\nAI: {message.answer}"
 
         # 4.调用服务生成建议问题
-        suggested_questions = self.conversation_service.generate_suggested_questions(histories)
+        model = None
+        if getattr(message, "invoke_from", None) == InvokeFrom.ASSISTANT_AGENT.value:
+            config = LanguageModelService.get_assistant_agent_model_config()
+            if config["model"] == "qwen-local":
+                model = self.language_model_service.load_language_model(config)
+        with use_auxiliary_llm(model):
+            suggested_questions = self.conversation_service.generate_suggested_questions(histories)
 
         # 5.存储建议问题到数据库
         self.update(message, suggested_questions=suggested_questions)

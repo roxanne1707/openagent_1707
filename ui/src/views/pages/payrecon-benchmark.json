@@ -1,0 +1,63 @@
+{
+  "seed": 62851,
+  "payments": 10000,
+  "macro_f1": 0.9983,
+  "arms": [
+    {
+      "arm": "domain_single",
+      "correct": 4,
+      "runs": 6,
+      "tokens": 175.7,
+      "seconds": 0.99
+    },
+    {
+      "arm": "domain_multi",
+      "correct": 4,
+      "runs": 6,
+      "tokens": 299.3,
+      "seconds": 0.84
+    },
+    {
+      "arm": "full",
+      "correct": 6,
+      "runs": 6,
+      "tokens": 526.7,
+      "seconds": 1.86
+    },
+    {
+      "arm": "no_replan",
+      "correct": 4,
+      "runs": 6,
+      "tokens": 453,
+      "seconds": 0.55
+    },
+    {
+      "arm": "no_rag",
+      "correct": 4,
+      "runs": 6,
+      "tokens": 526.7,
+      "seconds": 0.61
+    },
+    {
+      "arm": "no_multi",
+      "correct": 6,
+      "runs": 6,
+      "tokens": 300,
+      "seconds": 0.59
+    },
+    {
+      "arm": "no_evidence",
+      "correct": 2,
+      "runs": 6,
+      "tokens": 526.7,
+      "seconds": 0.59
+    },
+    {
+      "arm": "no_memory",
+      "correct": 6,
+      "runs": 6,
+      "tokens": 343.3,
+      "seconds": 0.75
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "case": "Pe7dd4ba1d089cb",
+    "prediction": "deposit_absent",
+    "correct": true,
+    "seconds": 3.2999960239976645e-06,
+    "model_tokens": 0,
+    "model_calls": 0,
+    "source_tools": 0
+  },
+  {
+    "case": "Tba939bc825c0d0",
+    "prediction": "fee_off_schedule",
+    "correct": true,
+    "seconds": 2.5000044843181968e-06,
+    "model_tokens": 0,
+    "model_calls": 0,
+    "source_tools": 0
+  },
+  {
+    "case": "P3de019e573e0ff",
+    "prediction": "review",
+    "correct": true,
+    "seconds": 1.2999953469261527e-06,
+    "model_tokens": 0,
+    "model_calls": 0,
+    "source_tools": 0
+  }
+]
