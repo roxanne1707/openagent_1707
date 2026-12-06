@@ -1,14 +1,22 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { get, post } from '@/utils/request'
 import PayReconConversation from './PayReconConversation.vue'
+import PayReconEvidenceRow from './PayReconEvidenceRow.vue'
+import {
+  bankEvidenceLabels, bankEvidenceTones, formatEvidenceTime as dateText, payoutReferences,
+  statementFields as fieldNames, type BankEvidenceRow, type OriginalStatementRow,
+} from './payreconPresentation'
 type Row = Record<string, any>
 type Reply = {data:any}
+type View = 'workday' | 'cases' | 'bills'
 const board=ref<{files:Row[],runs:Row[],cases:Row[],distribution?:Row[]}>({files:[],runs:[],cases:[]})
 const active=ref<Row>(), busy=ref(false), notice=ref(''), issue=ref(''), filter=ref('')
-const originalRow=ref<Row>(), correction=ref(''), cited=ref('')
+const originalRow=ref<OriginalStatementRow>(), correction=ref(''), cited=ref('')
+const conversationEvidence = ref<{caseId:string; rows:BankEvidenceRow[]; ambiguous:boolean}>()
 const source = ref('merchant')
 const file = ref<File>()
+const fileInput = ref<HTMLInputElement>()
 const preview = ref<{columns:string[], samples:string[][], fields:string[]}>()
 const mapping = ref<Record<string,string>>({})
 const supplementFor = ref('')
@@ -20,20 +28,33 @@ const localInput = (value:Date) => new Date(value.getTime()-value.getTimezoneOff
 const observation = ref(localInput(new Date()))
 const scope = ref({channel:'JadePay',currency:'USD',from:localDate,to:localDate})
 const declared = ref({...scope.value})
-const sourceNames:Record<string,string> = {merchant:'商户流水',channel:'渠道结算账单',bank:'银行入账账单'}
-const fieldNames:Record<string,string> = {
-  kind:'记录类型',id:'流水编号',channel:'渠道',currency:'币种',amount:'金额',time:'业务时间（含时区）',
-  order:'订单号',transaction:'支付交易号',batch:'结算批次号',payout:'出款引用',state:'交易状态',
-  settle_currency:'结算币种',fx_rate:'汇率',settled_gross:'换汇后原金额'
-}
-const queues = [
-  {label:'待补资料',states:['WAITING_FOR_DATA']},
-  {label:'待调查',states:['NEW','INVESTIGATING']},
-  {label:'待复核',states:['PENDING_REVIEW']},
-  {label:'已处理',states:['DONE']},
+const sourceNames:Record<string,string> = {merchant:'商户流水',channel:'支付渠道结算账单',bank:'银行入账账单'}
+const views: {id:View; title:string}[] = [
+  {id:'workday',title:'财务工作台'}, {id:'cases',title:'差错工单'}, {id:'bills',title:'账单管理'},
 ]
+const queueGroups = [
+  {id:'investigate',title:'待调查',metric:'待调查工单',buckets:['NEW','INVESTIGATING'],icon:'icon-list',tone:'info'},
+  {id:'files',title:'待补资料',metric:'待补充资料',buckets:['WAITING_FOR_DATA'],icon:'icon-file',tone:'warning'},
+  {id:'review',title:'待人工复核',metric:'待人工复核',buckets:['PENDING_REVIEW'],icon:'icon-user',tone:'warning'},
+  {id:'done',title:'已处理',metric:'已处理工单',buckets:['DONE'],icon:'icon-check-circle',tone:'success'},
+] as const
+type QueueId = typeof queueGroups[number]['id'] | 'waiting'
+const queueSelection = ref<QueueId>('investigate')
+const queueCounts = computed(() => Object.fromEntries(queueGroups.map(group => [
+  group.id, (workday.value?.cases || []).filter((row:Row) => group.buckets.some(bucket => bucket === row.bucket)).length,
+])))
+const queueOptions = computed(() => [
+  ...queueGroups.slice(0,3).map(group=>({id:group.id,title:group.title,count:queueCounts.value[group.id]})),
+  {id:'waiting' as const,title:'等待结算',count:workday.value?.waiting_details?.length || 0},
+  {id:'done' as const,title:'已处理',count:queueCounts.value.done},
+])
+const queueRows = computed<Row[]>(() => {
+  if (queueSelection.value==='waiting') return workday.value?.waiting_details || []
+  const group = queueGroups.find(item=>item.id===queueSelection.value)
+  return (workday.value?.cases || []).filter((row:Row) => group?.buckets.some(bucket=>bucket===row.bucket))
+})
 const gapsText = (item:Row) => sourceNames[item.source]+' '+item.from+(item.from===item.to?'':' 至 '+item.to)
-const dateText = (value:string) => new Intl.DateTimeFormat('zh-CN',{dateStyle:'short',timeStyle:'short'}).format(new Date(value))
+const period = (span:Row) => span.from===span.to ? span.from : span.from+' 至 '+span.to
 const hasBlockingGap = computed(() => {
   const item = active.value
   if (!item) return false
@@ -42,14 +63,16 @@ const hasBlockingGap = computed(() => {
 })
 const selectedFiles=ref<string[]>([])
 const page=ref(0)
-const current=ref(''), tab=ref('今日待办')
+const current=ref(''), tab=ref<View>('workday')
+const workspace=ref<HTMLElement>()
+watch(tab,()=>workspace.value?.scrollTo({top:0}))
 const titles:Record<string,string> = {
-  FEE_MISMATCH:'手续费扣得对吗？', BANK_MISSING:'渠道已出款，银行到账了吗？',
-  REFUND_MISMATCH:'这笔退款在两边都记账了吗？', DUPLICATE_TRANSACTION:'同一笔支付被结算了两次吗？',
-  AMOUNT_MISMATCH:'两边记录的金额为什么不同？', PARTIAL_CAPTURE:'这笔支付只收到了部分款项吗？',
-  SETTLEMENT_DELAY:'这批资金到期出款了吗？', PAYOUT_MISMATCH:'出款与到账金额一致吗？',
-  FX_MISMATCH:'换汇后的金额算对了吗？', MISSING_TRANSACTION:'另一边有这笔交易吗？',
-  UNMATCHED_REFERENCE:'这笔流水对应哪笔交易？', AMBIGUOUS_MATCH:'多条候选流水，哪条属于这笔交易？'
+  FEE_MISMATCH:'渠道手续费差异', BANK_MISSING:'渠道已出款，银行未到账',
+  REFUND_MISMATCH:'退款记录不一致', DUPLICATE_TRANSACTION:'疑似重复结算',
+  AMOUNT_MISMATCH:'交易金额不一致', PARTIAL_CAPTURE:'支付部分入账',
+  SETTLEMENT_DELAY:'渠道结算延迟', PAYOUT_MISMATCH:'出款与到账金额不一致',
+  FX_MISMATCH:'换汇金额差异', MISSING_TRANSACTION:'缺少对应交易记录',
+  UNMATCHED_REFERENCE:'流水引用未匹配', AMBIGUOUS_MATCH:'多笔流水待确认归属'
 }
 const tasks:Record<string,string> = {ledger:'核对订单和商户流水', settlement:'核对渠道结算分录和手续费', bank:'查找出款与银行入账', refunds:'核对退款记录', calculate_difference:'复算资金差额', payout_trace:'追查出款来源'}
 const outcomes:Record<string,string> = {completed:'已完成', failed:'未完成', replanned:'已调整计划'}
@@ -60,6 +83,9 @@ function money(value:number|null,currency:string,absolute=false){
   return format.format((absolute?Math.abs(value):value)/10**digits)
 }
 function description(d:Row){
+  if (d.type==='BANK_MISSING' && d.basis==='银行声明覆盖区间内无精确记录') {
+    return '已覆盖的银行账期内，未找到与这笔出款对应的单笔入账。'
+  }
   if(d.type==='FEE_MISMATCH' && d.expected!=null && d.actual!=null){
     const extra=Math.abs(d.actual)-Math.abs(d.expected)
     return '按渠道规则应扣 '+money(d.expected,d.currency,true)+'，账单实扣 '+money(d.actual,d.currency,true)+'，'+(extra>=0?'多扣 ':'少扣 ')+money(extra,d.currency,true)+'。'
@@ -78,15 +104,85 @@ const featured=computed(()=>{
 })
 async function viewFeatured(){
   if(!featured.value)return
-  tab.value='工单'
+  tab.value='cases'
   filter.value=''
   await open(featured.value.id)
+  await nextTick()
   document.getElementById('investigation-detail')?.scrollIntoView({block:'start'})
 }
-const cases=computed(()=>board.value.cases.filter(c=>(!current.value || c.run===current.value) && [c.type,titles[c.type],c.channel,c.state,c.reference,c.severity,c.date,String(c.difference)].join(' ').toLowerCase().includes(filter.value.toLowerCase())))
-const run=computed(()=>board.value.runs.find(x=>x.id===current.value))
+const status:Record<string,string> = {
+  NEW:'待调查', INVESTIGATING:'调查中', PENDING_REVIEW:'待人工复核', WAITING_FOR_DATA:'待补资料',
+  CONFIRMED:'已确认', RESOLVED:'已处理', DONE:'已处理', FALSE_POSITIVE:'已标记误报',
+}
+const stateTones:Record<string,string> = {
+  NEW:'warning', WAITING_FOR_DATA:'warning', PENDING_REVIEW:'warning', INVESTIGATING:'info',
+  CONFIRMED:'success', RESOLVED:'success', DONE:'success',
+}
+const cases = computed(() => {
+  const query=filter.value.trim().toLowerCase()
+  return board.value.cases.filter(c=>(!current.value || c.run===current.value) &&
+    [c.type,titles[c.type],c.channel,c.state,status[c.state],c.reference,c.id,c.severity,c.date,String(c.difference)]
+      .join(' ').toLowerCase().includes(query))
+})
+const caseDates = computed(() => new Map(board.value.cases.map(item=>[item.id,item.date])))
+const run = computed(()=>board.value.runs.find(x=>x.id===current.value))
+const amountLabels = computed(() => active.value?.detail.type==='BANK_MISSING'
+  ? ['渠道应出款','银行已入账','待核实差额'] : ['应计金额','实际金额','差额'])
+function overviewAmount(key:string) {
+  const detail = active.value?.detail
+  if (!detail) return '—'
+  if (detail.type==='BANK_MISSING' && detail[key]==null && !hasBlockingGap.value) return '待核实'
+  return money(detail[key],detail.currency)
+}
+const openCaseGaps = computed<Row[]>(() => active.value?.recheck?.missing || active.value?.detail.missing || [])
+const reportRecords = computed(() => Object.entries((active.value?.report?.evidence || {}) as Record<string,Row>)
+  .filter(([, row])=>row.evidence_type==='original_record'))
+const statementLinks = computed(() => [
+  ...(active.value?.recheck?.evidence || []).map((row:Row)=>({id:row.id,reference:row.record,source:row.source_system,row:row.row})),
+  ...reportRecords.value.map(([id,row])=>({id,reference:row.document_id,source:row.source_system,row:row.row})),
+])
+const recordKind:Record<string,string> = {
+  order:'商户订单', payment:'支付交易', charge:'渠道交易', refund:'退款记录',
+  fee:'手续费', settlement:'结算分录', batch:'结算批次', payout:'渠道出款', deposit:'银行入账',
+}
+const knownRecords = computed<Row[]>(() => active.value?.detail.records || [])
+const currentFollowup = computed(() =>
+  conversationEvidence.value?.caseId === active.value?.id ? conversationEvidence.value : undefined)
+const bankEvidence = computed(() => {
+  const rows = new Map<string,BankEvidenceRow>()
+  for (const row of knownRecords.value.filter(row=>row.kind==='deposit')) {
+    rows.set(row.id,{ reference:row.id,amountText:money(row.amount,row.currency),currency:row.currency,
+      time:row.original_time || row.time,payouts:payoutReferences(row.payout),state:'observed' })
+  }
+  for (const [id, row] of reportRecords.value.filter(([,item])=>item.source_system==='bank')) {
+    const reference=String(row.document_id).replace(/^deposit\//,'')
+    const saved=rows.get(reference)
+    if (saved) {
+      saved.evidenceId=id
+      continue
+    }
+    let amounts:Row = {}
+    try { amounts=JSON.parse(row.text) || {} } catch { /* Older reports may omit structured amounts. */ }
+    rows.set(reference, {
+      evidenceId:id,reference,amountText:amounts.currency?money(amounts.amount,amounts.currency):'—',
+      currency:amounts.currency,time:row.timestamp,payouts:[],state:'observed',
+    })
+  }
+  for (const row of currentFollowup.value?.rows || []) rows.set(row.reference,row)
+  const recheck = active.value?.recheck
+  if (recheck?.outcome==='MATCHED' && recheck.evidence?.length) {
+    const related = recheck.evidence.filter((row:Row)=>row.kind==='payout').map((row:Row)=>row.record)
+    for (const row of recheck.evidence.filter((item:Row)=>item.kind==='deposit')) {
+      rows.set(row.record,{evidenceId:row.id,reference:row.record,amountText:money(row.amount,row.currency),
+        currency:row.currency,time:row.original_time || row.time,payouts:related,
+        state:active.value?.state==='RESOLVED'?'confirmed':'matched'})
+    }
+  }
+  return [...rows.values()]
+})
+const availableBankEvidence = computed(() => bankEvidence.value.filter(row=>row.state!=='excluded'))
+const excludedBankEvidence = computed(() => bankEvidence.value.filter(row=>row.state==='excluded'))
 const prefix='/payrecon'
-const status:Record<string,string>={NEW:'待调查',INVESTIGATING:'调查中',PENDING_REVIEW:'待复核',WAITING_FOR_DATA:'待补证',CONFIRMED:'已确认',RESOLVED:'已处理',FALSE_POSITIVE:'误报'}
 async function refresh() {
   const query = current.value ? '?run='+encodeURIComponent(current.value)+'&page='+page.value : ''
   const [boardReply,queueReply] = await Promise.all([
@@ -98,7 +194,9 @@ async function refresh() {
   if (!current.value) current.value=workday.value?.run || board.value.runs[0]?.id || ''
 }
 async function open(id:string) {
-  if(active.value?.id!==id){originalRow.value=undefined;correction.value='';cited.value='';note.value=''}
+  if(active.value?.id!==id){
+    originalRow.value=undefined; conversationEvidence.value=undefined; correction.value='';cited.value='';note.value=''
+  }
   active.value=(await get<Reply>(prefix+'/cases/'+id)).data
 }
 async function showEvidence(id:string) {
@@ -120,14 +218,32 @@ function resetFile(event?:Event) {
   preview.value=undefined
   mapping.value={}
 }
+function selectSource(value:string) {
+  if (value!==source.value) { source.value=value; resetFile() }
+}
+function chooseFile() {
+  if (!fileInput.value) return
+  fileInput.value.value=''
+  fileInput.value.click()
+}
 async function inspect() {
   await action(async()=>{
     preview.value=(await post<Reply>(prefix+'/imports/preview',{body:filePayload()})).data
     mapping.value=Object.fromEntries(preview.value!.fields.filter(key=>preview.value!.columns.includes(key)).map(key=>[key,key]))
   })
 }
+function revealCase() {
+  void nextTick(() => {
+    if (window.matchMedia('(max-width: 940px)').matches) {
+      document.getElementById('investigation-detail')?.scrollIntoView({block:'start'})
+    }
+  })
+}
 function showCase(id:string) {
-  return action(async()=>{await open(id);filter.value='';tab.value='工单'})
+  return action(async()=>{await open(id);filter.value='';tab.value='cases';revealCase()})
+}
+function selectCase(id:string) {
+  return action(async()=>{await open(id);revealCase()})
 }
 async function demo(workflow:"1"|"2"|"3"="1") {
   await action(async()=>{
@@ -143,7 +259,9 @@ async function demo(workflow:"1"|"2"|"3"="1") {
     active.value=undefined
     supplementFor.value=''
     await refresh()
-    tab.value='今日待办'
+    tab.value='workday'
+    queueSelection.value=workflow==='1' && workday.value?.cases.some((row:Row)=>row.bucket==='WAITING_FOR_DATA')
+      ? 'files' : 'investigate'
     if (workflow==='2') {
       notice.value='已载入合并到账示例。打开 PR-P2-PAYOUT-A 追问。'
     } else if (workflow==='3') {
@@ -162,7 +280,7 @@ function revisitWorkday() {
   observation.value=localInput(new Date(workday.value.as_of))
   selectedFiles.value=[...workday.value.input_files]
   supplementFor.value=''
-  tab.value='账单与批次'
+  tab.value='bills'
 }
 function submitRun() {
   return post<Reply>(prefix+'/runs',{body:{files:selectedFiles.value,workday:scope.value,
@@ -177,7 +295,7 @@ function beginSupplement() {
   declared.value=gap ? {channel:gap.channel,currency:gap.currency,from:gap.from,to:gap.to} :
     {channel:item.detail.channel,currency:item.detail.currency,from:item.detail.date,to:item.detail.date}
   resetFile()
-  tab.value='账单与批次'
+  tab.value='bills'
 }
 function getSample() {
   const url=URL.createObjectURL(new Blob([sampleStatement.value],{type:'text/csv'}))
@@ -198,7 +316,7 @@ async function upload() {
       const id=supplementFor.value
       const checked=(await post<Reply>(prefix+'/cases/'+id+'/recheck',{body:{files:[result.file_id]}})).data
       await open(id)
-      tab.value='工单'
+      tab.value='cases'
       supplementFor.value=''
       await refresh()
       notice.value=checked.recheck.label
@@ -217,7 +335,8 @@ async function reconcile() {
     page.value=0
     active.value=undefined
     await refresh()
-    tab.value='今日待办'
+    tab.value='workday'
+    queueSelection.value='investigate'
   })
 }
 async function reviewRecheck(state:'RESOLVED'|'NEW') {
@@ -255,429 +374,560 @@ onMounted(()=>{
 onUnmounted(()=>clearInterval(timer))
 </script>
 <template>
-<main class="recon bg-gray-50 text-gray-900">
-<div class="recon-content">
-<RouterLink to="/home" class="mobile-home"><icon-left aria-hidden="true" /> OpenAgent</RouterLink>
-<header class="page-header">
-  <div>
-    <div class="page-title">
-      <a-avatar :size="32" class="shrink-0 bg-blue-700" aria-hidden="true"><icon-dashboard :size="18" /></a-avatar>
-      <h1>支付差错调查</h1>
+  <main ref="workspace" class="recon pr-workspace">
+    <div class="pr-nav-shell">
+      <div class="pr-nav-inner">
+        <RouterLink to="/home" class="pr-mobile-home" aria-label="返回 OpenAgent">
+          <icon-left aria-hidden="true" /> OpenAgent
+        </RouterLink>
+        <nav class="pr-nav" aria-label="支付对账导航">
+          <button v-for="view in views" :key="view.id" type="button" class="pr-tab"
+            :class="{ 'is-selected': view.id===tab }" :aria-current="view.id===tab ? 'page' : undefined"
+            :disabled="busy" @click="tab=view.id">{{ view.title }}</button>
+        </nav>
+        <RouterLink to="/payrecon/benchmark" class="pr-benchmark" aria-label="评测记录">
+          <icon-file aria-hidden="true" /> <span>评测记录</span>
+        </RouterLink>
+      </div>
     </div>
-    <p class="muted">核对商户、支付渠道和银行的记录，查清每一笔差额。</p>
-  </div>
-  <div class="demo-actions">
-    <a-button type="primary" class="rounded-lg" :disabled="busy" @click="demo()">导入合成示例</a-button>
-    <a-button type="secondary" class="rounded-lg" :disabled="busy" @click="demo('2')">试用合并到账调查</a-button>
-    <a-button type="secondary" class="rounded-lg" :disabled="busy" @click="demo('3')">试用分笔到账调查</a-button>
-  </div>
-</header>
-<div v-if="issue || notice" class="notice">
-  <a-alert v-if="issue" type="error" show-icon role="alert">{{issue}}</a-alert>
-  <a-alert v-else type="success" show-icon role="status">{{notice}}</a-alert>
-</div>
-<nav class="section-nav" aria-label="对账导航">
-  <button v-for="name in ['今日待办','工单','账单与批次']" :key="name" type="button" :disabled="busy"
-    :class="{selected:name===tab}" :aria-pressed="name===tab" @click="tab=name">{{name}}</button>
-</nav>
-<section v-if="tab==='今日待办'" class="overview">
-  <div class="section-head">
-    <div>
-      <h2>今日待办</h2>
-      <p v-if="workday" class="muted">{{workday.workday.channel}} · {{workday.workday.currency}} · {{workday.workday.from}} 至 {{workday.workday.to}}</p>
-    </div>
-    <div v-if="workday" class="batch-actions">
-      <span class="muted">观察截止 {{dateText(workday.as_of)}}</span>
-      <a-button type="secondary" size="small" class="rounded-lg" :disabled="busy" @click="revisitWorkday">查看批次账单</a-button>
-    </div>
-  </div>
-  <article v-if="!workday" class="surface empty-workday">
-    <a-empty description="选定账期并导入账单，查看这批资金哪些需要补资料、哪些已到期需要调查。" />
-    <a-button type="primary" class="rounded-lg" @click="tab='账单与批次'">导入账单</a-button>
-  </article>
-  <template v-else>
-    <h3 class="group-title">原批次账单覆盖</h3>
-    <section class="source-grid" aria-label="原批次账单覆盖">
-      <article v-for="item in workday.source_status" :key="item.source" class="surface coverage-card">
-        <div class="surface-heading">
-          <h3>{{sourceNames[item.source]}}</h3>
-          <a-tag :color="item.missing.length?'orange':'green'" size="small">{{item.missing.length?'有待补区间':'本账期已覆盖'}}</a-tag>
+
+    <div class="pr-content">
+      <header class="pr-page-header">
+        <div>
+          <h1>{{ tab==='workday' ? '资金对账工作台' : tab==='cases' ? '差错工单' : '账单管理' }}</h1>
+          <p v-if="tab==='workday'" class="pr-muted">统一管理支付渠道对账、银行到账情况及资金异常。</p>
         </div>
-        <p v-for="gap in item.missing" :key="gap.from" class="coverage-gap">{{gapsText(gap)}}</p>
-        <details v-if="item.covered.length" class="quiet-details"><summary>查看已登记区间</summary>
-          <p v-for="span in item.covered" :key="span.from">{{span.from}} 至 {{span.to}}</p>
-        </details>
-      </article>
-    </section>
-    <section class="queue-grid">
-      <article class="surface queue-card">
-        <h3 class="queue-title"><icon-clock-circle aria-hidden="true" /> 等待结算</h3>
-        <p v-if="!workday.waiting_details.length" class="muted">当前无等待记录</p>
-        <div v-for="row in workday.waiting_details" :key="row.kind+row.reference">
-          <b>{{row.reference}}</b><br />预计 {{dateText(row.due_at)}} 后复查
-          <p v-for="gap in row.missing || []" :key="gap.source+gap.from"><small>同时待补{{gapsText(gap)}}</small></p>
-        </div>
-      </article>
-      <article v-for="queue in queues" :key="queue.label" class="surface queue-card">
-        <h3 class="queue-title">{{queue.label}}</h3>
-        <p v-if="!workday.cases.some((row:Row)=>queue.states.includes(row.bucket))" class="muted">当前无工单</p>
-        <button v-for="row in workday.cases.filter((row:Row)=>queue.states.includes(row.bucket))" :key="row.id"
-          type="button" class="case" :disabled="busy" @click="showCase(row.id)">
-          <b>{{titles[row.type] || row.type}}</b>
-          <span class="muted">{{row.reference}} · {{money(row.expected,row.currency,true)}}</span>
-          <small v-if="row.recheck_label">{{row.bucket==='DONE' ? '已人工处理' : row.recheck_label}}</small>
-          <small v-for="gap in row.missing" :key="gap.source+gap.from">请补传{{gapsText(gap)}}</small>
-          <small v-if="row.needs_timing">到账时限待核实</small>
-        </button>
-      </article>
-    </section>
-  </template>
-</section>
-<section v-else-if="tab==='账单与批次'" class="panes intake">
-  <article class="surface">
-    <h2>{{supplementFor?'为当前工单补传资料':'导入账单'}}</h2>
-    <p v-if="supplementFor">工单 {{active?.detail.reference}} · 文件通过校验后复查本工单。</p>
-    <a-button v-if="supplementFor && sampleStatement && active?.detail.reference==='PR-WD-LATE'"
-      type="outline" class="rounded-lg" @click="getSample">下载缺少的示例账单</a-button>
-    <label>来源<select v-model="source" @change="resetFile()">
-      <option v-for="(label,key) in sourceNames" :key="key" :value="key">{{label}}</option>
-    </select></label>
-    <label>CSV 文件<input :key="source" type="file" accept=".csv" @change="resetFile"/></label>
-    <a-button type="secondary" class="rounded-lg" :disabled="busy || !file" @click="inspect">预览 CSV</a-button>
-    <template v-if="preview">
-      <div class="table-scroll" v-if="preview.samples.length"><table>
-        <thead><tr><th v-for="column in preview.columns" :key="column">{{column}}</th></tr></thead>
-        <tbody><tr v-for="(row,index) in preview.samples" :key="index"><td v-for="(value,col) in row" :key="col">{{value}}</td></tr></tbody>
-      </table></div><p v-else>此文件没有流水行。可登记一份明确的零笔账单。</p>
-      <div class="mapping">
-        <label v-for="key in preview.fields.slice(0,6)" :key="key">{{fieldNames[key]}}
-          <select v-model="mapping[key]"><option value="">选择 CSV 列</option><option v-for="col in preview.columns" :key="col">{{col}}</option></select>
-        </label>
-      </div>
-      <details><summary>关联与结算字段</summary><div class="mapping">
-        <label v-for="key in preview.fields.slice(6)" :key="key">{{fieldNames[key]}}
-          <select v-model="mapping[key]"><option value="">使用同名列或留空</option><option v-for="col in preview.columns" :key="col">{{col}}</option></select>
-        </label>
-      </div></details>
-      <h3>确认账单范围</h3>
-      <div class="mapping">
-        <label>账单渠道<input v-model="declared.channel" /></label>
-        <label>账单币种<input v-model="declared.currency" maxlength="3" /></label>
-        <label>账单开始日期<input type="date" v-model="declared.from" /></label>
-        <label>账单结束日期<input type="date" v-model="declared.to" /></label>
-      </div>
-      <p>请按账单声明填写日期，即使某天没有交易。</p>
-      <a-button type="primary" class="rounded-lg" :disabled="busy" @click="upload">{{supplementFor?'上传并复查原工单':'确认范围并导入'}}</a-button>
-    </template>
-    <a-button v-if="supplementFor" type="text" class="rounded-lg" @click="supplementFor='';resetFile();tab='工单'">返回工单</a-button>
-  </article>
-  <article v-if="!supplementFor" class="surface">
-    <h2>执行对账</h2>
-    <div class="mapping">
-      <label>对账渠道<input v-model="scope.channel" /></label>
-      <label>对账币种<input v-model="scope.currency" maxlength="3" /></label>
-      <label>账期开始<input type="date" v-model="scope.from" /></label>
-      <label>账期结束<input type="date" v-model="scope.to" /></label>
-    </div>
-    <label>观察截止（本机时间）<input type="datetime-local" v-model="observation" /></label>
-    <h3>选择本批次账单</h3>
-    <label v-for="f in board.files" :key="f.source+f.hash">
-      <span><input v-model="selectedFiles" type="checkbox" :value="f.source+':'+f.hash" /> {{f.name}} · {{sourceNames[f.source]}}</span>
-    </label>
-    <a-button type="primary" class="rounded-lg" :disabled="busy || !selectedFiles.length" @click="reconcile">开始对账</a-button>
-  </article>
-</section>
-<section v-else>
-  <div class="filters">
-    <select v-model="current" aria-label="对账批次" @change="page=0;active=undefined;action(refresh)">
-      <option v-for="r in board.runs" :key="r.id" :value="r.id">{{r.created_at.slice(0,19)}} · {{r.id.slice(0,7)}}</option>
-    </select>
-    <a-input v-model="filter" class="rounded-lg" allow-clear aria-label="筛选工单" placeholder="筛选差错类型、渠道、日期、状态、严重度或金额" />
-  </div>
-  <div v-if="(run?.case_count || 0)>500" class="inline-actions">
-    <a-button size="small" :disabled="!page" @click="page--;action(refresh)">上一页</a-button>
-    <span>第 {{page+1}} 页</span>
-    <a-button size="small" :disabled="(page+1)*500>=run?.case_count" @click="page++;action(refresh)">下一页</a-button>
-  </div>
-  <p v-if="!board.runs.length" class="muted">请到“账单与批次”导入文件并执行对账。</p>
-  <div class="panes cases-layout">
-    <article class="surface case-list">
-      <h2>异常工单</h2>
-      <div v-if="featured" class="featured">
-        <h3>先看一笔手续费差错</h3>
-        <p>{{description(featured)}}</p>
-        <a-button type="text" class="rounded-lg" :disabled="busy" @click="action(viewFeatured)">查看这笔差额的依据</a-button>
-      </div>
-      <button v-for="c in cases" :key="c.id" type="button" class="case"
-        :class="{selected:c.id===active?.id}" :aria-pressed="c.id===active?.id" @click="action(()=>open(c.id))">
-        <b>{{titles[c.type] || c.type}}</b>
-        <small>{{c.type}}</small>
-        <span class="muted">{{status[c.state]}} · {{c.channel}}</span>
-        <small>{{c.reference}}</small>
-      </button>
-      <a-empty v-if="board.runs.length && !cases.length" description="当前没有符合条件的工单" />
-    </article>
-    <article v-if="active" id="investigation-detail" class="surface case-detail">
-      <h2>{{titles[active.detail.type] || active.detail.type}}</h2>
-      <p>{{description(active.detail)}}</p>
-      <p class="muted">{{status[active.state]}} · {{active.detail.reference}}</p>
-      <dl class="case-amounts" aria-label="应计、实记与差额">
-        <div><dt>应计</dt><dd>{{money(active.detail.expected,active.detail.currency)}}</dd></div>
-        <div><dt>实记</dt><dd>{{money(active.detail.actual,active.detail.currency)}}</dd></div>
-        <div><dt>差额</dt><dd>{{money(active.detail.difference,active.detail.currency)}}</dd></div>
-      </dl>
-      <div v-if="active.recheck" class="recheck">
-        <h3>{{active.state==='RESOLVED' && active.recheck.outcome==='MATCHED' ? '已确认新批次匹配' : active.recheck.label}}</h3>
-        <p class="muted">新批次 {{active.recheck.run.slice(0,8)}} · 原批次 {{active.run.slice(0,8)}}</p>
-        <p v-for="finding in active.recheck.findings" :key="finding.type+finding.basis">
-          {{titles[finding.type] || finding.type}} · 应计 {{money(finding.expected,finding.currency)}} · 实记 {{money(finding.actual,finding.currency)}}
-        </p>
-        <p v-if="active.recheck.matched_amount!=null">新批次匹配 {{money(active.recheck.matched_amount,active.detail.currency)}}</p>
-        <div v-if="active.recheck.evidence?.length" class="inline-actions">
-          <a-button v-for="item in active.recheck.evidence" :key="item.id" type="outline" size="small" class="rounded-lg evidence-button"
-            @click="action(()=>showEvidence(item.id))">{{item.record}} · 第 {{item.row}} 行</a-button>
-        </div>
-        <p v-if="originalRow">{{originalRow.name}} · 第 {{originalRow.row}} 行</p>
-        <pre v-if="originalRow">{{JSON.stringify(originalRow.values,null,2)}}</pre>
-      </div>
-      <p v-for="gap in (active.recheck?.missing || active.detail.missing || [])" :key="gap.source+gap.from" class="coverage-gap">请补传{{gapsText(gap)}}</p>
-      <div class="inline-actions">
-        <a-button v-if="!hasBlockingGap && ['NEW','INVESTIGATING','WAITING_FOR_DATA','PENDING_REVIEW'].includes(active.state)"
-          type="primary" class="rounded-lg" :disabled="busy" @click="investigate">{{active.state==='INVESTIGATING'?'检查任务':'调查此工单'}}</a-button>
-        <a-button v-if="workday?.run===active.run && active.state!=='INVESTIGATING' && active.recheck?.outcome!=='MATCHED'"
-          type="outline" class="rounded-lg" :disabled="busy" @click="beginSupplement">补传账单</a-button>
-      </div>
-      <template v-if="active.report">
-        <h3 class="detail-heading">调查结论</h3>
-        <p>{{active.report.conclusion}}</p>
-        <h3 class="detail-heading">OpenAgent 执行过的调查步骤</h3>
-        <p v-for="s in active.report.plan.history" :key="s.id+s.status">{{tasks[s.query] || s.query}} · {{outcomes[s.status] || s.status}}</p>
-        <p v-for="s in active.report.followups" :key="s.tool">{{s.reason==='payout_without_deposit'?'查到出款，尚未找到入账；追加核对批次和结算明细。':s.reason+' → '+s.tool}}</p>
-        <details v-if="active.report.lifecycle" class="detail-disclosure">
-          <summary>支付生命周期</summary>
-          <p v-for="e in active.report.lifecycle" :key="e.entity">{{e.time}} · {{e.event}} · {{e.entity}}</p>
-        </details>
-        <h3 class="detail-heading">资金关联</h3>
-        <div v-for="e in active.report.edges" :key="e.join('|')" class="edge">
-          <code>{{e[0]}}</code> → <code>{{e[1]}}</code><small>{{e[2]}}</small>
-        </div>
-        <details class="detail-disclosure">
-          <summary>原始凭证与计算过程</summary>
-          <p>点击凭证编号查看原文件中的记录。</p>
-          <div class="inline-actions">
-            <template v-for="(e,k) in active.report.evidence" :key="k">
-              <a-button v-if="e.evidence_type==='original_record'" type="outline" size="small" class="rounded-lg evidence-button"
-                @click="action(()=>showEvidence(String(k)))">{{k}} · {{e.document_id}} · 第 {{e.row}} 行</a-button>
+        <div v-if="tab==='workday'" class="pr-actions">
+          <a-dropdown trigger="click" position="br">
+            <a-button type="outline" :disabled="busy" class="pr-subtle-button">
+              演示数据 <icon-down aria-hidden="true" />
+            </a-button>
+            <template #content>
+              <a-doption @click="demo()">导入合成示例</a-doption>
+              <a-doption @click="demo('2')">试用合并到账调查</a-doption>
+              <a-doption @click="demo('3')">试用分笔到账调查</a-doption>
             </template>
-          </div>
-          <pre v-if="originalRow">{{JSON.stringify(originalRow,null,2)}}</pre>
-        </details>
-        <details class="detail-disclosure"><summary>完整调查报告</summary><pre>{{JSON.stringify(active.report,null,2)}}</pre></details>
-      </template>
-      <details v-if="active.report_history?.length" class="detail-disclosure">
-        <summary>历史报告和证据</summary>
-        <div v-for="previous in active.report_history" :key="previous.version">
-          <p>批次 {{previous.run?.slice(0,8)}} · {{previous.conclusion}}</p>
-          <div class="inline-actions">
-            <a-button v-for="item in previous.evidence" :key="item.id" type="outline" size="small" class="rounded-lg evidence-button"
-              @click="action(()=>showEvidence(item.id))">{{item.document}} · 第 {{item.row}} 行</a-button>
-          </div>
+          </a-dropdown>
+          <a-button type="primary" :disabled="busy" @click="tab='bills'">
+            <template #icon><icon-upload aria-hidden="true" /></template>
+            导入账单
+          </a-button>
         </div>
-        <pre v-if="originalRow">{{JSON.stringify(originalRow,null,2)}}</pre>
-      </details>
-      <p v-if="active.human_review">人工裁决 · {{active.human_review.root_cause}} · {{active.human_review.evidence_ids.join(', ')}}</p>
-      <template v-if="active.report">
-        <label>更正根因（可选）<input v-model="correction" placeholder="填写报告中的根因代码" /></label>
-        <label v-if="correction">复核证据编号<input v-model="cited" placeholder="例如 E1,E3" /></label>
-      </template>
-      <label v-if="needsReopen || !['RESOLVED','FALSE_POSITIVE'].includes(active.state)">人工复核记录<textarea v-model="note" /></label>
-      <div class="inline-actions">
-        <a-button v-if="active.recheck?.outcome==='MATCHED' && !['RESOLVED','FALSE_POSITIVE'].includes(active.state)"
-          type="primary" class="rounded-lg" :disabled="busy||!note.trim()" @click="reviewRecheck('RESOLVED')">确认已匹配并关单</a-button>
-        <a-button v-if="needsReopen" type="outline" class="rounded-lg" :disabled="busy||!note.trim()"
-          @click="reviewRecheck('NEW')">重新打开复核</a-button>
-        <a-button v-if="!hasBlockingGap && (active.state==='PENDING_REVIEW'||(active.state==='WAITING_FOR_DATA'&&correction&&cited))"
-          type="primary" class="rounded-lg" :disabled="busy||!note.trim()" @click="review('CONFIRMED')">确认根因</a-button>
-        <a-button v-if="active.recheck?.outcome!=='MATCHED' && ['WAITING_FOR_DATA','PENDING_REVIEW'].includes(active.state)"
-          type="secondary" class="rounded-lg" :disabled="busy||!note.trim()" @click="review('FALSE_POSITIVE')">标记误报</a-button>
-        <a-button v-if="canCloseConfirmed" type="primary" class="rounded-lg" :disabled="busy||!note.trim()"
-          @click="review('RESOLVED')">关闭工单</a-button>
+      </header>
+
+      <div v-if="issue || notice" class="pr-feedback">
+        <a-alert v-if="issue" type="error" show-icon role="alert">{{ issue }}</a-alert>
+        <a-alert v-else type="success" show-icon role="status">{{ notice }}</a-alert>
       </div>
-      <PayReconConversation :key="active.id" :case-id="active.id" :version="active.version" :case-state="active.state"
-        :has-payout="active.detail.records?.[0]?.kind === 'payout' && active.detail.records[0].amount > 0"
-        @reviewed="action(async()=>{if(active)await open(active.id);await refresh()})" />
-      <h3 class="detail-heading">操作记录</h3>
-      <ul class="audit-list">
-        <li v-for="a in active.audit" :key="a.stamp">{{a.stamp.slice(11,19)}} · {{status[a.state]}} · {{a.note}}</li>
-      </ul>
-    </article>
-  </div>
-</section>
-</div>
-</main>
+
+      <section v-if="tab==='workday'" class="pr-page-stack" aria-label="资金对账工作台">
+        <div v-if="!workday" class="pr-panel pr-empty">
+          <a-spin v-if="busy" tip="正在读取账期" />
+          <template v-else>
+            <div class="pr-empty-icon"><icon-file aria-hidden="true" /></div>
+            <h2>还没有对账数据，导入账单后即可开始资金核对。</h2>
+            <a-button type="primary" @click="tab='bills'">导入账单</a-button>
+          </template>
+        </div>
+        <template v-else>
+          <div class="pr-current-period">
+            <div>
+              <strong>{{ workday.workday.channel }} · {{ workday.workday.currency }}</strong>
+              <span class="pr-muted"> {{ period(workday.workday) }}</span>
+            </div>
+            <div class="pr-actions pr-period-actions">
+              <span class="pr-muted">观察截止 {{ dateText(workday.as_of) }}</span>
+              <a-button type="text" size="small" :disabled="busy" @click="revisitWorkday">查看批次账单</a-button>
+            </div>
+          </div>
+
+          <div class="pr-kpis" aria-label="当前账期概览">
+            <button v-for="group in queueGroups" :key="group.id" type="button" class="pr-panel pr-kpi"
+              :aria-pressed="queueSelection===group.id" @click="queueSelection=group.id">
+              <div>
+                <span class="pr-kpi-label">{{ group.metric }}</span>
+                <strong class="pr-kpi-value">{{ queueCounts[group.id] }}</strong>
+              </div>
+              <span :class="['pr-kpi-icon','is-'+group.tone]">
+                <component :is="group.icon" aria-hidden="true" />
+              </span>
+            </button>
+          </div>
+
+          <section class="pr-panel pr-section">
+            <h2>待处理事项</h2>
+            <div class="pr-queue-filters" aria-label="待处理事项分类">
+              <button v-for="group in queueOptions" :key="group.id" type="button" class="pr-queue-filter"
+                :class="{ 'is-selected':queueSelection===group.id }" :aria-pressed="queueSelection===group.id"
+                @click="queueSelection=group.id">{{ group.title }} <span>{{ group.count }}</span></button>
+            </div>
+            <p v-if="!queueRows.length" class="pr-muted pr-compact-empty">当前分类没有记录。</p>
+            <template v-else>
+              <div class="pr-queue-row pr-queue-head" aria-hidden="true">
+                <span>异常工单</span><span>支付渠道</span><span>涉及金额</span><span>当前状态</span><span>日期</span>
+              </div>
+              <ul class="pr-queue-list">
+                <li v-for="row in queueRows" :key="row.id || row.kind+row.reference" class="pr-queue-row">
+                  <div class="pr-queue-identity">
+                    <button v-if="row.id" type="button" class="pr-link-button" :disabled="busy" @click="showCase(row.id)">
+                      {{ titles[row.type] || '对账差错' }}
+                    </button>
+                    <strong v-else>{{ row.kind==='payout' ? '渠道出款等待银行入账' : '资金等待结算' }}</strong>
+                    <span class="pr-muted pr-reference">{{ row.reference }}</span>
+                    <small v-if="row.recheck_label && row.bucket!=='DONE'" class="pr-muted">{{ row.recheck_label }}</small>
+                    <small v-for="gap in row.missing || []" :key="gap.source+gap.from" class="pr-warning-text">待补 {{ gapsText(gap) }}</small>
+                    <small v-if="row.needs_timing" class="pr-muted">到账时限待核实</small>
+                  </div>
+                  <span class="pr-queue-channel">{{ row.channel }}</span>
+                  <span class="pr-queue-amount pr-numeric">{{ row.expected!=null || row.actual!=null ? money(row.expected ?? row.actual,row.currency,true) : '—' }}</span>
+                  <span class="pr-queue-state"><span :class="['pr-tag','is-'+(stateTones[row.bucket] || 'warning')]">
+                    {{ row.bucket ? status[row.bucket] || row.bucket : '等待结算' }}
+                  </span></span>
+                  <span class="pr-queue-date pr-muted">
+                    {{ row.due_at ? '预计 '+dateText(row.due_at) : caseDates.get(row.id) || row.date || '—' }}
+                  </span>
+                </li>
+              </ul>
+            </template>
+          </section>
+
+          <section aria-label="账单覆盖">
+            <h2 class="pr-section-title">账单覆盖</h2>
+            <div class="pr-coverage-grid">
+              <article v-for="item in workday.source_status" :key="item.source" class="pr-panel pr-coverage">
+                <div class="pr-between">
+                  <h3>{{ sourceNames[item.source] }}</h3>
+                  <span :class="['pr-tag',item.missing.length ? 'is-warning' : 'is-success']">
+                    {{ item.missing.length ? '待补充' : '覆盖完整' }}
+                  </span>
+                </div>
+                <div class="pr-coverage-lines">
+                  <p v-if="item.covered.length" class="pr-muted">
+                    已覆盖 {{ period(item.covered[0]) }}<template v-if="item.covered.length>1"> 等 {{ item.covered.length }} 段</template>
+                  </p>
+                  <p v-else class="pr-muted">暂无已登记区间</p>
+                  <p v-if="item.missing.length" class="pr-warning-text">
+                    待补 {{ period(item.missing[0]) }}<template v-if="item.missing.length>1"> 等 {{ item.missing.length }} 段</template>
+                  </p>
+                </div>
+                <details v-if="item.covered.length || item.missing.length" class="pr-disclosure">
+                  <summary>覆盖区间 <icon-down aria-hidden="true" /></summary>
+                  <div class="pr-disclosure-body">
+                    <p v-for="span in item.covered" :key="span.from">已覆盖 {{ period(span) }}</p>
+                    <p v-for="span in item.missing" :key="span.from" class="pr-warning-text">待补充 {{ period(span) }}</p>
+                  </div>
+                </details>
+              </article>
+            </div>
+          </section>
+        </template>
+      </section>
+
+      <section v-else-if="tab==='bills'" class="pr-intake-layout" :class="{ 'is-supplement':supplementFor }">
+        <article class="pr-panel pr-section pr-import">
+          <div class="pr-between">
+            <h2>{{ supplementFor ? '补传工单账单' : '账单导入' }}</h2>
+            <a-button v-if="supplementFor" type="text" size="small"
+              @click="supplementFor=''; resetFile(); tab='cases'">返回工单</a-button>
+          </div>
+          <div v-if="supplementFor" class="pr-import-context">
+            <p class="pr-muted">工单 {{ active?.detail.reference }} · 导入后自动复查此工单。</p>
+            <a-button v-if="sampleStatement && active?.detail.reference==='PR-WD-LATE'" type="outline" size="small"
+              @click="getSample">下载缺少的示例账单</a-button>
+          </div>
+          <ol class="pr-import-steps">
+            <li class="pr-import-step">
+              <span class="pr-step-number" aria-hidden="true">1</span>
+              <div>
+                <h3>选择账单来源</h3>
+                <div class="pr-source-options" role="group" aria-label="账单来源">
+                  <button v-for="(label,key) in sourceNames" :key="key" type="button" class="pr-source-option"
+                    :class="{ 'is-selected':source===key }" :aria-pressed="source===key" :disabled="busy"
+                    @click="selectSource(key)">{{ label }}</button>
+                </div>
+              </div>
+            </li>
+            <li class="pr-import-step">
+              <span class="pr-step-number" aria-hidden="true">2</span>
+              <div>
+                <h3>上传 CSV</h3>
+                <div class="pr-upload">
+                  <input :key="source" ref="fileInput" class="sr-only" type="file" accept=".csv,text/csv"
+                    aria-label="CSV 文件" tabindex="-1" @change="resetFile" />
+                  <icon-file aria-hidden="true" />
+                  <div>
+                    <strong>{{ file?.name || '选择要导入的账单文件' }}</strong>
+                    <p v-if="!file" class="pr-muted">支持 CSV 格式</p>
+                  </div>
+                  <a-button type="outline" size="small" :disabled="busy" @click="chooseFile">{{ file ? '重新选择' : '选择 CSV' }}</a-button>
+                </div>
+              </div>
+            </li>
+            <li class="pr-import-step">
+              <span class="pr-step-number" aria-hidden="true">3</span>
+              <div>
+                <div class="pr-between pr-step-heading">
+                  <h3>预览账单</h3>
+                  <a-button v-if="file" type="outline" size="small" :loading="busy && !preview" :disabled="busy" @click="inspect">预览 CSV</a-button>
+                </div>
+                <div v-if="preview?.samples.length" class="pr-table-scroll" tabindex="0" role="region" aria-label="CSV 样例表">
+                  <table class="pr-table pr-preview">
+                    <thead><tr><th v-for="column in preview.columns" :key="column">{{ column }}</th></tr></thead>
+                    <tbody><tr v-for="(row,index) in preview.samples" :key="index">
+                      <td v-for="(value,col) in row" :key="col">{{ value }}</td>
+                    </tr></tbody>
+                  </table>
+                </div>
+                <p v-else class="pr-muted">{{ preview ? '此文件没有流水行，可以登记为零笔账单。' : '选中文件后可预览列名和样例。' }}</p>
+              </div>
+            </li>
+            <li class="pr-import-step">
+              <span class="pr-step-number" aria-hidden="true">4</span>
+              <div>
+                <h3>字段映射</h3>
+                <template v-if="preview">
+                  <h4>必填字段</h4>
+                  <div class="pr-form-grid">
+                    <label v-for="key in preview.fields.slice(0,6)" :key="key" class="pr-field">
+                      {{ fieldNames[key] || key }} <span class="pr-required" aria-hidden="true">*</span>
+                      <select v-model="mapping[key]" required>
+                        <option value="">选择 CSV 列</option>
+                        <option v-for="column in preview.columns" :key="column">{{ column }}</option>
+                      </select>
+                    </label>
+                  </div>
+                  <details v-if="preview.fields.length>6" class="pr-disclosure">
+                    <summary>可选字段 <icon-down aria-hidden="true" /></summary>
+                    <div class="pr-disclosure-body pr-form-grid">
+                      <label v-for="key in preview.fields.slice(6)" :key="key" class="pr-field">
+                        {{ fieldNames[key] || key }}
+                        <select v-model="mapping[key]">
+                          <option value="">使用同名列或留空</option>
+                          <option v-for="column in preview.columns" :key="column">{{ column }}</option>
+                        </select>
+                      </label>
+                    </div>
+                  </details>
+                </template>
+                <p v-else class="pr-muted">完成预览后，将 CSV 列对应到系统字段。</p>
+              </div>
+            </li>
+            <li class="pr-import-step">
+              <span class="pr-step-number" aria-hidden="true">5</span>
+              <div>
+                <h3>确认账单范围</h3>
+                <template v-if="preview">
+                  <div class="pr-form-grid">
+                    <label class="pr-field">账单渠道<input v-model="declared.channel" /></label>
+                    <label class="pr-field">账单币种<input v-model="declared.currency" maxlength="3" /></label>
+                    <label class="pr-field">账单开始日期<input v-model="declared.from" type="date" /></label>
+                    <label class="pr-field">账单结束日期<input v-model="declared.to" type="date" /></label>
+                  </div>
+                  <p class="pr-muted">以账单声明的日期为准，包含零交易日。</p>
+                  <a-button type="primary" :disabled="busy || preview.fields.slice(0,6).some(key=>!mapping[key])"
+                    @click="upload">{{ supplementFor ? '上传并复查原工单' : '确认范围并导入' }}</a-button>
+                </template>
+                <p v-else class="pr-muted">预览账单后可填写渠道、币种和覆盖日期。</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <article v-if="!supplementFor" class="pr-panel pr-section pr-run-panel">
+          <h2>执行对账</h2>
+          <div class="pr-form-grid">
+            <label class="pr-field">对账渠道<input v-model="scope.channel" /></label>
+            <label class="pr-field">对账币种<input v-model="scope.currency" maxlength="3" /></label>
+            <label class="pr-field">账期开始<input v-model="scope.from" type="date" /></label>
+            <label class="pr-field">账期结束<input v-model="scope.to" type="date" /></label>
+            <label class="pr-field pr-span-all">观察截止时间（本机时间）<input v-model="observation" type="datetime-local" /></label>
+          </div>
+          <div class="pr-between pr-file-heading">
+            <h3>已登记账单</h3>
+            <span class="pr-muted">已选 {{ selectedFiles.length }} 份</span>
+          </div>
+          <p v-if="!board.files.length" class="pr-muted">导入后可在这里选择本批次的账单。</p>
+          <ul v-else class="pr-file-list">
+            <li v-for="item in board.files" :key="item.source+item.hash">
+              <label>
+                <input v-model="selectedFiles" type="checkbox" :value="item.source+':'+item.hash" />
+                <span><strong>{{ item.name }}</strong><small>{{ sourceNames[item.source] }}</small></span>
+              </label>
+            </li>
+          </ul>
+          <a-button type="primary" long :disabled="busy || !selectedFiles.length" @click="reconcile">开始对账</a-button>
+        </article>
+      </section>
+
+      <section v-else class="pr-cases-layout">
+        <aside class="pr-panel pr-case-rail" aria-label="工单列表">
+          <div class="pr-case-controls">
+            <label class="pr-field">对账批次
+              <select v-model="current" :disabled="busy || !board.runs.length"
+                @change="page=0; active=undefined; action(refresh)">
+                <option v-if="!board.runs.length" value="">暂无批次</option>
+                <option v-for="item in board.runs" :key="item.id" :value="item.id">
+                  {{ dateText(item.created_at) }} · {{ item.id.slice(0,7) }}
+                </option>
+              </select>
+            </label>
+            <a-input v-model="filter" allow-clear :input-attrs="{ 'aria-label':'筛选工单' }" placeholder="搜索异常、编号、渠道或状态">
+              <template #prefix><icon-filter aria-hidden="true" /></template>
+            </a-input>
+            <div class="pr-between">
+              <span class="pr-muted">当前显示 {{ cases.length }} 条工单</span>
+              <a-button v-if="featured" size="mini" type="text" :disabled="busy" @click="action(viewFeatured)">查看手续费示例</a-button>
+            </div>
+          </div>
+          <div v-if="(run?.case_count || 0)>500" class="pr-case-pagination">
+            <a-button size="small" :disabled="!page || busy" @click="page--; action(refresh)">上一页</a-button>
+            <span>第 {{ page+1 }} 页</span>
+            <a-button size="small" :disabled="(page+1)*500>=run?.case_count || busy" @click="page++; action(refresh)">下一页</a-button>
+          </div>
+          <ul v-if="cases.length" class="pr-case-list">
+            <li v-for="item in cases" :key="item.id">
+              <button type="button" class="case pr-case-button" :class="{ 'is-selected':item.id===active?.id }"
+                :aria-pressed="item.id===active?.id" :disabled="busy" @click="selectCase(item.id)">
+                <strong>{{ titles[item.type] || '对账差错' }}</strong>
+                <span class="pr-case-line">
+                  <span class="pr-muted">{{ item.channel }}</span>
+                  <b class="pr-numeric">{{ money(item.expected ?? item.actual,item.currency,true) }}</b>
+                </span>
+                <span class="pr-case-line">
+                  <span class="pr-muted pr-reference" :title="item.id">工单 {{ item.id.slice(0,8) }} · {{ item.reference }}</span>
+                  <span :class="['pr-tag','is-'+(stateTones[item.state] || 'neutral')]">{{ status[item.state] || item.state }}</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+          <div v-else class="pr-rail-empty">
+            <p class="pr-muted">{{ board.runs.length ? '当前没有符合条件的工单。' : '导入账单并完成对账后，差错会显示在这里。' }}</p>
+            <a-button v-if="!board.runs.length" type="text" size="small" @click="tab='bills'">前往账单管理</a-button>
+          </div>
+        </aside>
+
+        <article v-if="active" id="investigation-detail" class="pr-case-detail">
+          <section class="pr-panel pr-section">
+            <div class="pr-between pr-case-title">
+              <div>
+                <h2>{{ titles[active.detail.type] || '对账差错' }}</h2>
+                <p class="pr-muted">{{ active.detail.channel }} · 工单编号 <abbr :title="active.id">{{ active.id.slice(0,8) }}</abbr>
+                  · 业务编号 {{ active.detail.reference }}</p>
+              </div>
+              <span :class="['pr-tag','is-'+(stateTones[active.state] || 'neutral')]">{{ status[active.state] || active.state }}</span>
+            </div>
+            <dl class="pr-amount-grid" aria-label="工单金额概览">
+              <div v-for="(key,index) in ['expected','actual','difference']" :key="key">
+                <dt>{{ amountLabels[index] }}</dt>
+                <dd :class="{ 'pr-danger-text':key==='difference' && active.detail[key]!=null && active.detail[key]!==0 }">
+                  {{ overviewAmount(key) }}
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="pr-panel pr-section pr-conclusion">
+            <h2><icon-file aria-hidden="true" /> 调查结论</h2>
+            <a-alert v-if="currentFollowup?.ambiguous" type="warning" show-icon>
+              金额相符，但资金归属不唯一，需要人工核查。
+            </a-alert>
+            <p v-if="active.report" class="pr-conclusion-text">{{ active.report.conclusion }}</p>
+            <p v-else class="pr-muted">{{ description(active.detail) || '等待调查结果。' }}</p>
+            <div v-if="knownRecords.length" class="pr-conclusion-group">
+              <h3>已核实事实</h3>
+              <ul class="pr-facts">
+                <li v-for="record in knownRecords" :key="record.kind+record.id">
+                  {{ recordKind[record.kind] || '业务记录' }} {{ record.id }}<template v-if="record.amount!=null">
+                    · {{ money(record.amount,record.currency || active.detail.currency) }}
+                  </template>
+                </li>
+              </ul>
+            </div>
+            <div v-if="active.recheck" class="pr-recheck">
+              <h3>{{ active.state==='RESOLVED' && active.recheck.outcome==='MATCHED' ? '已确认新批次匹配' : active.recheck.label }}</h3>
+              <p class="pr-muted">新批次 {{ active.recheck.run.slice(0,8) }} · 原批次 {{ active.run.slice(0,8) }}</p>
+              <p v-for="finding in active.recheck.findings" :key="finding.type+finding.basis">
+                {{ titles[finding.type] || finding.type }} · 应计 {{ money(finding.expected,finding.currency) }}
+                · 实际 {{ money(finding.actual,finding.currency) }}
+              </p>
+              <p v-if="active.recheck.matched_amount!=null">新批次匹配 {{ money(active.recheck.matched_amount,active.detail.currency) }}</p>
+            </div>
+            <div v-if="openCaseGaps.length || currentFollowup?.ambiguous || active.detail.needs_timing || active.report?.unresolved?.length"
+              class="pr-conclusion-group">
+              <h3>尚未确认事项</h3>
+              <ul class="pr-facts">
+                <li v-for="gap in openCaseGaps" :key="gap.source+gap.from">待补 {{ gapsText(gap) }}</li>
+                <li v-for="item in active.report?.unresolved || []" :key="item">{{ item }}</li>
+                <li v-if="active.detail.needs_timing">到账时限待核实</li>
+                <li v-if="currentFollowup?.ambiguous">核对银行参考号或补充凭证，明确资金归属。</li>
+              </ul>
+            </div>
+          </section>
+
+          <PayReconConversation :key="active.id" :case-id="active.id" :version="active.version" :case-state="active.state"
+            :has-payout="active.detail.records?.[0]?.kind==='payout' && active.detail.records[0].amount>0"
+            @evidence="conversationEvidence=$event"
+            @reviewed="action(async()=>{if(active)await open(active.id);await refresh()})" />
+
+          <section class="pr-panel pr-section">
+            <h2><icon-storage aria-hidden="true" /> 资金证据</h2>
+            <div v-if="availableBankEvidence.length" class="pr-table-scroll" tabindex="0" role="region" aria-label="银行流水证据表">
+              <table class="pr-table pr-bank-table">
+                <thead><tr><th>银行流水编号</th><th>金额</th><th>币种</th><th>交易时间</th><th>关联出款</th><th>证据状态</th></tr></thead>
+                <tbody>
+                  <tr v-for="row in availableBankEvidence" :key="row.reference">
+                    <td>
+                      <button v-if="row.evidenceId" type="button" class="pr-link-button" :disabled="busy"
+                        @click="action(()=>showEvidence(row.evidenceId!))">{{ row.reference }}</button>
+                      <span v-else>{{ row.reference }}</span>
+                    </td>
+                    <td class="pr-numeric">{{ row.amountText }}</td><td>{{ row.currency || '—' }}</td>
+                    <td>{{ dateText(row.time) }}</td>
+                    <td>{{ row.state==='candidate' && row.payouts.length ? '候选 ' : '' }}{{ row.payouts.join('、') || '—' }}</td>
+                    <td><span :class="['pr-tag','is-'+bankEvidenceTones[row.state]]">{{ bankEvidenceLabels[row.state] }}</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p v-else class="pr-muted">当前工单暂无可核对的银行流水。</p>
+            <div v-if="excludedBankEvidence.length" class="pr-evidence-exclusions">
+              <h3>已排除流水</h3>
+              <div v-for="row in excludedBankEvidence" :key="row.reference" class="pr-excluded-row">
+                <div class="pr-between">
+                  <button v-if="row.evidenceId" type="button" class="pr-link-button" :disabled="busy"
+                    @click="action(()=>showEvidence(row.evidenceId!))">{{ row.reference }}</button>
+                  <strong v-else>{{ row.reference }}</strong>
+                  <span class="pr-numeric">{{ row.amountText }}</span>
+                </div>
+                <p class="pr-muted">{{ row.reason }}</p>
+              </div>
+            </div>
+            <details v-if="statementLinks.length || active.report?.calculation" class="pr-disclosure">
+              <summary>原始凭证与计算过程 <icon-down aria-hidden="true" /></summary>
+              <div class="pr-disclosure-body">
+                <ul v-if="statementLinks.length" class="pr-statement-links">
+                  <li v-for="item in statementLinks" :key="item.id">
+                    <button type="button" class="pr-link-button" :disabled="busy" @click="action(()=>showEvidence(item.id))">
+                      {{ item.reference }} · {{ sourceNames[item.source] || item.source }} · 第 {{ item.row }} 行
+                    </button>
+                    <small v-if="!item.id.startsWith('R:')" class="pr-muted">{{ item.id }}</small>
+                  </li>
+                </ul>
+                <details v-if="active.report?.calculation" class="pr-disclosure">
+                  <summary>资金复算记录 <icon-down aria-hidden="true" /></summary>
+                  <div class="pr-disclosure-body"><pre class="pr-code">{{ JSON.stringify(active.report.calculation,null,2) }}</pre></div>
+                </details>
+              </div>
+            </details>
+          </section>
+
+          <section class="pr-panel pr-section pr-human-review">
+            <h2><icon-edit aria-hidden="true" /> 人工处理</h2>
+            <p v-if="active.human_review" class="pr-muted">人工裁决 · {{ active.human_review.root_cause }} · {{ active.human_review.evidence_ids.join(', ') }}</p>
+            <div class="pr-actions">
+              <a-button v-if="!hasBlockingGap && ['NEW','INVESTIGATING','WAITING_FOR_DATA','PENDING_REVIEW'].includes(active.state)"
+                :type="active.state==='NEW' ? 'primary' : 'outline'" :disabled="busy" @click="investigate">
+                {{ active.state==='INVESTIGATING' ? '检查任务' : '开始调查' }}
+              </a-button>
+              <a-button v-if="workday?.run===active.run && active.state!=='INVESTIGATING' && active.recheck?.outcome!=='MATCHED'"
+                type="outline" :disabled="busy" @click="beginSupplement">补传账单</a-button>
+            </div>
+            <div v-if="needsReopen || !['RESOLVED','FALSE_POSITIVE'].includes(active.state)" class="pr-review-fields">
+              <details v-if="active.report" class="pr-disclosure">
+                <summary>更正根因（可选） <icon-down aria-hidden="true" /></summary>
+                <div class="pr-disclosure-body pr-form-grid">
+                  <label class="pr-field">更正根因<input v-model="correction" placeholder="填写报告中的根因代码" /></label>
+                  <label v-if="correction" class="pr-field">复核证据编号<input v-model="cited" placeholder="例如 E1,E3" /></label>
+                </div>
+              </details>
+              <label class="pr-field">
+                人工复核记录
+                <textarea v-model="note" rows="3" placeholder="记录核实后的资金归属、引用的凭证或后续处理原因。" />
+              </label>
+              <div class="pr-actions pr-review-actions">
+                <a-button v-if="active.recheck?.outcome==='MATCHED' && !['RESOLVED','FALSE_POSITIVE'].includes(active.state)"
+                  type="primary" :disabled="busy || !note.trim()" @click="reviewRecheck('RESOLVED')">确认匹配并关单</a-button>
+                <a-button v-if="needsReopen" type="outline" :disabled="busy || !note.trim()"
+                  @click="reviewRecheck('NEW')">重新打开复核</a-button>
+                <a-button v-if="!hasBlockingGap && (active.state==='PENDING_REVIEW' || (active.state==='WAITING_FOR_DATA' && correction && cited))"
+                  type="primary" :disabled="busy || !note.trim()" @click="review('CONFIRMED')">确认根因</a-button>
+                <a-button v-if="active.recheck?.outcome!=='MATCHED' && ['WAITING_FOR_DATA','PENDING_REVIEW'].includes(active.state)"
+                  type="outline" :disabled="busy || !note.trim()" @click="review('FALSE_POSITIVE')">标记误报</a-button>
+                <a-button v-if="canCloseConfirmed" type="primary" :disabled="busy || !note.trim()"
+                  @click="review('RESOLVED')">关闭工单</a-button>
+              </div>
+            </div>
+          </section>
+
+          <details class="pr-panel pr-section pr-disclosure pr-extra">
+            <summary>其他详情 <icon-down aria-hidden="true" /></summary>
+            <div class="pr-disclosure-body">
+              <template v-if="active.report">
+                <details class="pr-disclosure">
+                  <summary>Agent 执行步骤 <icon-down aria-hidden="true" /></summary>
+                  <div class="pr-disclosure-body">
+                    <p v-for="step in active.report.plan?.history || []" :key="step.id+step.status">
+                      {{ tasks[step.query] || step.query }} · {{ outcomes[step.status] || step.status }}
+                    </p>
+                    <p v-for="step in active.report.followups || []" :key="step.tool">
+                      {{ step.reason==='payout_without_deposit' ? '追加核对批次与结算明细。' : step.reason+' → '+step.tool }}
+                    </p>
+                  </div>
+                </details>
+                <details v-if="active.report.lifecycle?.length" class="pr-disclosure">
+                  <summary>支付生命周期 <icon-down aria-hidden="true" /></summary>
+                  <div class="pr-disclosure-body">
+                    <p v-for="item in active.report.lifecycle" :key="item.entity+item.time">{{ dateText(item.time) }} · {{ item.event }} · {{ item.entity }}</p>
+                  </div>
+                </details>
+                <details v-if="active.report.edges?.length" class="pr-disclosure">
+                  <summary>资金关联关系 <icon-down aria-hidden="true" /></summary>
+                  <ul class="pr-disclosure-body pr-facts">
+                    <li v-for="item in active.report.edges" :key="item.join('|')">{{ item[0] }} → {{ item[1] }} · {{ item[2] }}</li>
+                  </ul>
+                </details>
+                <details class="pr-disclosure">
+                  <summary>完整调查报告 <icon-down aria-hidden="true" /></summary>
+                  <div class="pr-disclosure-body"><pre class="pr-code">{{ JSON.stringify(active.report,null,2) }}</pre></div>
+                </details>
+              </template>
+              <details v-if="active.report_history?.length" class="pr-disclosure">
+                <summary>历史报告和证据 <icon-down aria-hidden="true" /></summary>
+                <div class="pr-disclosure-body">
+                  <div v-for="previous in active.report_history" :key="previous.version">
+                    <p>批次 {{ previous.run?.slice(0,8) }} · {{ previous.conclusion }}</p>
+                    <button v-for="item in previous.evidence" :key="item.id" type="button" class="pr-link-button"
+                      :disabled="busy" @click="action(()=>showEvidence(item.id))">{{ item.document }} · 第 {{ item.row }} 行</button>
+                  </div>
+                </div>
+              </details>
+              <details class="pr-disclosure">
+                <summary>操作记录 <icon-down aria-hidden="true" /></summary>
+                <ul class="pr-disclosure-body pr-audit">
+                  <li v-for="(item,index) in active.audit" :key="item.stamp+index">
+                    <span class="pr-muted">{{ dateText(item.stamp) }} · {{ status[item.state] || item.state }}</span>
+                    <p>{{ item.note }}</p>
+                  </li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </article>
+
+        <div v-else class="pr-panel pr-empty pr-case-placeholder">
+          <div class="pr-empty-icon"><icon-list aria-hidden="true" /></div>
+          <h2>选择一个工单</h2>
+          <p>查看资金差额、调查证据和处理动作。</p>
+        </div>
+      </section>
+    </div>
+
+    <a-drawer :visible="Boolean(originalRow)" title="原始凭证" width="min(560px, 100vw)" :footer="false"
+      role="dialog" aria-label="原始凭证" aria-modal="true" unmount-on-close esc-to-close
+      @cancel="originalRow=undefined">
+      <PayReconEvidenceRow v-if="originalRow" :row="originalRow" />
+    </a-drawer>
+  </main>
 </template>
-<style scoped>
-.recon {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  overflow: auto;
-  padding: 24px;
-}
 
-.recon-content {
-  max-width: 1440px;
-  margin-inline: auto;
-}
-
-.page-header,
-.section-head,
-.surface-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.page-title,
-.demo-actions,
-.batch-actions,
-.section-nav,
-.inline-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.page-title h1 { font-size: 18px; line-height: 26px; font-weight: 600; }
-.recon h2 { font-size: 16px; line-height: 24px; font-weight: 600; }
-.recon h3 { font-size: 14px; line-height: 22px; font-weight: 600; }
-.recon p { margin: 6px 0; }
-.recon small, .muted { color: var(--color-text-2); }
-.mobile-home { display: none; }
-.notice { margin-top: 16px; }
-.section-nav { margin: 18px 0 22px; }
-
-.section-nav button {
-  min-height: 32px;
-  padding: 4px 12px;
-  border-radius: 8px;
-  color: var(--color-text-2);
-}
-
-.section-nav button.selected { background: var(--color-fill-2); color: var(--color-text-1); font-weight: 600; }
-.section-nav button:hover:not(:disabled) { background: var(--color-fill-3); }
-.section-nav button:disabled, .case:disabled { opacity: .6; cursor: not-allowed; }
-.section-nav button:focus-visible, .case:focus-visible, summary:focus-visible, .mobile-home:focus-visible {
-  outline: 2px solid rgb(var(--primary-6));
-  outline-offset: 2px;
-}
-
-.surface {
-  min-width: 0;
-  padding: 16px;
-  border: 1px solid var(--color-border-2);
-  border-radius: 8px;
-  background: var(--color-bg-2);
-  overflow-wrap: anywhere;
-}
-
-.group-title { margin: 16px 0 8px; }
-.source-grid, .queue-grid { display: grid; gap: 12px; margin-bottom: 16px; }
-.source-grid { grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr)); }
-.queue-grid { grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); align-items: start; }
-.queue-card { min-height: 96px; }
-.queue-title { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-.queue-title svg, .coverage-gap { color: rgb(var(--orange-7)); }
-.quiet-details { margin-top: 6px; color: var(--color-text-2); }
-.recon summary { cursor: pointer; }
-.empty-workday { display: grid; justify-items: center; gap: 12px; padding: 28px 16px; }
-
-.panes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
-  margin-block: 16px;
-}
-
-.cases-layout { grid-template-columns: minmax(224px, .8fr) minmax(0, 1.7fr); }
-.case-list:only-child { grid-column: 1 / -1; }
-.filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
-.filters :deep(.arco-input-wrapper) { flex: 1 1 260px; }
-.mapping { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr)); gap: 0 12px; }
-.recon label { display: grid; gap: 6px; margin: 12px 0; }
-.recon label > select, .recon label > input, .recon label > textarea { width: 100%; }
-.recon select, .recon input:not([type='checkbox']), .recon textarea {
-  min-width: 0;
-  padding: 6px 10px;
-  border: 1px solid var(--color-border-2);
-  border-radius: 8px;
-  background: var(--color-bg-2);
-  color: var(--color-text-1);
-}
-
-.recon input:focus, .recon select:focus, .recon textarea:focus {
-  border-color: rgb(var(--primary-6));
-  outline: 1px solid rgb(var(--primary-6));
-}
-
-.recon textarea { min-height: 64px; resize: vertical; }
-.recon input[type='checkbox'] { accent-color: rgb(var(--primary-6)); }
-.table-scroll { overflow-x: auto; border: 1px solid var(--color-border-2); border-radius: 8px; margin: 12px 0; }
-.table-scroll table { width: 100%; }
-.table-scroll th, .table-scroll td { padding: 8px 12px; border-bottom: 1px solid var(--color-border-2); text-align: left; }
-.table-scroll th { background: var(--color-fill-1); color: var(--color-text-2); font-weight: 500; }
-.table-scroll tbody tr:last-child td { border-bottom: 0; }
-.table-scroll td { max-width: 200px; overflow-wrap: anywhere; }
-.intake h3 { margin-top: 12px; }
-
-.case {
-  display: grid;
-  width: 100%;
-  gap: 3px;
-  margin-top: 8px;
-  padding: 10px 12px;
-  text-align: left;
-  border: 1px solid var(--color-border-2);
-  border-radius: 8px;
-  background: var(--color-bg-2);
-}
-
-.case:hover:not(:disabled) { border-color: rgb(var(--primary-4)); background: var(--color-fill-1); }
-.case.selected, .case.selected:hover { border-color: rgb(var(--primary-3)); background: rgb(var(--primary-1)); }
-.case.selected b { color: rgb(var(--primary-7)); }
-.featured, .recheck { margin-block: 12px; padding: 12px; border-radius: 8px; background: rgb(var(--primary-1)); }
-
-.case-amounts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 14px 0;
-  padding: 12px;
-  border-radius: 8px;
-  background: var(--color-fill-1);
-}
-
-.case-amounts dt { font-size: 12px; color: var(--color-text-2); }
-.case-amounts dd { margin-top: 4px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.detail-heading { margin: 18px 0 8px; }
-.detail-disclosure { margin-top: 10px; padding: 8px 0; border-bottom: 1px solid var(--color-border-1); }
-.edge { padding: 6px 0; border-bottom: 1px solid var(--color-border-1); }
-.edge small { display: block; }
-.audit-list li { padding: 6px 0; color: var(--color-text-2); }
-.evidence-button { max-width: 100%; height: auto; min-height: 24px; white-space: normal; overflow-wrap: anywhere; text-align: left; }
-.recon pre { padding: 10px; background: var(--color-fill-1); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
-
-@media (max-width: 900px) {
-  .panes, .cases-layout { grid-template-columns: minmax(0, 1fr); }
-}
-
-@media (max-width: 680px) {
-  .recon { padding: 16px; }
-  .mobile-home { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 10px; color: var(--color-text-2); }
-  .filters select { width: 100%; }
-}
-</style>
+<style src="./payrecon.css"></style>
