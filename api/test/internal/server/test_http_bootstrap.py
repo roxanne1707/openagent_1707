@@ -225,7 +225,12 @@ def test_http_error_handler_should_return_fail_payload_in_production(monkeypatch
     assert payload["data"] == {}
 
 
-def test_app_module_main_should_invoke_http_run(monkeypatch):
+@pytest.mark.parametrize(("flask_debug", "expected_debug"), [(None, False), ("0", False), ("1", True)])
+def test_app_module_main_should_invoke_http_run(monkeypatch, flask_debug, expected_debug):
+    if flask_debug is None:
+        monkeypatch.delenv("FLASK_DEBUG", raising=False)
+    else:
+        monkeypatch.setenv("FLASK_DEBUG", flask_debug)
     run_calls = []
 
     class _FakeHttp:
@@ -333,4 +338,4 @@ def test_app_module_main_should_invoke_http_run(monkeypatch):
     exec(compile(app_file.read_text(encoding="utf-8"), str(app_file), "exec"), globals_dict)
 
     assert globals_dict["celery"] == "fake-celery-app"
-    assert run_calls == [{"debug": True, "port": 5001}]
+    assert run_calls == [{"debug": expected_debug, "port": 5001}]
