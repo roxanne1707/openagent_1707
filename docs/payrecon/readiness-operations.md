@@ -57,6 +57,8 @@ python benchmark/payrecon/next/linux_acceptance.py --app-image payrecon-acceptan
 
 模型目录下需要 `dense` 和 `reranker`，`--weaviate-image` 可指定已预载的等版本镜像。使用 `git archive --format=tar --output <归档路径> <实现提交>` 生成可信源码归档，传给 `--backend-archive` 可在同一 Linux 环境运行普通后端回归。运行目录包含临时凭据，验收交付只取脱敏的 `acceptance.json`。
 
+开放追问可用 `--model-gguf <本机GGUF文件>` 加入 Linux 本地模型。先获得验收指定的 llama.cpp CPU 镜像，再用 `--model-image <镜像摘要>` 固定版本。该配置将模型放入 Worker 共享的内部网络命名空间，通过 `127.0.0.1:18091` 提供接口，权重以只读方式挂载。验收同时执行模型选工具、资金复算、原件追溯、人工关单和重启复查。[模型验收配置](../../docker/payrecon-acceptance-model.compose.yaml) · [llama.cpp 官方镜像](https://github.com/ggml-org/llama.cpp/blob/master/docs/docker.md)
+
 ## 故障处置
 
 ```mermaid

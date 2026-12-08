@@ -226,6 +226,7 @@ def main():
             assert count == 1
             completed["projected_messages"] = count
         images = json.loads(run("images", "--format", "json"))
+        image_labels = {f"{image['Repository']}{':' + image['Tag'] if image['Tag'] else ''}@{image['ID']}" for image in images}
         report = {"status": "PASS", "scope": "isolated Linux Compose, synthetic accounts and statements",
                   "tls": tls_version, "validated_test_ca": True, "socketio_polling_handshake": True,
                   "socketio_websocket_handshake": True,
@@ -233,7 +234,7 @@ def main():
                   "source_evidence_after_restart": True,
                   "projected_messages": smoke["projected_messages"], "model_scope": "fixed path without model requests",
                   "auth_scope": "OpenAgent JSON Bearer configuration, Flask-WTF form CSRF disabled",
-                  "images": sorted({f"{image['Repository']}:{image['Tag']}@{image['ID']}" for image in images})}
+                  "images": sorted(image_labels)}
         if weights:
             with weights.open("rb") as model_file:
                 model_smoke["weights_sha256"] = hashlib.file_digest(model_file, "sha256").hexdigest()

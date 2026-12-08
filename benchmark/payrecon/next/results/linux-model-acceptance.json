@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "scope": "isolated Linux Compose, synthetic accounts and statements",
+  "tls": "TLSv1.3",
+  "validated_test_ca": true,
+  "socketio_polling_handshake": true,
+  "socketio_websocket_handshake": true,
+  "ui_static": true,
+  "api": {
+    "waiting_until": "2026-11-10T12:00:00+00:00",
+    "case_id": "e6c57c052e2d48bf827b0fa33a4ad1ed",
+    "original_run": "634739e305084e48a9e314040428f6c8",
+    "recheck": "a159bc2632e241c2afb677215eabbab2",
+    "turn_id": "683ee1f7a06c4a90972d5ca83bd4045b",
+    "amount_minor": 40000,
+    "model_calls": 0,
+    "evidence_id": "R:a159bc2632e241c2afb677215eabbab2:0",
+    "evidence_sha256": "5769cba1e8000d7d25515fcd273c2c3e5e912d68b06e26a2e6ad3ca70db21d24",
+    "evidence_row": 2,
+    "cross_account_http": [
+      404,
+      404
+    ],
+    "final_state": "RESOLVED",
+    "route_ms": {
+      "demo": 351.926,
+      "reconcile": 35.93,
+      "waiting": 17.597,
+      "sweep": 37.928,
+      "missing": 17.9,
+      "import": 62.736,
+      "recheck": 61.158,
+      "conversation": 18.68,
+      "detail": 31.339,
+      "evidence": 26.877,
+      "human_close": 23.096
+    },
+    "projected_messages": 1
+  },
+  "persisted_after_api_worker_restart": true,
+  "source_evidence_after_restart": true,
+  "projected_messages": 1,
+  "model_scope": "real llama.cpp model reachable only on the Worker loopback",
+  "auth_scope": "OpenAgent JSON Bearer configuration, Flask-WTF form CSRF disabled",
+  "images": [
+    "ghcr.io/ggml-org/llama.cpp@sha256:fd349ea1bebb5b2eb1e31987260d955261d6c9f2d72bf7768d7922e76f0dcb1a",
+    "openagent-local/weaviate:1.39.13@sha256:8c58051a5234b3e667d602209d71b5cee4fa75c52a959209ea75306318f27039",
+    "payrecon-readiness-api:paired-schema@sha256:5e426b86ffc59875e5e074407823a22ee1ca8e3f67c24c0eb185325532d5082a",
+    "public.ecr.aws/docker/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae",
+    "public.ecr.aws/docker/library/postgres:15-alpine@sha256:4d19eae3dfa404d597863062ea78fcf2874839e43ea13b5e04716d57aa081c2c",
+    "public.ecr.aws/docker/library/redis:6-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881"
+  ],
+  "model": {
+    "case_id": "3da16dd9dcb64afaba478a5ee188d0a6",
+    "turn_id": "0413334385a242fea015e12e45d7f432",
+    "amount_minor": 100000,
+    "model_calls": 5,
+    "usage": {
+      "input": 2491,
+      "output": 105,
+      "total": 2596
+    },
+    "tools": [
+      "find_bank_candidates",
+      "check_statement_coverage",
+      "lookup_payout_group",
+      "check_match_ownership",
+      "recalculate_settlement"
+    ],
+    "answer_completion_tools": [],
+    "evidence_id": "T:0413334385a242fea015e12e45d7f432:1:5:E1",
+    "evidence_sha256": "ee90b80588a4fecd7e8861bd3ef3590a2b97a71489484f4794fa4a191a539430",
+    "evidence_row": 2,
+    "state_before_review": "NEW",
+    "final_state": "RESOLVED",
+    "elapsed_seconds": 74.979,
+    "projected_messages": 1,
+    "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "model_and_source_after_restart": true
+  },
+  "backend": {
+    "status": "PASS",
+    "tests": 2784,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 4,
+    "failure_ids": [],
+    "marker": "not integration",
+    "passed": 2780,
+    "deselected": 20
+  },
+  "source_commit": "5caa097e7dd6eb19db652334c82c162827aadd6b"
+}

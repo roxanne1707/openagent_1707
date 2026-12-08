@@ -1,0 +1,107 @@
+{
+  "inputs_sha256": "ec91e730404e853b1314e4d092d9ed7a2cbdb0fe1e3340bc41e014d953915579",
+  "gold_sha256": "3bdd2095ebf77a5c298773d604642432a6194fb0b908374990be56f20f365c70",
+  "seed": 642081,
+  "results": {
+    "rules": {
+      "planned": 12,
+      "ran": 12,
+      "strict_pass": 8,
+      "wrong_confirmation": 0,
+      "turns": 14,
+      "known_token_turns": 14,
+      "total_known_tokens": 0,
+      "model_calls": 0,
+      "p50_ms": 25.768500000000003,
+      "groups": {
+        "known": 2,
+        "relationship": 2,
+        "timing_and_amount": 2,
+        "multi_turn": 1,
+        "insufficient": 1
+      }
+    },
+    "fixed": {
+      "planned": 12,
+      "ran": 12,
+      "strict_pass": 12,
+      "wrong_confirmation": 0,
+      "turns": 14,
+      "known_token_turns": 14,
+      "total_known_tokens": 0,
+      "model_calls": 0,
+      "p50_ms": 32.418,
+      "groups": {
+        "known": 2,
+        "relationship": 2,
+        "timing_and_amount": 2,
+        "open": 2,
+        "multi_turn": 2,
+        "insufficient": 2
+      }
+    },
+    "dynamic": {
+      "planned": 12,
+      "ran": 12,
+      "strict_pass": 11,
+      "wrong_confirmation": 0,
+      "turns": 14,
+      "known_token_turns": 14,
+      "total_known_tokens": 29817,
+      "model_calls": 62,
+      "p50_ms": 19654.194,
+      "groups": {
+        "known": 2,
+        "relationship": 2,
+        "timing_and_amount": 2,
+        "open": 2,
+        "multi_turn": 1,
+        "insufficient": 2
+      }
+    },
+    "hybrid": {
+      "planned": 12,
+      "ran": 12,
+      "strict_pass": 12,
+      "wrong_confirmation": 0,
+      "turns": 14,
+      "known_token_turns": 14,
+      "total_known_tokens": 12791,
+      "model_calls": 24,
+      "p50_ms": 29.1715,
+      "groups": {
+        "known": 2,
+        "relationship": 2,
+        "timing_and_amount": 2,
+        "open": 2,
+        "multi_turn": 2,
+        "insufficient": 2
+      }
+    }
+  },
+  "source_commit": "5caa097e7dd6eb19db652334c82c162827aadd6b",
+  "followup_sha256_lf": "ec45eba7fce3d1e4126955206313adcf81a583c95003ebdb790ccdc5b6bc170b",
+  "baseline": "model-summary.json",
+  "trace_sha256_lf": "036248e64c52b380f32cc53c4a2e6021108a100bda3c45dec27b1469058cd9a5",
+  "specialized_suite_passed": 71,
+  "r07": {
+    "dynamic": true,
+    "hybrid": true,
+    "rules": false,
+    "fixed": true
+  },
+  "model": {
+    "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "model": "qwen-local",
+    "threads": 4,
+    "context": 8192,
+    "temperature": 0,
+    "max_generated_tokens": 100
+  },
+  "timing_scope": "single repeat on the frozen engineering cases, concurrent with the Linux run",
+  "rejected_before": {
+    "tool": "check_statement_coverage",
+    "bank_reference": "PR-P2-BANK-7K3",
+    "reason": "This tool only accepts an empty bank_reference."
+  }
+}
