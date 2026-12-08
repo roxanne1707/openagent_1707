@@ -1,0 +1,21 @@
+FROM public.ecr.aws/docker/library/python:3.12-slim-bookworm
+
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
+    FLASK_APP=app.http.app:app NLTK_DATA=/app/api/internal/core/unstructured/nltk_data
+WORKDIR /app/api
+
+RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
+    && apt-get -o Acquire::Retries=2 update \
+    && apt-get install -y --no-install-recommends libmagic1 libgomp1 tzdata \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt ./
+RUN python -m pip install --disable-pip-version-check --no-cache-dir -r requirements.txt \
+    onnxruntime==1.32.0 tokenizers==0.21.4
+
+COPY app ./app
+COPY config ./config
+COPY internal ./internal
+COPY pkg ./pkg
+COPY docker/entrypoint.sh ./docker/entrypoint.sh
+RUN sed -i 's/\r$//' docker/entrypoint.sh
+ENTRYPOINT ["/bin/bash", "docker/entrypoint.sh"]

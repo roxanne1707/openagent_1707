@@ -20,14 +20,18 @@ def authenticate(client, origin, account):
     client.headers["Authorization"]="Bearer "+login["data"]["access_token"]
 
 
-def check(origin, account, other):
+def check(origin, account, other, *, ca_bundle=None):
     parsed=urlsplit(origin)
-    if parsed.scheme!="http" or parsed.hostname!="127.0.0.1" or parsed.path:
+    http_loopback=parsed.scheme=="http" and not parsed.path and ca_bundle is None
+    https_proxy=parsed.scheme=="https" and parsed.path=="/api" and ca_bundle is not None
+    if parsed.hostname!="127.0.0.1" or not (http_loopback or https_proxy):
         raise ValueError("Use the dedicated loopback test origin")
     timing={}
     prefix=origin+"/payrecon"
     with requests.Session() as client, requests.Session() as separate:
         client.trust_env=separate.trust_env=False
+        if ca_bundle is not None:
+            client.verify=separate.verify=str(ca_bundle)
         authenticate(client,origin,account)
         authenticate(separate,origin,other)
 
@@ -80,7 +84,8 @@ def check(origin, account, other):
         return {"waiting_until":expected_due,"case_id":case["id"],"original_run":batch["run"],
                 "recheck":result["run"],"turn_id":pending["data"]["turn_id"],
                 "amount_minor":result["recheck"]["matched_amount"],"model_calls":turn["result"]["model_calls"],
-                "evidence_row":checked["row"],"cross_account_http":[refused,denied],"final_state":closed["state"],
+                "evidence_id":evidence["id"],"evidence_sha256":checked["sha256"],"evidence_row":checked["row"],
+                "cross_account_http":[refused,denied],"final_state":closed["state"],
                 "route_ms":timing}
 
 

@@ -210,15 +210,19 @@ def backend_regression(out):
             )
         except subprocess.TimeoutExpired:
             return {"status":"NOT_RUN","reason":"full suite exceeded 180-second isolated run limit"}
+    return backend_regression_summary(xml, result.returncode)
+
+
+def backend_regression_summary(xml, returncode):
     if not xml.is_file():
-        return {"status":"FAIL","exit_code":result.returncode,"junit":False}
+        return {"status":"FAIL","exit_code":returncode,"junit":False}
     suite=ET.parse(xml).find("testsuite")
     counts={name:int(suite.attrib[name]) for name in ("tests","errors","failures","skipped")}
     failure_ids=[
         f"{case.attrib['classname']}::{case.attrib['name']}" for case in suite.iter("testcase")
         if case.find("failure") is not None or case.find("error") is not None
     ]
-    return {"status":"PASS" if result.returncode==0 else "FAIL",**counts,"failure_ids":failure_ids,
+    return {"status":"PASS" if returncode==0 else "FAIL",**counts,"failure_ids":failure_ids,
             "marker":"not integration"}
 
 

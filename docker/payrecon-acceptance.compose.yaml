@@ -1,0 +1,96 @@
+x-app: &app
+  image: ${PAYRECON_ACCEPTANCE_APP_IMAGE:?set the acceptance API image}
+  pull_policy: never
+  env_file: ${PAYRECON_ACCEPTANCE_RUN_DIR:?set the generated run directory}/services.env
+  volumes:
+    - ledger:/app/api/storage/payrecon
+    - ${PAYRECON_ACCEPTANCE_DENSE:?set the approved embeddings path}:/assets/dense:ro
+    - ${PAYRECON_ACCEPTANCE_RERANKER:?set the approved reranker path}:/assets/reranker:ro
+    - ${PAYRECON_ACCEPTANCE_TOKENIZERS:?set the tokenizer cache}:/assets/tokenizers:ro
+  networks: [backend]
+
+services:
+  db:
+    image: public.ecr.aws/docker/library/postgres:15-alpine
+    pull_policy: never
+    env_file: ${PAYRECON_ACCEPTANCE_RUN_DIR}/postgres.env
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/10-extensions.sql:ro
+    networks: [backend]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  redis:
+    image: public.ecr.aws/docker/library/redis:6-alpine
+    pull_policy: never
+    env_file: ${PAYRECON_ACCEPTANCE_RUN_DIR}/redis.env
+    command: [sh, -c, 'exec redis-server --save "" --requirepass "$$REDIS_PASSWORD"']
+    networks: [backend]
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  weaviate:
+    image: ${PAYRECON_ACCEPTANCE_WEAVIATE_IMAGE:-semitechnologies/weaviate:1.39.13}
+    pull_policy: never
+    env_file: ${PAYRECON_ACCEPTANCE_RUN_DIR}/weaviate.env
+    command: [--host, 0.0.0.0, --port, '8080', --scheme, http]
+    volumes: [vectors:/var/lib/weaviate]
+    networks: [backend]
+  api:
+    <<: *app
+    environment:
+      MIGRATION_ENABLED: 'true'
+      MODE: api
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      weaviate: {condition: service_started}
+    healthcheck:
+      test: [CMD, python, -c, 'from urllib.request import urlopen; urlopen("http://127.0.0.1:5001/healthz", timeout=2)']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+  worker:
+    <<: *app
+    environment:
+      MIGRATION_ENABLED: 'false'
+      MODE: celery
+      CELERY_WORKER_AMOUNT: '1'
+      CELERY_WORKER_CLASS: solo
+    depends_on:
+      api: {condition: service_healthy}
+  beat:
+    <<: *app
+    environment:
+      PAYRECON_ENABLE_SWEEPER: '1'
+    entrypoint: [celery, -A, 'app.http.app:celery', beat, --loglevel, INFO, --schedule, /tmp/payrecon-schedule]
+    depends_on:
+      api: {condition: service_healthy}
+  proxy:
+    image: public.ecr.aws/docker/library/nginx:alpine
+    pull_policy: never
+    ports:
+      - 127.0.0.1:${PAYRECON_ACCEPTANCE_HTTPS_PORT:-15443}:443
+    volumes:
+      - ./payrecon-acceptance.nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${PAYRECON_ACCEPTANCE_RUN_DIR}/tls:/tls:ro
+      - ${PAYRECON_ACCEPTANCE_UI:?set the built UI path}:/usr/share/nginx/html:ro
+    networks: [backend, ingress]
+    depends_on:
+      api: {condition: service_healthy}
+
+networks:
+  backend:
+    internal: true
+  ingress:
+
+volumes:
+  db:
+  ledger:
+  vectors:

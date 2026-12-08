@@ -1,5 +1,7 @@
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from io import BytesIO
+from threading import Barrier
 from uuid import uuid4
 
 import pytest
@@ -109,6 +111,39 @@ def test_due_pipeline_retains_identity_and_requires_human(tmp_path,monkeypatch):
         assert db.execute("SELECT count(*) FROM case_match_claims").fetchone()[0]==2
     switch_owner(client,uuid4().hex)
     assert client.get(path+"/evidence/"+proof["id"]).status_code==404
+
+
+def test_concurrent_claims_do_not_reuse_a_bank_record(tmp_path, monkeypatch):
+    client = local_app(tmp_path, monkeypatch)
+    owner = uuid4().hex
+    switch_owner(client, owner)
+    scope, result, _ = case_paths(client, 3)
+    cases = [case for case in result["cases"] if case["reference"] in {"PR-SPLIT-UNIQUE", "PR-SPLIT-AMBIGUOUS"}]
+    assert len(cases) == 2
+    store = Store(tmp_path, owner)
+    start = Barrier(2, timeout=5)
+    bank = "PR-SPLIT-UNIQUE-400"
+
+    def claim(case):
+        candidate = {"currency": "USD", "bank_reference": bank, "payout_ids": [case["reference"]]}
+        start.wait()
+        try:
+            with store.connect() as db:
+                db.execute("BEGIN IMMEDIATE")
+                followup_state._claim_match(db, case["id"], scope["workday"]["channel"], candidate)
+        except ValueError as exc:
+            assert "已有不同的人工归属" in str(exc)
+            return None
+        return case
+
+    with ThreadPoolExecutor(max_workers=2) as threads:
+        winners = [case for case in threads.map(claim, cases) if case]
+    assert len(winners) == 1
+    winner = winners[0]
+    with store.connect() as db:
+        rows = db.execute("SELECT record_key,case_id FROM case_match_claims ORDER BY record_key").fetchall()
+        assert [tuple(row) for row in rows] == [(f"deposit/{bank}", winner["id"]),
+                                               (f"payout/{winner['reference']}", winner["id"])]
 
 
 def test_hybrid_fixed_and_model_failure_are_distinct(tmp_path,monkeypatch):
