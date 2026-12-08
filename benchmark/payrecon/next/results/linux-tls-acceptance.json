@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "scope": "isolated Linux Compose, synthetic accounts and statements",
+  "tls": "TLSv1.3",
+  "validated_test_ca": true,
+  "socketio_polling_handshake": true,
+  "socketio_websocket_handshake": true,
+  "ui_static": true,
+  "api": {
+    "waiting_until": "2026-11-10T12:00:00+00:00",
+    "case_id": "a1742df9ee7f4397886887aa8e7bb998",
+    "original_run": "3975bc0dde374576a91eac2164e9b0e8",
+    "recheck": "813d1aa96c0d4f2382ec62f2cbcdeea6",
+    "turn_id": "6e6be52c743f48a38b6ac052b92ee08f",
+    "amount_minor": 40000,
+    "model_calls": 0,
+    "evidence_id": "R:813d1aa96c0d4f2382ec62f2cbcdeea6:0",
+    "evidence_sha256": "5769cba1e8000d7d25515fcd273c2c3e5e912d68b06e26a2e6ad3ca70db21d24",
+    "evidence_row": 2,
+    "cross_account_http": [
+      404,
+      404
+    ],
+    "final_state": "RESOLVED",
+    "route_ms": {
+      "demo": 186.139,
+      "reconcile": 20.667,
+      "waiting": 16.15,
+      "sweep": 31.642,
+      "missing": 13.268,
+      "import": 24.377,
+      "recheck": 27.062,
+      "conversation": 15.666,
+      "detail": 15.663,
+      "evidence": 15.644,
+      "human_close": 20.624
+    }
+  },
+  "persisted_after_api_worker_restart": true,
+  "source_evidence_after_restart": true,
+  "projected_messages": 1,
+  "model_scope": "fixed path without model requests",
+  "auth_scope": "OpenAgent JSON Bearer configuration, Flask-WTF form CSRF disabled",
+  "images": [
+    "openagent-local/weaviate:1.39.13@sha256:8c58051a5234b3e667d602209d71b5cee4fa75c52a959209ea75306318f27039",
+    "payrecon-readiness-api:e33725e@sha256:ba5471682b15ec9200efbc6b2edda456b98fc9ebf2989422142b1c1c4a3e53c3",
+    "public.ecr.aws/docker/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae",
+    "public.ecr.aws/docker/library/postgres:15-alpine@sha256:4d19eae3dfa404d597863062ea78fcf2874839e43ea13b5e04716d57aa081c2c",
+    "public.ecr.aws/docker/library/redis:6-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881"
+  ],
+  "backend": {
+    "status": "PASS",
+    "tests": 2784,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 4,
+    "failure_ids": [],
+    "marker": "not integration",
+    "passed": 2780,
+    "deselected": 20,
+    "skips": [
+      {
+        "test": "test.internal.core.skills.catalog.screenshot.test_take_screenshot::test_macos_osascript_receives_app_name_without_string_interpolation[TextEdit \"quoted\"]",
+        "reason": "AppleScript is available only on macOS"
+      },
+      {
+        "test": "test.internal.core.skills.catalog.screenshot.test_take_screenshot::test_macos_osascript_receives_app_name_without_string_interpolation[App \\\\\\\\ with backslashes]",
+        "reason": "AppleScript is available only on macOS"
+      },
+      {
+        "test": "test.internal.core.skills.catalog.screenshot.test_take_screenshot::test_macos_osascript_receives_app_name_without_string_interpolation[\\u5e94\\u7528\\u7a0b\\u5e8f]",
+        "reason": "AppleScript is available only on macOS"
+      },
+      {
+        "test": "test.internal.migration.test_a3b4c5d6e7f8_add_tag_tables::test_real_postgresql_upgrade_and_downgrade",
+        "reason": "Isolated PostgreSQL instance not available: (psycopg2.OperationalError) connection to server at \"127.0.0.1\", port 54339 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?\n\n(Background on this error at: https://sqlalche.me/e/20/e3q8)"
+      }
+    ],
+    "source_commit": "4940cdac0e3ad7f7b8fe46abedb9966e50676a03"
+  },
+  "before_bootstrap_fixture_fix": {
+    "status": "FAIL",
+    "tests": 2782,
+    "errors": 0,
+    "failures": 1,
+    "skipped": 4,
+    "failure_ids": [
+      "test.internal.server.test_http_bootstrap::test_app_module_main_should_invoke_http_run"
+    ],
+    "marker": "not integration",
+    "passed": 2777,
+    "deselected": 20
+  }
+}

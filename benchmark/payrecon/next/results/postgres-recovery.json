@@ -1,0 +1,65 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "scope": "isolated loopback synthetic",
+  "postgres_projection": {
+    "status": "PASS",
+    "model": "controlled fixture",
+    "recovery": "existing Celery delivery",
+    "cases": {
+      "before_commit": {
+        "fault": "OperationalError",
+        "previous_state": "SYNC_PENDING",
+        "previous_messages": 0,
+        "execution_attempts": 1,
+        "model_calls": 2,
+        "lease_advanced_in_test": false,
+        "projected_messages": 1,
+        "state": "COMPLETE",
+        "same_journal_result": true
+      },
+      "after_commit": {
+        "fault": "simulated_ack_loss",
+        "previous_state": "SYNC_PENDING",
+        "previous_messages": 1,
+        "execution_attempts": 1,
+        "model_calls": 2,
+        "lease_advanced_in_test": true,
+        "projected_messages": 1,
+        "state": "COMPLETE",
+        "same_journal_result": true
+      }
+    }
+  },
+  "backup": {
+    "sqlite_backup": {
+      "sha256": "cf8525f060a44f92b4caf8446bc97d9128ea6024173bbb489d08c08a30cd6380",
+      "verified": {
+        "files": 4,
+        "cases": 1,
+        "runs": 3,
+        "turns": 1
+      },
+      "seconds": 0.0106
+    },
+    "sqlite_restore": {
+      "sha256": "cf8525f060a44f92b4caf8446bc97d9128ea6024173bbb489d08c08a30cd6380",
+      "verified": {
+        "files": 4,
+        "cases": 1,
+        "runs": 3,
+        "turns": 1
+      },
+      "seconds": 0.0096,
+      "restore_seconds": 0.0117
+    },
+    "postgres_backup": {
+      "status": "PASS",
+      "method": "quiesced same-version physical cluster copy",
+      "restored_message_count": 1,
+      "sqlite_sha_matches": true,
+      "journal_and_projection_match": true,
+      "restore_seconds": 1.298,
+      "backup_and_restore_seconds": 2.236
+    }
+  }
+}

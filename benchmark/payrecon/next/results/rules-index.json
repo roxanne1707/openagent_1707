@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "weaviate": "1.39.13",
+  "data": "synthetic rules only",
+  "paths": [
+    "local embeddings",
+    "vector",
+    "BM25",
+    "RRF",
+    "local cross encoder"
+  ],
+  "version_queries": [
+    {
+      "rule": "jade-v1",
+      "hits": [
+        "casebook-v1",
+        "jade-v1",
+        "lifecycle-v1",
+        "sop-v1"
+      ],
+      "other_rule_excluded": true
+    },
+    {
+      "rule": "jade-v2",
+      "hits": [
+        "casebook-v1",
+        "jade-v2",
+        "lifecycle-v1",
+        "sop-v1"
+      ],
+      "other_rule_excluded": true
+    },
+    {
+      "rule": "cedar-v1",
+      "hits": [
+        "casebook-v1",
+        "cedar-v1",
+        "lifecycle-v1",
+        "sop-v1"
+      ],
+      "other_rule_excluded": true
+    }
+  ],
+  "unapproved_draft_excluded": true
+}

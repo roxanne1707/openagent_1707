@@ -2,6 +2,8 @@
 
 [第二轮工作台操作](ROUND2_PHASE1.md) · [工单追问与复核](ROUND2_PHASE2.md) · [第二轮留出集评测](ROUND2_PHASE3_BENCHMARK.md) · [架构审查](PHASE0.md) · [首轮实验](BENCHMARK.md) · [首轮验收](ACCEPTANCE.md) · [首轮演示](demo.gif)
 
+[财务工作流深化、验收与复现](../../benchmark/payrecon/next/README.md) · [部署与恢复手册](readiness-operations.md)
+
 商户、渠道、银行分别记账。PayRecon 把同一笔钱在三个系统中的记录连起来，先定位差额，再查发生差异的环节。手续费、换汇和汇总由 Python 确定性计算。模型从有限工具或假设列表选择调查动作，财务人员保留最终裁决权。
 
 ## 本机运行

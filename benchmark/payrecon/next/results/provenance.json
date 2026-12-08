@@ -1,0 +1,45 @@
+{
+  "implementation_commit": "e33725ee374095593a6a13d7824a645a29df4580",
+  "payrecon_base": "3d44c9bdf32449f37f4334758d64396b2071cad8",
+  "upstream_snapshot": "c714c9d5ac6235f7e3e32784ea3e9883b715d1e0",
+  "host": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.3",
+  "sqlite": "3.50.1",
+  "postgresql": "15.20",
+  "redis": "8.8.0",
+  "celery": "5.5.2",
+  "node": "v24.18.0",
+  "weaviate": "1.39.13",
+  "model": {
+    "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "model": "qwen-local",
+    "threads": 4,
+    "context": 8192,
+    "temperature": 0,
+    "max_generated_tokens": 100
+  },
+  "sha256": {
+    "api/requirements.txt": "fad10c4dbca8acb83a304e008ae17234901ee6ca4c3db441ea54005340d2e26c",
+    "ui/package-lock.json": "89732b9c751942c2ee3f4142b0978e8e4d414329b2c46836eeb0eb4507ce89eb",
+    "api/internal/payrecon/followup.py": "740e259cfa5cd5593d4f98307e60f61ec2c09fc7c6138422a699da8c547a0207",
+    "api/internal/payrecon/routing.py": "0bc2f3bf39d3a4f3c70ec2924dc4461b258c962be512da2d718e0be45b1f8fe6",
+    "api/internal/payrecon/settlement_calendar.py": "d5a45d2f97082bb4c65f24ba1cdb55e19b360ddd139d206883c99f37de889c95",
+    "benchmark/payrecon/next/protocol.json": "b2552a5ad255c1c6dfb0e949af19bcebcc002502ec650719b8544625a8c3b765",
+    "benchmark/payrecon/next/evaluate.py": "9215f845a9442917daae65934fb9b082f0c81e95a28be13b293af82bf983aef3",
+    "benchmark/payrecon/next/results/model-traces.jsonl": "a303eee389ce66c0fc3c0ea06f3ca2aa159679ed39e06c7014fbcd13761d848d"
+  },
+  "specialized_suite": {
+    "passed": 64,
+    "failures": 0,
+    "errors": 0
+  },
+  "sample_qualification": "synthetic fixtures on isolated local services",
+  "verification_harness_commit": "5a4fa26b3d05a29844c7c44401524a426cc4b131",
+  "linux_base_manifest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+  "backend_test_commit": "4940cdac0e3ad7f7b8fe46abedb9966e50676a03",
+  "debug_bootstrap_on_windows": {
+    "passed": 3,
+    "deselected": 6
+  },
+  "text_sha256_encoding": "UTF-8 with LF newlines"
+}

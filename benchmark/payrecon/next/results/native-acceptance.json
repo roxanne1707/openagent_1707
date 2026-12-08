@@ -1,0 +1,89 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cpu_count": 12,
+  "scope": "isolated loopback synthetic",
+  "api": {
+    "waiting_until": "2026-11-10T12:00:00+00:00",
+    "case_id": "2f9c64f524e04770aac4cd8c2eb50bbc",
+    "original_run": "3ad7ef959cb74deb8824e187f14d5925",
+    "recheck": "6b2f2574ba334c2da5068998fe27d098",
+    "turn_id": "6555f5517ca54af0a3a0296ed7c25a2e",
+    "amount_minor": 40000,
+    "model_calls": 0,
+    "evidence_row": 2,
+    "cross_account_http": [
+      404,
+      404
+    ],
+    "final_state": "RESOLVED",
+    "route_ms": {
+      "demo": 92.908,
+      "reconcile": 33.997,
+      "waiting": 9.441,
+      "sweep": 15.163,
+      "missing": 32.09,
+      "import": 14.882,
+      "recheck": 13.459,
+      "conversation": 32.25,
+      "detail": 9.63,
+      "evidence": 11.49,
+      "human_close": 13.802
+    }
+  },
+  "recovery": {
+    "delivery_pending": true,
+    "alert": true,
+    "execution_attempts": 1,
+    "projected_messages": 1,
+    "seconds": 42.279,
+    "case_id": "04b08a87aa5243a4bff917ef00bcdaa0",
+    "trigger": "celery_beat"
+  },
+  "backup": {
+    "sqlite_backup": {
+      "sha256": "87e04b8153ba811cc757a33ab6260bbeb37889ea53209285cb6e17b7d2f8f8bf",
+      "verified": {
+        "files": 4,
+        "cases": 1,
+        "runs": 3,
+        "turns": 1
+      },
+      "seconds": 0.0111
+    },
+    "sqlite_restore": {
+      "sha256": "87e04b8153ba811cc757a33ab6260bbeb37889ea53209285cb6e17b7d2f8f8bf",
+      "verified": {
+        "files": 4,
+        "cases": 1,
+        "runs": 3,
+        "turns": 1
+      },
+      "seconds": 0.0092,
+      "restore_seconds": 0.011
+    },
+    "postgres_backup": {
+      "status": "NOT_RUN",
+      "reason": "pg_dump and pg_restore are not installed"
+    }
+  },
+  "browser": {
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "title": "OpenAgent",
+    "url": "http://127.0.0.1:15173/payrecon",
+    "app_errors": [],
+    "snapshots": [
+      "calendar-waiting.png",
+      "calendar-followup.png",
+      "calendar-mobile.png"
+    ]
+  }
+}

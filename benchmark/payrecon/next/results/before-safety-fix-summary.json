@@ -1,0 +1,81 @@
+{
+  "inputs_sha256": "ec91e730404e853b1314e4d092d9ed7a2cbdb0fe1e3340bc41e014d953915579",
+  "gold_sha256": "3bdd2095ebf77a5c298773d604642432a6194fb0b908374990be56f20f365c70",
+  "seed": 642081,
+  "results": {
+    "rules": {
+      "planned": 12,
+      "ran": 12,
+      "strict_pass": 8,
+      "wrong_confirmation": 0,
+      "turns": 14,
+      "known_token_turns": 14,
+      "total_known_tokens": 0,
+      "model_calls": 0,
+      "p50_ms": 20.555999999999997,
+      "groups": {
+        "known": 2,
+        "relationship": 2,
+        "timing_and_amount": 2,
+        "multi_turn": 1,
+        "insufficient": 1
+      }
+    },
+    "fixed": {
+      "planned": 12,
+      "ran": 12,
+      "strict_pass": 12,
+      "wrong_confirmation": 0,
+      "turns": 14,
+      "known_token_turns": 14,
+      "total_known_tokens": 0,
+      "model_calls": 0,
+      "p50_ms": 21.703,
+      "groups": {
+        "known": 2,
+        "relationship": 2,
+        "timing_and_amount": 2,
+        "open": 2,
+        "multi_turn": 2,
+        "insufficient": 2
+      }
+    },
+    "dynamic": {
+      "planned": 12,
+      "ran": 12,
+      "strict_pass": 10,
+      "wrong_confirmation": 1,
+      "turns": 14,
+      "known_token_turns": 14,
+      "total_known_tokens": 23869,
+      "model_calls": 60,
+      "p50_ms": 9409.182499999999,
+      "groups": {
+        "known": 2,
+        "relationship": 2,
+        "timing_and_amount": 2,
+        "open": 2,
+        "insufficient": 2
+      }
+    },
+    "hybrid": {
+      "planned": 12,
+      "ran": 12,
+      "strict_pass": 11,
+      "wrong_confirmation": 0,
+      "turns": 14,
+      "known_token_turns": 14,
+      "total_known_tokens": 10917,
+      "model_calls": 24,
+      "p50_ms": 22.005499999999998,
+      "groups": {
+        "known": 2,
+        "relationship": 2,
+        "timing_and_amount": 2,
+        "open": 2,
+        "multi_turn": 1,
+        "insufficient": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cpu_count": 12,
+  "scope": "isolated loopback synthetic",
+  "worker_loss": {
+    "worker_terminated_after_model_arrival": true,
+    "lease_clock_advanced_in_test": true,
+    "execution_attempts": 2,
+    "stale_token_fenced": true,
+    "unknown_prior_usage_reservations": 1,
+    "projected_messages": 1,
+    "model": "controlled HTTP fixture",
+    "state": "COMPLETE"
+  },
+  "load": {
+    "repeats_per_size": 1,
+    "import_scope": "HTTP, CSV parse, validation and SQLite durable writes",
+    "reconcile_scope": "HTTP, engine, snapshots and cases committed before response",
+    "capacity_claim": false,
+    "runs": [
+      {
+        "payments": 1000,
+        "records": 6411,
+        "case_count": 822,
+        "gold_cases": 822,
+        "bytes": 664696,
+        "http_import_seconds": 0.4381,
+        "http_reconcile_seconds": 0.3841,
+        "mixed_read_workers_1": {
+          "requests": 18,
+          "failures": 0,
+          "p95_ms": 56.318
+        },
+        "mixed_read_workers_4": {
+          "requests": 18,
+          "failures": 0,
+          "p95_ms": 315.757
+        }
+      },
+      {
+        "payments": 10000,
+        "records": 64122,
+        "case_count": 8233,
+        "gold_cases": 8233,
+        "bytes": 6645598,
+        "http_import_seconds": 3.5105,
+        "http_reconcile_seconds": 6.1019,
+        "mixed_read_workers_1": {
+          "requests": 18,
+          "failures": 0,
+          "p95_ms": 197.892
+        },
+        "mixed_read_workers_4": {
+          "requests": 18,
+          "failures": 0,
+          "p95_ms": 263.3
+        }
+      }
+    ]
+  }
+}

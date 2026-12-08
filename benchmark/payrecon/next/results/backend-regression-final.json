@@ -1,0 +1,30 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cpu_count": 12,
+  "scope": "isolated loopback synthetic",
+  "backend": {
+    "status": "FAIL",
+    "tests": 2782,
+    "errors": 3,
+    "failures": 8,
+    "skipped": 4,
+    "failure_ids": [
+      "test.internal.core.workflow.test_nodes_runtime.TestCodeNode::test_code_node_import_should_allow_missing_sandbox_url",
+      "test.internal.extension.test_extension_modules::test_logging_extension_should_cover_debug_dev_and_prod_branches[True-production-False-10-2-True]",
+      "test.internal.server.test_api_entrypoint::test_api_entrypoint_should_default_to_single_gunicorn_worker_for_socketio_compatibility",
+      "test.internal.server.test_api_entrypoint::test_api_entrypoint_should_force_single_gunicorn_worker_when_gthread_is_explicitly_scaled_out",
+      "test.internal.server.test_http_bootstrap::test_app_module_main_should_invoke_http_run",
+      "test.internal.server.test_nginx_entrypoint::test_nginx_entrypoint_should_generate_socketio_proxy_with_upgrade_headers_in_http_mode",
+      "test.internal.server.test_nginx_entrypoint::test_nginx_entrypoint_should_generate_socketio_proxy_in_https_mode",
+      "test.internal.service.test_analysis_service.TestAnalysisService::test_calculate_trend_by_messages_should_maintain_utc_x_axis_under_local_timezone",
+      "test.internal.service.test_public_app_service.TestPublicAppService::test_get_public_apps_with_page_should_return_basic_fields_and_fork_status",
+      "test.internal.service.test_public_workflow_service.TestPublicWorkflowService::test_get_public_workflows_with_page_should_return_basic_fields_and_fork_status",
+      "test.internal.service.test_public_workflow_service.TestPublicWorkflowService::test_get_public_workflow_detail_should_return_detail_and_fork_status"
+    ],
+    "marker": "not integration"
+  },
+  "deselected": 20,
+  "passed": 2767,
+  "new_failure_ids": [],
+  "comparison_archive": "benchmark/payrecon/results/phase3-verification.json"
+}
