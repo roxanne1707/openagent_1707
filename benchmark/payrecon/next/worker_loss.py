@@ -24,7 +24,8 @@ def check_worker_loss(api, model_port, out, account, dsn, stop_worker, start_wor
 
         def do_POST(self):
             request=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            options=request["response_format"]["json_schema"]["schema"]["properties"]["tool"]["enum"]
+            schema=request["response_format"]["json_schema"]["schema"]
+            options=[branch["properties"]["tool"]["const"] for branch in schema["anyOf"]]
             reached.set()
             allow_response.wait(timeout=40)
             name="check_statement_coverage" if "check_statement_coverage" in options else "stop"

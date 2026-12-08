@@ -19,9 +19,12 @@ class ScriptedModel:
     def __init__(self, actions):
         self.actions=iter(actions)
         self.tool_options=[]
+        self.schemas=[]
 
     def bind(self, *, response_format, **_):
-        self.tool_options.append(response_format["json_schema"]["schema"]["properties"]["tool"]["enum"])
+        schema = response_format["json_schema"]["schema"]
+        self.schemas.append(schema)
+        self.tool_options.append([branch["properties"]["tool"]["const"] for branch in schema["anyOf"]])
         return self
 
     def invoke(self, _):

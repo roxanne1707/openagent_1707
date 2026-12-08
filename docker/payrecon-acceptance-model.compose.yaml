@@ -1,0 +1,20 @@
+services:
+  model:
+    image: ${PAYRECON_ACCEPTANCE_MODEL_IMAGE:?set the local llama.cpp image}
+    pull_policy: never
+    command: [--model, /models/payrecon.gguf, --alias, qwen-local, --host, 127.0.0.1, --port, '18091',
+              --ctx-size, '8192', --parallel, '1', --threads, '4', --jinja]
+    volumes:
+      - ${PAYRECON_ACCEPTANCE_GGUF:?set the approved GGUF file}:/models/payrecon.gguf:ro
+    networks: [backend]
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, 'http://127.0.0.1:18091/health']
+      interval: 3s
+      timeout: 2s
+      start_period: 35s
+      retries: 25
+  worker:
+    networks: !reset []
+    network_mode: service:model
+    depends_on:
+      model: {condition: service_healthy}

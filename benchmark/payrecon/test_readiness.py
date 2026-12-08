@@ -4,6 +4,7 @@ from io import BytesIO
 from threading import Barrier
 from uuid import uuid4
 
+from jsonschema import Draft202012Validator
 import pytest
 
 from internal.payrecon import dispatch, followup, followup_state, followup_tools, web
@@ -169,7 +170,7 @@ def test_hybrid_fixed_and_model_failure_are_distinct(tmp_path,monkeypatch):
     assert store.case(case)["state"]=="NEW"
 
 
-@pytest.mark.parametrize("variant", ["linked", "amount_only", "multiple", "truncated", "budget", "search_only"])
+@pytest.mark.parametrize("variant", ["linked", "amount_only", "multiple", "truncated", "budget", "search_only", "invalid_pair"])
 def test_combined_checks_after_model_stops(tmp_path, monkeypatch, variant):
     owner = uuid4().hex
     store = Store(tmp_path, owner)
@@ -192,12 +193,19 @@ def test_combined_checks_after_model_stops(tmp_path, monkeypatch, variant):
     initial_state = store.case(case)["state"]
     question = "请查银行入账候选" if variant == "search_only" else "这笔出款是否与另一笔一起入账？查一下资金归属。"
     turn_id, _ = followup_state.submit(store, case, uuid4().hex, question, batch["run"])
-    model = ScriptedModel([("find_bank_candidates", ""), ("stop", "")])
+    bank_reference = "PR-P2-BANK-7K3"
+    second_action = ("check_statement_coverage", bank_reference) if variant == "invalid_pair" else ("stop", "")
+    model = ScriptedModel([("find_bank_candidates", ""), second_action])
     followup.process_turn(store, owner, case, turn_id, model_loader=lambda: model, projector=lambda *_: None)
 
     turn = followup_state.conversation(store, case)["turns"][-1]
     assert turn["result"]["model_calls"] == 2 and store.case(case)["state"] == initial_state
     assert turn["steps"][0]["tool"] == "find_bank_candidates" and "trigger" not in turn["steps"][0]
+    if variant in {"linked", "invalid_pair"}:
+        schema = Draft202012Validator(model.schemas[1])
+        assert schema.is_valid({"tool": "check_statement_coverage", "bank_reference": ""})
+        assert schema.is_valid({"tool": "lookup_payout_group", "bank_reference": bank_reference})
+        assert not schema.is_valid({"tool": "check_statement_coverage", "bank_reference": bank_reference})
     if variant in {"linked", "amount_only"}:
         assert turn["state"] == "COMPLETE"
         assert [step["tool"] for step in turn["steps"][1:]] == [
@@ -213,6 +221,8 @@ def test_combined_checks_after_model_stops(tmp_path, monkeypatch, variant):
         assert turn["state"] == "PARTIAL" and not turn["result"]["candidates"] and len(turn["steps"]) == 1
         if variant == "budget":
             assert turn["result"]["issue"] == "tool_budget_reached"
+        if variant == "invalid_pair":
+            assert turn["result"]["issue"] == "invalid_tool_decision"
 
 
 def test_dispatch_recovers_and_stale_lease_cannot_publish(tmp_path,monkeypatch):

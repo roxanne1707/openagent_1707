@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime, timedelta, timezone
+import hashlib
 from ipaddress import ip_address
 import json
 import os
@@ -19,7 +20,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 import requests
 from websockets.sync.client import connect as connect_websocket
 
-from live_smoke import authenticate, check
+from live_smoke import authenticate, check, check_combined_model
 from native_acceptance import backend_regression_summary
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -41,6 +42,23 @@ with app.app_context():
         service.update_password(password, account)
         accounts.append(dict(email=email, password=password))
 print(json.dumps(accounts))
+"""
+
+WAIT_FOR_MODEL = """
+import json
+from time import sleep
+from urllib.request import urlopen
+
+for _ in range(60):
+    try:
+        with urlopen('http://127.0.0.1:18091/v1/models', timeout=2) as response:
+            if any(model['id'] == 'qwen-local' for model in json.load(response)['data']):
+                break
+    except OSError:
+        pass
+    sleep(1)
+else:
+    raise RuntimeError('The Worker could not reach its loopback model')
 """
 
 
@@ -99,10 +117,15 @@ def main():
     parser.add_argument("--tokenizers", type=Path, required=True)
     parser.add_argument("--app-image", required=True)
     parser.add_argument("--weaviate-image", default="semitechnologies/weaviate:1.39.13")
+    parser.add_argument("--model-gguf", type=Path, help="Test open investigations with local GGUF weights")
+    parser.add_argument("--model-image", default="ghcr.io/ggml-org/llama.cpp:server")
     parser.add_argument("--port", type=int, default=15443)
     parser.add_argument("--backend-archive", type=Path, help="Run backend regression from a trusted git archive")
     args = parser.parse_args()
     archive = args.backend_archive.resolve(strict=True) if args.backend_archive else None
+    weights = args.model_gguf.resolve(strict=True) if args.model_gguf else None
+    if weights and not (weights.is_file() and weights.suffix.lower() == ".gguf"):
+        parser.error("Select a local GGUF model file")
 
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", args.port))
@@ -145,6 +168,9 @@ def main():
     empty_env.touch(exist_ok=False)
     compose = ["docker", "compose", "--env-file", str(empty_env), "-p", "payrecon-acceptance-" + uuid4().hex[:10], "-f",
                str(DOCKER / "payrecon-acceptance.compose.yaml")]
+    if weights:
+        env.update(PAYRECON_ACCEPTANCE_GGUF=str(weights), PAYRECON_ACCEPTANCE_MODEL_IMAGE=args.model_image)
+        compose.extend(["-f", str(DOCKER / "payrecon-acceptance-model.compose.yaml")])
 
     def run(*command, timeout=60):
         return subprocess.check_output([*compose, *command], cwd=ROOT, env=env, text=True,
@@ -171,31 +197,48 @@ def main():
         accounts = json.loads(seed_output.splitlines()[-1])
         api = origin + "/api"
         smoke = check(api, *accounts, ca_bundle=ca)
+        completed_cases = [smoke]
+        if weights:
+            run("exec", "-T", "worker", "python", "-c", WAIT_FOR_MODEL, timeout=140)
+            model_smoke = check_combined_model(api, accounts[0], ca)
+            completed_cases.append(model_smoke)
+
         run("restart", "api", "worker", timeout=55)
         run("up", "--detach", "--wait", "--wait-timeout", "90", timeout=105)
+        if weights:
+            run("exec", "-T", "worker", "python", "-c", WAIT_FOR_MODEL, timeout=140)
         with requests.Session() as client:
             client.trust_env = False
             client.verify = str(ca)
             wait_for_proxy(client, api)
             authenticate(client, api, accounts[0])
-            endpoint = api + "/payrecon/cases/" + smoke["case_id"]
-            case = client.get(endpoint, timeout=10).json()["data"]
-            turns = client.get(endpoint + "/conversation", timeout=10).json()["data"]["turns"]
-            assert case["state"] == "RESOLVED" and any(item["id"] == smoke["turn_id"] for item in turns)
-            raw_source = client.get(endpoint + "/evidence/" + smoke["evidence_id"], timeout=10).json()["data"]
-            assert raw_source["sha256"] == smoke["evidence_sha256"] and raw_source["row"] == smoke["evidence_row"]
-        query = "SELECT count(*) FROM message WHERE id='" + str(UUID(smoke["turn_id"])) + "' AND invoke_from='payrecon'"
-        count = int(run("exec", "-T", "db", "psql", "-U", "postgres", "-d", "llmops", "-tAc", query).strip())
-        assert count == 1
+            for completed in completed_cases:
+                endpoint = api + "/payrecon/cases/" + completed["case_id"]
+                case = client.get(endpoint, timeout=10).json()["data"]
+                turns = client.get(endpoint + "/conversation", timeout=10).json()["data"]["turns"]
+                assert case["state"] == "RESOLVED" and any(item["id"] == completed["turn_id"] for item in turns)
+                raw_source = client.get(endpoint + "/evidence/" + completed["evidence_id"], timeout=10).json()["data"]
+                assert raw_source["sha256"] == completed["evidence_sha256"] and raw_source["row"] == completed["evidence_row"]
+        for completed in completed_cases:
+            turn_id = str(UUID(completed["turn_id"]))
+            query = f"SELECT count(*) FROM message WHERE id='{turn_id}' AND invoke_from='payrecon'"
+            count = int(run("exec", "-T", "db", "psql", "-U", "postgres", "-d", "llmops", "-tAc", query).strip())
+            assert count == 1
+            completed["projected_messages"] = count
         images = json.loads(run("images", "--format", "json"))
         report = {"status": "PASS", "scope": "isolated Linux Compose, synthetic accounts and statements",
                   "tls": tls_version, "validated_test_ca": True, "socketio_polling_handshake": True,
                   "socketio_websocket_handshake": True,
                   "ui_static": True, "api": smoke, "persisted_after_api_worker_restart": True,
                   "source_evidence_after_restart": True,
-                  "projected_messages": count, "model_scope": "fixed path without model requests",
+                  "projected_messages": smoke["projected_messages"], "model_scope": "fixed path without model requests",
                   "auth_scope": "OpenAgent JSON Bearer configuration, Flask-WTF form CSRF disabled",
                   "images": sorted({f"{image['Repository']}:{image['Tag']}@{image['ID']}" for image in images})}
+        if weights:
+            with weights.open("rb") as model_file:
+                model_smoke["weights_sha256"] = hashlib.file_digest(model_file, "sha256").hexdigest()
+            report["model_scope"] = "real llama.cpp model reachable only on the Worker loopback"
+            report["model"] = {**model_smoke, "model_and_source_after_restart": True}
         (out / "acceptance.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         if archive:
             report["backend"] = verify_backend(out, compose, env, archive)

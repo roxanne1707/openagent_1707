@@ -201,11 +201,11 @@ class ToolExecution:
 
 def choose_action(model, history, question, execution, extra, *, timeout=MODEL_TIMEOUT):
     choices=execution.actions()
-    references=sorted({item for values in choices.values() for item in values})
-    schema={"type":"object","properties":{
-        "tool":{"type":"string","enum":list(choices)},
-        "bank_reference":{"type":"string","enum":references},
-    },"required":["tool","bank_reference"],"additionalProperties":False}
+    schema = {"anyOf": [
+        {"type": "object", "properties": {"tool": {"const": tool}, "bank_reference": {"enum": references}},
+         "required": ["tool", "bank_reference"], "additionalProperties": False}
+        for tool, references in choices.items()
+    ]}
     bounded=model.bind(response_format={"type":"json_schema","json_schema":{
         "name":"payrecon_action","strict":True,"schema":schema}},timeout=timeout)
     payload={"question":question,"allowed_actions":choices,"observations":execution.observations(),"case":extra}

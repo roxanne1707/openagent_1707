@@ -89,6 +89,74 @@ def check(origin, account, other, *, ca_bundle=None):
                 "route_ms":timing}
 
 
+def check_combined_model(origin, account, ca_bundle):
+    """Use the real Worker and its model to investigate and manually resolve a synthetic payout."""
+    parsed = urlsplit(origin)
+    assert parsed.hostname == "127.0.0.1" and parsed.scheme == "https" and parsed.path == "/api"
+    with requests.Session() as client:
+        client.trust_env = False
+        client.verify = str(ca_bundle)
+        authenticate(client, origin, account)
+
+        def request(method, path, **kwargs):
+            response = client.request(method, origin + "/payrecon" + path, timeout=20, **kwargs)
+            payload = response.json()
+            assert response.ok and payload["code"] == "success", (path, response.status_code, payload.get("code"))
+            return payload["data"]
+
+        demo = request("POST", "/demo?workflow=2", json={})
+        batch = request("POST", "/runs", json={key: demo[key] for key in ("as_of", "files", "workday")})
+        board = request("GET", "/workday?run=" + batch["run"])
+        case = next(row for row in board["cases"] if row["reference"] == "PR-P2-PAYOUT-A")
+        case_path = "/cases/" + case["id"]
+        original = request("GET", case_path)
+        started = perf_counter()
+        receipt = request("POST", case_path + "/conversation/turns", json={
+            "query": "这笔款会不会跟另一笔出款一起入账？找出组合，再查这张银行凭证的资金归属。",
+            "request_id": str(uuid4()), "snapshot": batch["run"],
+        })
+        turn_id = receipt["turn_id"]
+        turn = None
+        while perf_counter() - started < 110:
+            data = request("GET", case_path + "/conversation")
+            turn = next(row for row in data["turns"] if row["id"] == turn_id)
+            if turn["state"] in {"COMPLETE", "PARTIAL", "FAILED"}:
+                break
+            sleep(.5)
+        elapsed = perf_counter() - started
+        assert turn is not None
+        steps = turn["steps"]
+        tools = [step["tool"] for step in steps]
+        assert turn["state"] == "COMPLETE", (turn["state"], turn["issue"], tools)
+        assert {"find_bank_candidates", "lookup_payout_group", "check_match_ownership", "recalculate_settlement"} <= set(tools)
+        result = turn["result"]
+        assert result["route"] == "dynamic" and result["model_calls"] > 0 and result["usage"]["total"] > 0
+        candidate, = result["candidates"]
+        assert candidate["bank_reference"] == "PR-P2-BANK-7K3" and candidate["eligible_for_review"]
+        assert set(candidate["payout_ids"]) == {"PR-P2-PAYOUT-A", "PR-P2-PAYOUT-B"}
+        assert candidate["expected"] == candidate["actual"] == 100_000 and candidate["difference"] == 0
+        proof, = next(step["evidence"] for step in steps if step["tool"] == "recalculate_settlement")
+        evidence = request("GET", case_path + "/evidence/" + proof["id"])
+        bank_sha = next(item.split(":", 1)[1] for item in demo["files"] if item.startswith("bank:"))
+        assert evidence["sha256"] == bank_sha and evidence["row"] == 2
+        assert evidence["values"]["id"] == candidate["bank_reference"]
+        detail = request("GET", case_path)
+        assert detail["state"] == original["state"] == "NEW" and detail["version"] == original["version"]
+        approved = request("POST", case_path + f"/conversation/candidates/{turn_id}/0/review", json={
+            "version": detail["version"], "decision": "ACCEPT", "note": "synthetic review with bank source row",
+        })
+        assert approved["state"] == "CONFIRMED"
+        closed = request("POST", case_path + "/review", json={
+            "version": approved["version"], "state": "RESOLVED", "note": "synthetic approval completed",
+        })
+        assert closed["state"] == "RESOLVED"
+        return {"case_id": case["id"], "turn_id": turn_id, "amount_minor": candidate["actual"],
+                "model_calls": result["model_calls"], "usage": result["usage"], "tools": tools,
+                "answer_completion_tools": [step["tool"] for step in steps if step.get("trigger") == "answer_completion"],
+                "evidence_id": proof["id"], "evidence_sha256": evidence["sha256"], "evidence_row": evidence["row"],
+                "state_before_review": detail["state"], "final_state": closed["state"], "elapsed_seconds": round(elapsed, 3)}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin",required=True)
