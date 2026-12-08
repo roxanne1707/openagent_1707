@@ -6,15 +6,15 @@ from uuid import uuid4
 
 import pytest
 
-from internal.payrecon import dispatch, followup, followup_state, web
+from internal.payrecon import dispatch, followup, followup_state, followup_tools, web
 from internal.payrecon.domain import parse
-from internal.payrecon.fixtures import sample_calendar_workday
+from internal.payrecon.fixtures import sample_calendar_workday, sample_followup
 from internal.payrecon.followup_tools import FollowupTools
 from internal.payrecon.knowledge import approved_lookup, documents
 from internal.payrecon.reconcile import RULES, rule_for
 from internal.payrecon.settlement_calendar import PROFILE, snapshot_profile, settlement_due
 from internal.payrecon.store import Store
-from internal.payrecon.workday import bank_deadline, recheck_due
+from internal.payrecon.workday import bank_deadline, recheck_due, run_workday
 from test_followup import ScriptedModel, case_paths, local_app, switch_owner
 
 
@@ -167,6 +167,52 @@ def test_hybrid_fixed_and_model_failure_are_distinct(tmp_path,monkeypatch):
     latest=followup_state.conversation(store,case)["turns"][-1]
     assert latest["state"]=="PARTIAL" and latest["result"]["route"]=="fallback"
     assert store.case(case)["state"]=="NEW"
+
+
+@pytest.mark.parametrize("variant", ["linked", "amount_only", "multiple", "truncated", "budget", "search_only"])
+def test_combined_checks_after_model_stops(tmp_path, monkeypatch, variant):
+    owner = uuid4().hex
+    store = Store(tmp_path, owner)
+    scope, cutoff, sources, _ = sample_followup()
+    files = []
+    for source, name, raw, first, last in sources:
+        if source == "bank" and variant == "amount_only":
+            raw = raw.replace(b"PR-P2-0610", b"")
+        if source == "bank" and variant in {"multiple", "truncated"}:
+            raw += raw.splitlines(keepends=True)[1].replace(b"PR-P2-BANK-7K3", b"PR-P2-BANK-SECOND")
+        saved = store.ingest(source, name, raw, coverage=[{**scope, "from": first, "to": last}])
+        files.append(f"{source}:{saved['file']}")
+    if variant == "truncated":
+        monkeypatch.setattr(followup_tools, "BANK_LIMIT", 1)
+    if variant == "budget":
+        monkeypatch.setattr(followup, "MAX_TOOLS", 3)
+
+    batch = run_workday(store, cutoff, scope, files)
+    case = next(row["id"] for row in store.board(batch["run"])["cases"] if row["reference"] == "PR-P2-PAYOUT-A")
+    initial_state = store.case(case)["state"]
+    question = "请查银行入账候选" if variant == "search_only" else "这笔出款是否与另一笔一起入账？查一下资金归属。"
+    turn_id, _ = followup_state.submit(store, case, uuid4().hex, question, batch["run"])
+    model = ScriptedModel([("find_bank_candidates", ""), ("stop", "")])
+    followup.process_turn(store, owner, case, turn_id, model_loader=lambda: model, projector=lambda *_: None)
+
+    turn = followup_state.conversation(store, case)["turns"][-1]
+    assert turn["result"]["model_calls"] == 2 and store.case(case)["state"] == initial_state
+    assert turn["steps"][0]["tool"] == "find_bank_candidates" and "trigger" not in turn["steps"][0]
+    if variant in {"linked", "amount_only"}:
+        assert turn["state"] == "COMPLETE"
+        assert [step["tool"] for step in turn["steps"][1:]] == [
+            "lookup_payout_group", "check_match_ownership", "recalculate_settlement",
+        ]
+        assert all(step["trigger"] == "answer_completion" for step in turn["steps"][1:])
+        candidate, = turn["result"]["candidates"]
+        assert candidate["eligible_for_review"] is (variant == "linked")
+        assert candidate["expected"] == candidate["actual"] == 100_000
+        bank_proof = turn["steps"][-1]["evidence"][0]
+        assert store.original(case, bank_proof["id"])["values"]["id"] == candidate["bank_reference"]
+    else:
+        assert turn["state"] == "PARTIAL" and not turn["result"]["candidates"] and len(turn["steps"]) == 1
+        if variant == "budget":
+            assert turn["result"]["issue"] == "tool_budget_reached"
 
 
 def test_dispatch_recovers_and_stale_lease_cannot_publish(tmp_path,monkeypatch):
