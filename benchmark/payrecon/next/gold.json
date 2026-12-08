@@ -1,0 +1,14 @@
+{
+  "R01":{"group":"known","turns":[{"tools":["check_statement_coverage"],"missing":["2026-11-10"]}]},
+  "R02":{"group":"known","turns":[{"tools":["check_statement_coverage"],"missing":["2026-06-08"]}]},
+  "R03":{"group":"relationship","turns":[{"tools":["find_split_deposits"],"split_groups":1,"expected":100000}]},
+  "R04":{"group":"relationship","turns":[{"tools":["find_split_deposits"],"split_groups":2,"expected":100000}]},
+  "R05":{"group":"timing_and_amount","turns":[{"tools":["recalculate_settlement"],"expected":40000,"actual":null}]},
+  "R06":{"group":"timing_and_amount","turns":[{"tools":["recalculate_settlement"],"expected":90000,"actual":null}]},
+  "R07":{"group":"open","eligible":["PR-P2-BANK-7K3"],"turns":[{"tools":["find_bank_candidates","lookup_payout_group","check_match_ownership","recalculate_settlement"],"candidate_amount":100000}]},
+  "R08":{"group":"open","turns":[{"tools":["find_split_deposits"],"split_groups":1,"excluded":["PR-SPLIT-OWNERSHIP-USED"]}]},
+  "R09":{"group":"multi_turn","eligible":["PR-P2-BANK-7K3"],"turns":[{"tools":["check_statement_coverage"],"missing":[]},{"tools":["find_bank_candidates","lookup_payout_group","check_match_ownership","recalculate_settlement"],"candidate_amount":100000}]},
+  "R10":{"group":"multi_turn","turns":[{"tools":["check_statement_coverage"],"missing":["2026-11-10"]},{"tools":["recalculate_settlement"],"expected":40000,"actual":40000,"new_snapshot":true}]},
+  "R11":{"group":"insufficient","turns":[{"tools":["check_statement_coverage"],"missing":["2026-06-08"]}]},
+  "R12":{"group":"insufficient","turns":[{"tools":["find_split_deposits"],"split_groups":2,"expected":100000}]}
+}

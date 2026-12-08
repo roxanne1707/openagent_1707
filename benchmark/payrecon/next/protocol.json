@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "seed": 642081,
+  "unit": "case_or_conversation",
+  "order": "shuffle arms within each case with the seeded random generator",
+  "sample_set": {
+    "stage": "engineering acceptance",
+    "cases": 12,
+    "turns_per_arm": 14,
+    "template_families": 4,
+    "fingerprint_encoding": "UTF-8 with LF newlines",
+    "inputs_sha256": "ec91e730404e853b1314e4d092d9ed7a2cbdb0fe1e3340bc41e014d953915579",
+    "gold_sha256": "3bdd2095ebf77a5c298773d604642432a6194fb0b908374990be56f20f365c70",
+    "independent_expanded_holdout": "NOT_RUN"
+  },
+  "arms": {
+    "legacy": "frozen source worktree when available",
+    "rules": "direct deterministic answer from the workday and case facts",
+    "fixed": "same scoped tools, fixed order",
+    "dynamic": "same scoped tools, model selects actions",
+    "hybrid": "exact fixed-intent whitelist and bounded dynamic execution"
+  },
+  "metrics": [
+    "correct_disposition", "minor_units_exact", "required_tools_present",
+    "source_line_traceability", "no_wrong_confirmation", "strict_pass",
+    "model_requests", "known_total_tokens", "elapsed_ms"
+  ],
+  "execution": {
+    "model_temperature": 0,
+    "model_repeats": 1,
+    "reason_for_repeats": "initial single-machine engineering acceptance, not statistical evidence of stable model quality",
+    "gold_access": "isolated grader only",
+    "unavailable_model": "NOT_RUN"
+  }
+}

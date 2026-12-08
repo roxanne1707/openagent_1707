@@ -11,6 +11,9 @@ KINDS = {"merchant": {"order", "payment", "event", "refund", "chargeback"},
          "channel": {"charge", "refund_line", "chargeback_line", "fee", "adjustment", "batch", "payout"},
          "bank": {"deposit"}}
 HEADER = ["kind", "id", "channel", "currency", "amount", "time", "order", "transaction", "batch", "payout", "state", "settle_currency", "fx_rate", "settled_gross"]
+MAX_COLUMNS = 150
+MAX_FIELD_LENGTH = 4096
+MAX_RECORDS = 125_000
 
 
 def minor(value, currency):
@@ -20,10 +23,13 @@ def minor(value, currency):
         number = Decimal(value)
         if not number.is_finite() or abs(number) > 10**14:
             raise ValueError("金额超出范围")
-        integer = number.scaleb(SCALES[currency])
-        if integer != integer.to_integral_value():
+        if number.is_zero():
+            return 0
+        digits = number.as_tuple().digits
+        exponent = number.as_tuple().exponent+SCALES[currency]
+        if exponent<0 and any(digits[exponent:]):
             raise ValueError("金额超过币种精度")
-        return int(integer)
+        return int(number.scaleb(SCALES[currency]))
     except (TypeError, InvalidOperation) as exc:
         raise ValueError("金额格式错误") from exc
 
@@ -54,24 +60,58 @@ class Entry:
         return asdict(self)
 
 
+def csv_records(raw):
+    """Return header and a bounded iterator of physical starting lines and cells."""
+    reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"),newline=""),strict=True)
+    try:
+        fields = next(reader, [])
+    except csv.Error as exc:
+        raise ValueError("CSV 表头无效") from exc
+    if (not fields or len(fields)>MAX_COLUMNS or len(set(fields))!=len(fields)
+            or any(not name.strip() or "\x00" in name or len(name)>200 for name in fields)):
+        raise ValueError("CSV 表头须为非空唯一列名并且不超过 150 列")
+
+    def records():
+        count = 0
+        while True:
+            line = reader.line_num+1
+            try:
+                cells = next(reader)
+            except StopIteration:
+                return
+            except csv.Error as exc:
+                raise ValueError(f"CSV 第 {line} 行格式不完整") from exc
+            if not cells:
+                continue
+            count += 1
+            if count>MAX_RECORDS:
+                raise ValueError(f"账单最多 {MAX_RECORDS} 条记录")
+            if len(cells)!=len(fields):
+                raise ValueError(f"CSV 第 {line} 行列数不符")
+            if any(len(cell)>MAX_FIELD_LENGTH or "\x00" in cell for cell in cells):
+                raise ValueError(f"CSV 第 {line} 行含过长字段或非法字符")
+            yield line, cells
+
+    return fields, records()
+
+
 def parse(source, raw, mapping=None, *, allow_empty=False):
     if source not in KINDS or not raw or len(raw) > 24_000_000:
         raise ValueError("文件类型或大小不受支持")
     digest = hashlib.sha256(raw).hexdigest()
-    reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""))
+    fields, records = csv_records(raw)
     mapping = mapping or {}
-    fields = reader.fieldnames or []
     required = HEADER[:6]
-    if len(set(fields)) != len(fields) or any(mapping.get(k, k) not in fields for k in required):
-        raise ValueError("缺少必要列或列名重复")
+    if (set(mapping)-set(HEADER) or any(value not in fields for value in mapping.values())
+            or any(mapping.get(key,key) not in fields for key in required)):
+        raise ValueError("字段映射无效或缺少必要列")
+    active = [mapping.get(key,key) for key in HEADER if mapping.get(key,key) in fields]
+    if len(active)!=len(set(active)):
+        raise ValueError("同一源列不能映射到多个标准字段")
     values = []
-    previous = reader.line_num
-    for record in reader:
-        start = previous + 1
-        previous = reader.line_num
+    for start, cells in records:
         try:
-            if None in record or None in record.values():
-                raise ValueError("列数不符")
+            record = dict(zip(fields,cells))
             item = {k:record.get(mapping.get(k, k), "").strip() for k in HEADER}
             if item["kind"] not in KINDS[source] or not item["id"] or not item["channel"]:
                 raise ValueError("记录类型、标识或渠道无效")

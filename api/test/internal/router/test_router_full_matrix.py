@@ -151,6 +151,9 @@ class TestRouterFullMatrix:
             '/payrecon/board': {'GET'},
             '/payrecon/cases/<key>': {'GET'},
             '/payrecon/imports/preview': {'POST'},
+            '/payrecon/imports/<source>/<digest>/quality': {'GET'},
+            '/payrecon/operations': {'GET'},
+            '/payrecon/operations/sweep': {'POST'},
             '/payrecon/workday': {'GET'},
             '/payrecon/cases/<key>/conversation': {'GET'},
             '/payrecon/cases/<key>/conversation/turns': {'POST'},
@@ -229,7 +232,7 @@ class TestRouterFullMatrix:
             assert len(_methods(rule)) >= 1
 
         assert by_blueprint["openapi"] == 1
-        assert by_blueprint["payrecon"] == 16
+        assert by_blueprint["payrecon"] == 19
         assert by_blueprint["llmops"] == 206
         # 当前系统的接口总量是一个重要契约，避免漏挂导致线上能力消失。
-        assert len(rules) == 223
+        assert len(rules) == 226

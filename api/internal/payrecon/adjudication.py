@@ -20,7 +20,7 @@ LABELS={
 }
 
 
-def assess(detail,observations,complete, rule_docs):
+def assess(detail,observations,complete, rule_docs, *, versions=None):
     root=detail["records"][0]
     group={}
     for records in observations.values():
@@ -31,7 +31,7 @@ def assess(detail,observations,complete, rule_docs):
         return [r for r in rows if r["kind"] in kinds and r["currency"]==root["currency"]]
     def total(rs):
         return sum(r["amount"] for r in rs)
-    rules=rule_for(Entry(**root))
+    rules=rule_for(Entry(**root),versions)
     supported=detail["sufficient"] and complete
     hypotheses=[]
     def check(label,expected,actual,records,why,eligible=True):

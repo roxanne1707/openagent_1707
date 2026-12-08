@@ -166,6 +166,10 @@ class Config:
                 "internal.task.email_task.send_verification_email_task": {"queue": "mail"},
             },
         }
+        if os.getenv("PAYRECON_ENABLE_SWEEPER","0")=="1":
+            self.CELERY["beat_schedule"] = {
+                "payrecon-recovery-and-rechecks": {"task":"payrecon.sweep","schedule":30.0},
+            }
 
         # 辅助Agent应用id标识
         self.ASSISTANT_AGENT_ID = _get_env("ASSISTANT_AGENT_ID").strip() or DEFAULT_CONFIG["ASSISTANT_AGENT_ID"]

@@ -2,20 +2,23 @@
 from collections import defaultdict
 import hashlib
 import json
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from .domain import KINDS, SCALES
-from .reconcile import reconcile, rule_for
+from .reconcile import RULES, reconcile, rule_for
+from .settlement_calendar import bank_due, snapshot_profile
 
 # One statement stream per channel/currency in the current CSV contract.
 BANK_DAYS = {"JadePay": 1, "CedarPay": 2}
 GAP_TYPES = {"BANK_MISSING", "UNMATCHED_REFERENCE", "AMBIGUOUS_MATCH"}
 
 
-def bank_deadline(payout, rule):
+def bank_deadline(payout, rule, calendar=None):
     if payout.kind != "payout" or payout.channel not in BANK_DAYS or not rule:
         return None
+    if calendar:
+        return bank_due(payout,rule,calendar)
     local = datetime.fromisoformat(payout.time).astimezone(ZoneInfo(rule["tz"]))
     return local + timedelta(days=BANK_DAYS[payout.channel])
 
@@ -64,9 +67,9 @@ def gaps(scope, coverage):
             for first,last in uncovered]
 
 
-def reconcile_workday(entries, as_of, coverage, scope):
+def reconcile_workday(entries, as_of, coverage, scope, calendar=None):
     # Keep raw input in the run snapshot. Only intersect workday candidates for its queue.
-    result = reconcile(entries, as_of, coverage, include_waiting_details=True)
+    result = reconcile(entries, as_of, coverage, include_waiting_details=True,calendar=calendar)
     observed = datetime.fromisoformat(as_of)
     seen = {(row.channel,row.kind,row.id): row for row in entries}
 
@@ -96,9 +99,9 @@ def reconcile_workday(entries, as_of, coverage, scope):
                 sources = ("merchant", "channel")
             elif case["type"] == "FEE_MISMATCH" or row.kind == "batch":
                 sources = ("channel",)
-        rule = rule_for(row)
+        rule = rule_for(row,calendar["rules"] if calendar else None)
         observed_day = observed.astimezone(ZoneInfo(rule["tz"])).date() if rule else observed.date()
-        due = bank_deadline(row,rule) if "bank" in sources else None
+        due = bank_deadline(row,rule,calendar) if "bank" in sources else None
         deadline_day = max(row.business_date, observed_day.isoformat())
         case["missing"] = [
             gap for source in sources
@@ -108,13 +111,16 @@ def reconcile_workday(entries, as_of, coverage, scope):
         if due and observed < due:
             waiting.append({k:case[k] for k in ("channel","currency","reference","date","missing")} |
                            {"due_at":due.isoformat(),"kind":row.kind})
+            if calendar:
+                cases.append({**case,"wait_until":due.isoformat(),"sufficient":False})
             continue
         case["needs_timing"] = "bank" in sources and due is None
         # A positive reference/amount mismatch can be investigated even with partial coverage.
         if case["missing"] or case["needs_timing"]:
             case["sufficient"] = False
         cases.append(case)
-    return {**result,"workday":scope,"waiting":[w["reference"] for w in waiting], "waiting_details":waiting,
+    return {**result,**({"calendar":calendar} if calendar else {}),"workday":scope,
+            "waiting":[w["reference"] for w in waiting], "waiting_details":waiting,
             "source_status":[{"source":s,"missing":gaps({**scope,"source":s}, coverage),
                               "covered":[c for c in coverage if c["source"] == s and
                                          c["channel"] == scope["channel"] and c["currency"] == scope["currency"]]}
@@ -156,18 +162,21 @@ def read_scopes(db, files):
     return [dict(row) for row in rows]
 
 
-def run_workday(store, as_of, scope, files, case_id=None, actor="reconciliation"):
+def run_workday(store, as_of, scope, files, case_id=None, actor="reconciliation", *, scheduled=False):
     from .store import now
 
     with store.connect() as db:
         db.execute("BEGIN IMMEDIATE")
-        files=resolve_files(db,files)
-        declared=read_scopes(db,files)
+        files=resolve_files(db,files) if not scheduled else []
+        declared=read_scopes(db,files) if files else []
+        calendar=None
         if case_id:
             current=db.execute("SELECT run_id,state,detail,version FROM cases WHERE id=?",(case_id,)).fetchone()
             if current is None:
                 raise KeyError(case_id)
             if current["state"] == "INVESTIGATING":
+                if scheduled:
+                    return None
                 raise ValueError("请等待本次调查完成")
             previous=db.execute("SELECT run_id FROM case_rechecks WHERE case_id=? ORDER BY rowid DESC LIMIT 1",(case_id,)).fetchone()
             source=previous[0] if previous else current["run_id"]
@@ -175,7 +184,17 @@ def run_workday(store, as_of, scope, files, case_id=None, actor="reconciliation"
             if "workday" not in old:
                 raise ValueError("请对带账单覆盖声明的工作台批次执行复查")
             scope=old["workday"]
-            if not any(r["channel"]==scope["channel"] and r["currency"]==scope["currency"] for r in declared):
+            calendar=old.get("calendar")
+            if scheduled:
+                schedule=db.execute("SELECT due,completed_run FROM case_recheck_schedule WHERE case_id=?",
+                                    (case_id,)).fetchone()
+                if not schedule or schedule["completed_run"] or not calendar:
+                    return None
+                as_of=datetime.fromtimestamp(schedule["due"],timezone.utc).isoformat()
+                if datetime.fromisoformat(old["as_of"])>=datetime.fromisoformat(as_of):
+                    db.execute("UPDATE case_recheck_schedule SET completed_run=? WHERE case_id=?",(source,case_id))
+                    return None
+            elif not any(r["channel"]==scope["channel"] and r["currency"]==scope["currency"] for r in declared):
                 raise ValueError("请选择已登记覆盖区间且与工单渠道、币种一致的账单")
             declared=old["coverage"]+declared
             if not as_of:
@@ -184,8 +203,13 @@ def run_workday(store, as_of, scope, files, case_id=None, actor="reconciliation"
                 raise ValueError("复查观察时间须含时区，且不早于上一次")
             files=resolve_files(db,sorted(set(old["input_files"]) | set(files)))
         scope=check_scope(scope,require_source=False)
+        if not case_id and scope.get("calendar_profile"):
+            calendar=snapshot_profile(scope["channel"],scope["calendar_profile"],RULES)
         coverage=list(merge_coverage(scope_row for scope_row in declared if scope_row["channel"]==scope["channel"]))
-        fingerprint=hashlib.sha256(json.dumps([as_of,scope,sorted(set(files)),coverage,case_id],
+        request=[as_of,scope,sorted(set(files)),coverage,case_id]
+        if calendar:
+            request.append(calendar)
+        fingerprint=hashlib.sha256(json.dumps(request,
                                                sort_keys=True).encode()).hexdigest()
         repeat=db.execute("SELECT run_id FROM workday_requests WHERE request_key=?",(fingerprint,)).fetchone()
         if repeat:
@@ -195,7 +219,7 @@ def run_workday(store, as_of, scope, files, case_id=None, actor="reconciliation"
                 return {"run":repeat[0],"case_id":case_id,"recheck":json.loads(saved[0]),"replayed":True}
             return {"run":repeat[0],**cached,"replayed":True,"case_count":db.execute(
                 "SELECT count(*) FROM cases WHERE run_id=?",(repeat[0],)).fetchone()[0]}
-        result=store.save_run(db,lambda rows, stamp, spans:reconcile_workday(rows,stamp,spans,scope),
+        result=store.save_run(db,lambda rows, stamp, spans:reconcile_workday(rows,stamp,spans,scope,calendar),
                               as_of,coverage,files,recheck_for=case_id,channel=scope["channel"])
         db.execute("INSERT INTO workday_requests VALUES(?,?)",(fingerprint,result["run"]))
         if not case_id:
@@ -204,9 +228,27 @@ def run_workday(store, as_of, scope, files, case_id=None, actor="reconciliation"
         review["case_version"]=current["version"]+1
         db.execute("INSERT INTO case_rechecks VALUES(?,?,?)",(case_id,result["run"],json.dumps(review)))
         db.execute("UPDATE cases SET version=version+1 WHERE id=?",(case_id,))
+        db.execute("""UPDATE case_recheck_schedule SET completed_run=? WHERE case_id=? AND completed_run IS NULL
+                      AND (due<=? OR ?='MATCHED')""",
+                   (result["run"],case_id,datetime.fromisoformat(as_of).timestamp(),review["outcome"]))
+        action="到期复查" if scheduled else "补传后复查"
         db.execute("INSERT INTO audit(case_id,stamp,actor,state,note) VALUES(?,?,?,?,?)",
-                   (case_id,now(),actor,current["state"],f"补传后复查 · {review['label']} · 批次 {result['run'][:8]}"))
+                   (case_id,now(),actor,current["state"],f"{action} · {review['label']} · 批次 {result['run'][:8]}"))
         return {"run":result["run"],"case_id":case_id,"recheck":review}
+
+
+def recheck_due(store, observed=None, *, limit=20):
+    stamp=(observed or datetime.now(timezone.utc)).timestamp()
+    with store.connect() as db:
+        due=db.execute("""SELECT s.case_id FROM case_recheck_schedule s JOIN cases c ON c.id=s.case_id
+                          WHERE s.completed_run IS NULL AND s.due<=? AND c.state<>'INVESTIGATING'
+                          ORDER BY s.due,s.case_id LIMIT ?""",(stamp,limit)).fetchall()
+    completed=[]
+    for (case_id,) in due:
+        result=run_workday(store,None,{},[],case_id,"scheduler",scheduled=True)
+        if result:
+            completed.append(result)
+    return completed
 
 
 def recheck_summary(db, original, result):
@@ -263,6 +305,7 @@ def read_workday(store, run=None):
         if "workday" not in result or "recheck_for" in result:
             return None
         cases=[]
+        consumed_waiting=set()
         records=db.execute("""SELECT c.id,c.state,c.detail,c.version,r.result AS recheck
             FROM cases c LEFT JOIN case_rechecks r ON r.rowid=(
                 SELECT rowid FROM case_rechecks WHERE case_id=c.id ORDER BY rowid DESC LIMIT 1
@@ -271,6 +314,11 @@ def read_workday(store, run=None):
             detail=json.loads(record["detail"])
             check=json.loads(record["recheck"]) if record["recheck"] else None
             outcome=check["outcome"] if check else None
+            if detail.get("wait_until"):
+                if not check or (outcome!="MATCHED" and
+                                 datetime.fromisoformat(check["as_of"])<datetime.fromisoformat(detail["wait_until"])):
+                    continue
+                consumed_waiting.add(detail["reference"])
             bucket=record["state"]
             if bucket not in {"RESOLVED","FALSE_POSITIVE","CONFIRMED","INVESTIGATING"}:
                 if outcome=="MATCHED":
@@ -288,6 +336,7 @@ def read_workday(store, run=None):
                          {"id":record["id"],"bucket":bucket,"missing":check["missing"] if check else detail.get("missing",[]),
                           "needs_timing":detail.get("needs_timing",False),"recheck_label":check["label"] if check else None})
         fields={key:result[key] for key in ("as_of","workday","source_status","waiting_details")}
+        fields["waiting_details"]=[item for item in fields["waiting_details"] if item["reference"] not in consumed_waiting]
         # Historical workday snapshots with bare IDs remain readable.
         try:
             files=resolve_files(db,result["input_files"])

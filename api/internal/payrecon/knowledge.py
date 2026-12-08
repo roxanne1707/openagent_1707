@@ -6,6 +6,7 @@ from uuid import NAMESPACE_URL, uuid5
 from langchain_core.documents import Document
 from weaviate.classes.config import Configure, DataType, Property, Tokenization
 from weaviate.classes.query import Filter
+from weaviate.exceptions import WeaviateConnectionError, WeaviateQueryError
 
 from internal.core.research.retrieval import fuse, local_encoder
 from internal.service.embeddings_service import LocalMiniLMEmbeddings
@@ -40,11 +41,26 @@ def lookup(client, query, version):
     model=LocalMiniLMEmbeddings(os.environ["OPENAGENT_MINILM_DIR"])
     c=client.collections.get(COLLECTION)
     scope=Filter.by_property("version").contains_any(["global"]+([version] if version else []))
+    allowed={key:(revision,text) for key,revision,text in documents() if revision in ("global",version)}
     results=[c.query.near_vector(model.embed_query(query),filters=scope,limit=4),
              c.query.bm25(query,query_properties=["text"],filters=scope,limit=4)]
     docs=fuse([[Document(page_content=h.properties["text"],metadata={"segment_id":h.properties["segment_id"]})
-                for h in response.objects] for response in results])
+                for h in response.objects
+                if allowed.get(h.properties.get("segment_id"))==
+                (h.properties.get("version"),h.properties.get("text"))] for response in results])
     if docs and os.getenv("OPENAGENT_CROSS_ENCODER_DIR"):
         scores=local_encoder(os.environ["OPENAGENT_CROSS_ENCODER_DIR"]).predict([(query,d.page_content) for d in docs])
         docs=[d for _,d in sorted(zip(scores,docs),key=lambda pair:-float(pair[0]))]
-    return [dict(id=d.metadata["segment_id"],text=d.page_content) for d in docs]
+    return [dict(id=d.metadata["segment_id"],text=d.page_content,source="indexed_rules") for d in docs]
+
+
+def approved_lookup(query, version, search):
+    try:
+        found=search(query,version)
+    except (ConnectionError,TimeoutError,KeyError,OSError,WeaviateConnectionError,WeaviateQueryError):
+        found=[]
+    allowed={key:text for key,scope,text in documents() if scope in ("global",version)}
+    verified=[row for row in found if allowed.get(row.get("id"))==row.get("text") and row.get("id") in allowed]
+    if verified:
+        return verified
+    return [dict(id=key,text=text,source="structured_rule_fallback") for key,text in allowed.items()]

@@ -17,7 +17,8 @@ type ExcludedDeposit = {record:string; basis:string; payout_ids:string[]; refere
 type Turn = {
   id:string; question:string; state:string; snapshot:string; issue:string|null; can_retry:boolean
   steps:Step[]; reviews:Record<string,{decision:string; note:string}>
-  result:null | { answer:string; candidates:Candidate[]; tool_count:number; seconds:number }
+  result:null | { answer:string; candidates:Candidate[]; tool_count:number; seconds:number;
+    route?:'fixed'|'dynamic'|'fallback'; model_calls?:number }
 }
 type Conversation = { conversation_id:string|null; snapshot:string; turns:Turn[]; before:string|null }
 type Reply<T> = { data:T }
@@ -257,6 +258,11 @@ onUnmounted(()=>{clearInterval(timer);loadNumber++})
         </span>
       </header>
       <p v-if="turn.snapshot!==conversation?.snapshot" class="pr-turn-meta">使用历史快照 · {{ turn.snapshot.slice(0,8) }}</p>
+      <p v-if="turn.result?.route" class="pr-turn-meta">
+        {{ turn.result.route==='fixed' ? '规则查账 · 未调用模型'
+          : turn.result.route==='fallback' ? '部分核查 · 需继续调查'
+          : 'Agent 协查 · '+(turn.result.model_calls ?? 0)+' 次模型调用' }}
+      </p>
       <p v-if="turn.result" class="pr-ai-answer">{{ turn.result.answer }}</p>
       <p v-else-if="turn.issue==='message_sync_pending'" class="pr-muted">工具结果已保存，会话记录待同步。</p>
       <p v-else-if="turn.state==='FAILED'" class="pr-muted">本轮调查中断，已取得的凭证仍可查看。</p>

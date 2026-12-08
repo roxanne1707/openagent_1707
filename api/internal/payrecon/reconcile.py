@@ -5,6 +5,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from zoneinfo import ZoneInfo
 
 from .domain import SCALES, fee_minor
+from .settlement_calendar import settlement_due
 
 # Synthetic merchant agreements, deliberately versioned. Never real processor terms.
 RULES = [
@@ -17,8 +18,8 @@ RULES = [
 ]
 
 
-def rule_for(entry):
-    for rule in RULES:
+def rule_for(entry, versions=None):
+    for rule in RULES if versions is None else versions:
         if rule["channel"] != entry.channel:
             continue
         local = datetime.fromisoformat(entry.time).astimezone(ZoneInfo(rule["tz"]))
@@ -34,7 +35,7 @@ def deadline(entry, rule):
     return datetime.combine(due,time.fromisoformat(rule["end"]),zone)
 
 
-def reconcile(entries, as_of, coverage, *, include_waiting_details=False):
+def reconcile(entries, as_of, coverage, *, include_waiting_details=False, calendar=None):
     stamp = datetime.fromisoformat(as_of)
     if stamp.utcoffset() is None:
         raise ValueError("观察时间必须含时区")
@@ -66,11 +67,19 @@ def reconcile(entries, as_of, coverage, *, include_waiting_details=False):
                           records=[r.dict() for r in dict.fromkeys([row,*records])]))
     cases, matches, waiting = [], [], []
     waiting_details = []
-    def defer(row, rule):
+    def active_rule(row):
+        return rule_for(row,calendar["rules"] if calendar else None)
+
+    def settlement_deadline(row, rule):
+        if not rule:
+            return None
+        return settlement_due(row,rule,calendar) if calendar else deadline(row,rule)
+
+    def defer(row, due):
         waiting.append(row.id)
         if include_waiting_details:
             waiting_details.append(dict(reference=row.id,channel=row.channel,currency=row.currency,
-                                        date=row.business_date,kind=row.kind,due_at=deadline(row,rule).isoformat()))
+                                         date=row.business_date,kind=row.kind,due_at=due.isoformat()))
     def link(stage, left, rights, basis):
         matches.append(dict(stage=stage,left=[left.channel,left.kind,left.id],
                             right=[[r.channel,r.kind,r.id] for r in rights],basis=basis))
@@ -95,7 +104,7 @@ def reconcile(entries, as_of, coverage, *, include_waiting_details=False):
             add(c,"FX_MISMATCH",[],expected,c.settled_gross,"原币金额 × 分录汇率，按目标币种半入舍入")
             cases[-1]["currency"]=c.settle_currency
     for p in (e for e in rows if e.kind=="payment"):
-        rule = rule_for(p)
+        rule = active_rule(p)
         charges = get(p,["charge"],"transaction",p.transaction)
         basis = "channel_transaction_id"
         peers = get(p,["payment"],"transaction",p.transaction)
@@ -112,11 +121,11 @@ def reconcile(entries, as_of, coverage, *, include_waiting_details=False):
             candidates = [c for c in candidates if not (c.transaction and get(c,["payment"],"transaction",c.transaction)) and abs((datetime.fromisoformat(c.time)-datetime.fromisoformat(p.time)).total_seconds()) <= 86400]
             if candidates:
                 add(p,"AMBIGUOUS_MATCH" if len(candidates)>1 else "UNMATCHED_REFERENCE",candidates,p.amount,None,"金额与时间仅构成候选",False)
-            elif rule and stamp < deadline(p,rule):
-                defer(p,rule)
+            elif (due:=settlement_deadline(p,rule)) and stamp < due:
+                defer(p,due)
             else:
                 add(p,"MISSING_TRANSACTION",[],p.amount,None,"渠道范围内未找到支付对应分录",
-                    covered(p,"channel",stamp.date()),rule)
+                    covered(p,"channel",stamp.date()) and (not calendar or due is not None),rule)
             continue
         link("payment",p,charges,basis)
         assigned.update(charges)
@@ -153,11 +162,12 @@ def reconcile(entries, as_of, coverage, *, include_waiting_details=False):
             add(batch,"AMOUNT_MISMATCH",lines,value,batch.amount,"有符号结算分录汇总",covered(batch,"channel",stamp.date()))
         payouts = get(batch,["payout"],"id",batch.payout) if batch.payout else get(batch,["payout"],"batch",batch.id)
         if not payouts:
-            rule=rule_for(batch)
-            if rule and stamp < deadline(batch,rule):
-                defer(batch,rule)
+            rule=active_rule(batch)
+            due=settlement_deadline(batch,rule)
+            if due and stamp < due:
+                defer(batch,due)
             else:
-                add(batch,"SETTLEMENT_DELAY",lines,batch.amount,None,"结算批次尚未关联出款",bool(rule) and covered(batch,"channel",stamp.date()),rule)
+                add(batch,"SETTLEMENT_DELAY",lines,batch.amount,None,"结算批次尚未关联出款",bool(due) and covered(batch,"channel",stamp.date()),rule)
     for p in (r for r in rows if r.kind=="payout"):
         batches = get(p,["batch"],"payout",p.id) or get(p,["batch"],"id",p.batch)
         if batches:

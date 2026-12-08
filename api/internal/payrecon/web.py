@@ -1,30 +1,32 @@
-import csv
-import io
 import json
+import logging
+import os
 from datetime import datetime, timedelta, timezone
+from itertools import islice
 from pathlib import Path
 from typing import Literal
 from uuid import UUID
 
 from celery import shared_task
-from flask import Blueprint, request
+from flask import Blueprint, g, request
 from flask_login import current_user, login_required
 from pydantic import BaseModel, Field, ValidationError
 
 from internal.extension.weaviate_extension import weaviate
 from pkg.response import success_json, validate_error_json
-from .domain import HEADER, KINDS
-from .fixtures import AS_OF, sample, sample_workday, sample_followup, sample_split_deposits
-from . import followup_state
+from .domain import HEADER, KINDS, csv_records
+from .fixtures import AS_OF, sample, sample_calendar_workday, sample_workday, sample_followup, sample_split_deposits
+from . import dispatch, followup_state
 from .followup import process_turn
 from .investigate import LocalAdvisor, investigate
-from .knowledge import lookup
+from .knowledge import approved_lookup, lookup
 from .reconcile import reconcile
 from .store import Store, now
-from .workday import read_workday, run_workday
+from .workday import read_workday, recheck_due, run_workday
 
 bp=Blueprint("payrecon",__name__,url_prefix="/payrecon")
-ROOT=Path(__file__).resolve().parents[2]/"storage"/"payrecon"
+ROOT=Path(os.environ.get("PAYRECON_STORAGE_ROOT") or Path(__file__).resolve().parents[2]/"storage"/"payrecon")
+LOG=logging.getLogger(__name__)
 
 
 class Scope(BaseModel):
@@ -40,6 +42,7 @@ class WorkdayScope(BaseModel):
     currency: str
     from_: str = Field(alias="from")
     to: str
+    calendar_profile: str | None = Field(default=None,max_length=80)
 
 
 class RecheckRequest(BaseModel):
@@ -90,7 +93,8 @@ def board():
 @login_required
 def demo():
     store=mine()
-    source_fixture={"1":sample_workday,"2":sample_followup,"3":sample_split_deposits}.get(request.args.get("workflow"))
+    source_fixture={"1":sample_workday,"2":sample_followup,"3":sample_split_deposits,
+                    "4":sample_calendar_workday}.get(request.args.get("workflow"))
     if source_fixture:
         scope, cutoff, sources, supplement=source_fixture()
         hashes=[]
@@ -115,23 +119,18 @@ def upload_payload():
     source=request.form.get("source")
     if source not in KINDS:
         raise ValueError("请选择账单来源")
-    return source,str(f.filename)[:200],raw
+    name=str(f.filename).replace(chr(92),"/").rsplit("/",1)[-1][:200]
+    return source,name,raw
 
 
 @bp.post("/imports/preview")
 @login_required
 def preview():
     _,_,raw=upload_payload()
-    reader=csv.reader(io.StringIO(raw.decode("utf-8-sig"),newline=""),strict=True)
-    try:
-        columns=next(reader,[])
-        if not columns or len(columns)>150 or any(not c or len(c)>200 for c in columns) or len(set(columns))!=len(columns):
-            raise ValueError("请检查 CSV 表头，列名应唯一且非空")
-        from itertools import islice
-        samples=[[value[:120] for value in row[:len(columns)]] for row in islice(reader,4)]
-    except csv.Error as exc:
-        raise ValueError("CSV 格式无法预览") from exc
-    return success_json({"columns":columns,"samples":samples,"fields":HEADER})
+    columns,records=csv_records(raw)
+    samples=list(islice(records,4))
+    return success_json({"columns":columns,"samples":[[v[:120] for v in row] for _,row in samples],
+                         "sample_rows":[line for line,_ in samples],"bytes":len(raw),"fields":HEADER})
 
 
 @bp.post("/imports")
@@ -142,11 +141,21 @@ def upload():
     if not isinstance(mapping,dict) or not all(isinstance(v,str) for v in mapping.values()):
         raise ValueError("映射格式应为标准字段到文件列名的对象")
     coverage=request.form.get("coverage")
-    declared=[WorkdayScope.model_validate_json(coverage).model_dump(by_alias=True)] if coverage is not None else []
-    saved=mine().ingest(source,name,raw,mapping,coverage=declared)
+    declared=[WorkdayScope.model_validate_json(coverage).model_dump(by_alias=True,exclude_none=True)] if coverage is not None else []
+    request_key=request.headers.get("Idempotency-Key")
+    if request_key is not None:
+        request_key=UUID(request_key).hex
+    store=mine()
+    saved=store.ingest(source,name,raw,mapping,coverage=declared,actor=str(current_user.id),request_key=request_key)
     if declared:
         saved["file_id"]=f"{source}:{saved['file']}"
     return success_json(saved)
+
+
+@bp.get("/imports/<source>/<digest>/quality")
+@login_required
+def import_quality(source,digest):
+    return success_json(mine().import_quality(source,digest))
 
 
 @bp.post("/runs")
@@ -154,7 +163,7 @@ def upload():
 def run():
     body=RunRequest.model_validate(request.get_json())
     if body.workday:
-        result=run_workday(mine(),body.as_of,body.workday.model_dump(by_alias=True),body.files)
+        result=run_workday(mine(),body.as_of,body.workday.model_dump(by_alias=True,exclude_none=True),body.files)
     else:
         result=mine().run(reconcile,body.as_of,[s.model_dump(by_alias=True) for s in body.coverage],body.files)
     return success_json({k:v for k,v in result.items() if k!="matches"})
@@ -173,17 +182,83 @@ def recheck(key):
     return success_json(run_workday(mine(),body.as_of,{},body.files,key,str(current_user.id)))
 
 
-@shared_task(name="payrecon.followup",acks_late=True,reject_on_worker_lost=True)
+@shared_task(name="payrecon.followup",acks_late=True,reject_on_worker_lost=True,ignore_result=True)
 def followup_job(owner,key,turn_id):
-    process_turn(Store(ROOT,owner),owner,key,turn_id)
+    store=Store(ROOT,owner)
+    process_turn(store,owner,key,turn_id,authorized=lambda uid: owner_active(uid,store,turn_id))
 
 
-def enqueue_followup(owner,key,turn_id):
+def owner_active(owner,store=None,turn_id=None):
+    from internal.extension.database_extension import db
+    from internal.model.account import Account, AccountSession
+
+    account_id=UUID(owner)
     try:
-        followup_job.apply_async(args=[owner,key,turn_id],retry=False)
-        return True
-    except Exception:
-        return False
+        if db.session.get(Account,account_id) is None:
+            return False
+        if store is None:
+            return True
+        with store.connect() as local:
+            bound=local.execute("SELECT session_id FROM case_turn_auth WHERE turn_id=?",(turn_id,)).fetchone()
+        if not bound:
+            return True
+        session=db.session.get(AccountSession,UUID(bound[0]))
+        return bool(session and session.account_id==account_id and session.is_active)
+    finally:
+        db.session.remove()
+
+
+def publish_followup(owner,key,turn_id):
+    followup_job.apply_async(args=[owner,key,turn_id],retry=False)
+
+
+def enqueue_followup(store,owner,key,turn_id):
+    return dispatch.deliver(store,key,turn_id,lambda case,turn: publish_followup(owner,case,turn))
+
+
+def sweep(store,owner):
+    receipts=dispatch.recover(store,lambda case,turn: publish_followup(owner,case,turn))
+    checks=recheck_due(store)
+    return {"dispatch":receipts,"rechecked":len(checks)}
+
+
+@shared_task(name="payrecon.sweep",ignore_result=True)
+def sweep_job():
+    from internal.extension.database_extension import db
+    from internal.model.account import Account
+    from sqlalchemy import select
+
+    owners=[str(owner) for owner in db.session.scalars(select(Account.id).order_by(Account.id))]
+    db.session.remove()
+    for owner in owners:
+        if Store.account_path(ROOT,owner).is_file():
+            try:
+                sweep(Store(ROOT,owner),owner)
+            except Exception as exc:
+                LOG.warning("payrecon_sweep_failed error_class=%s",type(exc).__name__)
+
+
+@bp.post("/operations/sweep")
+@login_required
+def sweep_own_account():
+    return success_json(sweep(mine(),str(current_user.id)))
+
+
+@bp.get("/operations")
+@login_required
+def operations():
+    with mine().connect() as db:
+        counts=dict(db.execute("SELECT state,count(*) FROM case_turns GROUP BY state").fetchall())
+        delayed=db.execute("""SELECT min(created_at) FROM case_turns
+                             WHERE state IN ('QUEUED','RUNNING','SYNC_PENDING')""").fetchone()[0]
+        blocked=db.execute("""SELECT count(*) FROM case_turn_dispatch
+                             WHERE last_error IS NOT NULL AND turn_id IN
+                             (SELECT id FROM case_turns WHERE state IN ('QUEUED','RUNNING','SYNC_PENDING'))""").fetchone()[0]
+        due=db.execute("""SELECT count(*) FROM case_recheck_schedule
+                         WHERE completed_run IS NULL AND due<=?""",(datetime.now(timezone.utc).timestamp(),)).fetchone()[0]
+    age=(datetime.now(timezone.utc)-datetime.fromisoformat(delayed)).total_seconds() if delayed else 0
+    return success_json({"turn_states":counts,"due_rechecks":due,"dispatch_errors":blocked,
+                         "oldest_active_seconds":round(max(0,age),1),"attention_required":bool(blocked or age>300)})
 
 
 @bp.get("/cases/<key>/conversation")
@@ -199,16 +274,20 @@ def ask_case(key):
     question=data.query.strip()
     if not question:
         raise ValueError("请输入追问内容")
-    turn_id,pending=followup_state.submit(mine(),key,data.request_id.hex,question,data.snapshot)
-    delivered=enqueue_followup(str(current_user.id),key,turn_id) if pending else False
+    store=mine()
+    sid=getattr(getattr(g,"current_account_session",None),"id",None)
+    turn_id,pending=followup_state.submit(store,key,data.request_id.hex,question,data.snapshot,
+                                        session_id=str(sid) if sid else None)
+    delivered=enqueue_followup(store,str(current_user.id),key,turn_id) if pending else False
     return success_json({"turn_id":turn_id,"delivery_pending":pending and not delivered})
 
 
 @bp.post("/cases/<key>/conversation/turns/<turn_id>/retry")
 @login_required
 def retry_followup(key,turn_id):
-    pending=followup_state.prepare_retry(mine(),key,turn_id)
-    delivered=enqueue_followup(str(current_user.id),key,turn_id) if pending else False
+    store=mine()
+    pending=followup_state.prepare_retry(store,key,turn_id)
+    delivered=enqueue_followup(store,str(current_user.id),key,turn_id) if pending else False
     return success_json({"turn_id":turn_id,"delivery_pending":pending and not delivered})
 
 
@@ -238,6 +317,8 @@ def original(key,evidence_id):
 
 @shared_task(bind=True,name="payrecon.investigate",acks_late=True,max_retries=1)
 def job(self,owner,key,version):
+    if not owner_active(owner):
+        return
     store=Store(ROOT,owner)
     case=store.case(key)
     if not store.claim(key,version):
@@ -247,7 +328,10 @@ def job(self,owner,key,version):
             check=case["recheck"]
             finding=next((f for f in check["findings"] if f["type"]==case["detail"]["type"]), check["findings"][0])
             case={**case,"run":check["run"],"detail":finding}
-        report=investigate(store,case,advisor=LocalAdvisor(),knowledge=lambda q,v:lookup(weaviate.client,q,v))
+        report=investigate(store,case,advisor=LocalAdvisor(),
+                           knowledge=lambda q,v:approved_lookup(q,v,lambda text,version:lookup(weaviate.client,text,version)))
+        if not owner_active(owner):
+            return
         state="PENDING_REVIEW" if report["status"]=="SUPPORTED" else "WAITING_FOR_DATA"
         store.transition(key,version,state,"agent",report["conclusion"],report)
     except Exception as exc:
@@ -268,7 +352,8 @@ def start(key):
     check=case.get("recheck")
     if case["state"]!="INVESTIGATING" and (
         (check and check["outcome"]!="INVESTIGATE")
-        or (not check and (case["detail"].get("missing") or case["detail"].get("needs_timing")))
+        or (not check and (case["detail"].get("missing") or case["detail"].get("needs_timing")
+                          or case["detail"].get("wait_until")))
     ):
         raise ValueError("请先核对账单缺口或复查结果")
     version=case["version"]

@@ -188,3 +188,29 @@ def sample_split_deposits():
         writer.writerows({"channel":scope["channel"],"currency":scope["currency"],**row} for row in records)
         sources.append((source,"split-"+source+".csv",buffer.getvalue().encode("utf8"),first,last))
     return scope,"2026-06-26T04:00:00+00:00",sources,b""
+
+
+def sample_calendar_workday():
+    from .settlement_calendar import PROFILE
+
+    scope = {"channel":"CedarPay","currency":"USD","from":"2026-11-06","to":"2026-11-10",
+             "calendar_profile":PROFILE}
+
+    def rows(*items):
+        buffer = io.StringIO(newline="")
+        writer = csv.DictWriter(buffer,fieldnames=HEADER)
+        writer.writeheader()
+        writer.writerows({"channel":"CedarPay","currency":"USD",**row} for row in items)
+        return buffer.getvalue().encode("utf8")
+
+    friday = "2026-11-06T10:00:00+00:00"
+    sources = [
+        ("merchant","calendar-merchant.csv",rows(dict(kind="order",id="PR-CAL-ORDER",amount="400",time=friday)),
+         "2026-11-06","2026-11-10"),
+        ("channel","calendar-channel.csv",rows(dict(kind="payout",id="PR-CAL-PAYOUT",amount="400",time=friday)),
+         "2026-11-06","2026-11-10"),
+        ("bank","calendar-bank-1106-1109.csv",rows(),"2026-11-06","2026-11-09"),
+    ]
+    supplemental = rows(dict(kind="deposit",id="PR-CAL-BANK",amount="400",
+                             time="2026-11-10T11:45:00+00:00",payout="PR-CAL-PAYOUT"))
+    return scope,"2026-11-09T13:00:00+00:00",sources,supplemental

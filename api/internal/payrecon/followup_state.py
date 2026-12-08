@@ -8,6 +8,7 @@ from .store import now
 ACTIVE = ("QUEUED", "RUNNING", "SYNC_PENDING")
 MAX_ATTEMPTS = 3
 LEASE_SECONDS = 300
+MAX_ACTIVE_TURNS = 8
 
 
 def _latest_snapshot(db, case_id):
@@ -34,7 +35,7 @@ def _pending(db, case_id, excluding=None):
                          AND (? IS NULL OR id<>?) LIMIT 1""",(case_id,excluding,excluding)).fetchone()
 
 
-def submit(store, case_id, request_id, question, snapshot=None):
+def submit(store, case_id, request_id, question, snapshot=None, *, session_id=None):
     with store.connect() as db:
         db.execute("BEGIN IMMEDIATE")
         latest=_latest_snapshot(db,case_id)
@@ -49,10 +50,17 @@ def submit(store, case_id, request_id, question, snapshot=None):
         _expire(db,case_id)
         if _pending(db,case_id):
             raise ValueError("此工单已有追问在处理")
+        active=db.execute("""SELECT count(*) FROM case_turns
+                            WHERE state IN ('QUEUED','RUNNING','SYNC_PENDING')""").fetchone()[0]
+        if active>=MAX_ACTIVE_TURNS:
+            raise ValueError("此账号的调查队列已满，请等待已有任务")
         db.execute("INSERT OR IGNORE INTO case_conversations VALUES(?,?)",(case_id,uuid4().hex))
         turn_id=uuid4().hex
         db.execute("""INSERT INTO case_turns(id,case_id,request_id,snapshot,question,state,created_at)
                       VALUES(?,?,?,?,?,'QUEUED',?)""",(turn_id,case_id,request_id,latest,question,now()))
+        db.execute("INSERT INTO case_turn_dispatch(turn_id) VALUES(?)",(turn_id,))
+        if session_id:
+            db.execute("INSERT INTO case_turn_auth VALUES(?,?)",(turn_id,session_id))
         return turn_id,True
 
 
@@ -65,6 +73,8 @@ def prepare_retry(store, case_id, turn_id):
             raise KeyError(turn_id)
         if row["state"] in {"COMPLETE","PARTIAL"}:
             return False
+        if row["snapshot"]!=_latest_snapshot(db,case_id):
+            raise ValueError("快照已更新，请在最新工单重新提问")
         if row["lease_until"] and row["lease_until"]>time():
             return False
         if row["state"]!="SYNC_PENDING" and row["attempts"]>=MAX_ATTEMPTS:
@@ -73,6 +83,9 @@ def prepare_retry(store, case_id, turn_id):
             raise ValueError("请等当前追问处理结束")
         if row["state"]=="FAILED":
             db.execute("UPDATE case_turns SET state='QUEUED',issue=NULL WHERE id=?",(turn_id,))
+        db.execute("""INSERT INTO case_turn_dispatch(turn_id) VALUES(?)
+                      ON CONFLICT(turn_id) DO UPDATE SET attempts=0,next_attempt=0,token=NULL,last_error=NULL""",
+                   (turn_id,))
         return True
 
 
@@ -82,6 +95,10 @@ def claim(store, case_id, turn_id):
         _expire(db,case_id)
         row=db.execute("SELECT * FROM case_turns WHERE id=? AND case_id=?",(turn_id,case_id)).fetchone()
         if row is None or row["state"] not in ACTIVE or (row["lease_until"] and row["lease_until"]>time()):
+            return None
+        if row["snapshot"]!=_latest_snapshot(db,case_id):
+            db.execute("""UPDATE case_turns SET state='FAILED',issue='snapshot_changed',
+                          lease=NULL,lease_until=NULL WHERE id=?""",(turn_id,))
             return None
         token=uuid4().hex
         projecting=row["state"]=="SYNC_PENDING"
@@ -93,12 +110,53 @@ def claim(store, case_id, turn_id):
                 "conversation_id":_thread(db,case_id)}
 
 
+def _owns(db, turn, status):
+    return (db.execute("""SELECT 1 FROM case_turns WHERE id=? AND lease=? AND state=?
+                         AND lease_until>?""",(turn["id"],turn["lease"],status,time())).fetchone()
+            and turn["snapshot"]==_latest_snapshot(db,turn["case_id"]))
+
+
+def current_lease(store, turn, status):
+    with store.connect() as db:
+        return bool(_owns(db,turn,status))
+
+
+def invalidate(store, turn, issue):
+    with store.connect() as db:
+        db.execute("""UPDATE case_turns SET state='FAILED',issue=?,lease=NULL,lease_until=NULL
+                      WHERE id=? AND lease=?""",(issue,turn["id"],turn["lease"]))
+
+
+def reserve_decision(store, turn, number, reserve, budget):
+    with store.connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        if not _owns(db,turn,"RUNNING"):
+            raise RuntimeError("stale investigation lease")
+        used=db.execute("""SELECT coalesce(sum(coalesce(actual_tokens,reserved_tokens)),0)
+                           FROM case_turn_decisions WHERE turn_id=?""",(turn["id"],)).fetchone()[0]
+        if used+reserve>budget:
+            return False
+        db.execute("INSERT INTO case_turn_decisions VALUES(?,?,?,?,NULL)",
+                   (turn["id"],turn["attempts"],number,reserve))
+        return True
+
+
+def note_decision_usage(store, turn, number, tokens):
+    if type(tokens) is not int or tokens<0:
+        return
+    with store.connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        if not _owns(db,turn,"RUNNING"):
+            raise RuntimeError("stale investigation lease")
+        db.execute("""UPDATE case_turn_decisions SET actual_tokens=?
+                      WHERE turn_id=? AND attempt=? AND decision=?""",
+                   (tokens,turn["id"],turn["attempts"],number))
+
+
 def record_step(store, turn, number, event):
     with store.connect() as db:
         db.execute("BEGIN IMMEDIATE")
-        owned=db.execute("SELECT 1 FROM case_turns WHERE id=? AND lease=? AND state='RUNNING'",
-                         (turn["id"],turn["lease"])).fetchone()
-        if not owned:
+        if not _owns(db,turn,"RUNNING"):
             raise RuntimeError("stale investigation lease")
         db.execute("INSERT INTO case_turn_steps VALUES(?,?,?,?)",
                    (turn["id"],turn["attempts"],number,json.dumps(event,ensure_ascii=False)))
@@ -107,6 +165,9 @@ def record_step(store, turn, number, event):
 def save_for_projection(store, turn, result):
     # The durable result and source rows always predate a visible OpenAgent answer.
     with store.connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        if not _owns(db,turn,"RUNNING"):
+            return False
         cursor=db.execute("""UPDATE case_turns SET state='SYNC_PENDING',result=?
                              WHERE id=? AND lease=? AND state='RUNNING'""",
                           (json.dumps(result,ensure_ascii=False),turn["id"],turn["lease"]))
@@ -122,6 +183,8 @@ def mark_execution_failed(store, turn, issue):
 def mark_projected(store, turn, result, issue=None):
     with store.connect() as db:
         db.execute("BEGIN IMMEDIATE")
+        if not _owns(db,turn,"SYNC_PENDING"):
+            return
         state="SYNC_PENDING" if issue else ("PARTIAL" if result.get("incomplete") else "COMPLETE")
         updated=db.execute("""UPDATE case_turns SET state=?,issue=?,lease=NULL,lease_until=NULL
                               WHERE id=? AND lease=? AND state='SYNC_PENDING'""",
@@ -230,9 +293,13 @@ def review_candidate(store, case_id, turn_id, candidate, version, decision, note
 
 def _claim_match(db, case_id, channel, result):
     """All cases referring to the same group share the immutable financial association."""
-    group=json.dumps([result["bank_reference"],result["payout_ids"]],ensure_ascii=False)
+    banks=result.get("bank_references") or [result["bank_reference"]]
+    group=json.dumps([banks[0] if len(banks)==1 else banks,result["payout_ids"]],ensure_ascii=False)
     currency=result["currency"]
-    for record in ["deposit/"+result["bank_reference"],*("payout/"+name for name in result["payout_ids"])]:
+    prior=db.execute("SELECT group_key FROM case_match_acceptances WHERE case_id=?",(case_id,)).fetchone()
+    if prior and prior[0]!=group:
+        raise ValueError("本工单已有其他人工归属，请按最新快照重开后复核")
+    for record in [*("deposit/"+name for name in banks),*("payout/"+name for name in result["payout_ids"])]:
         existing=db.execute("""SELECT group_key,case_id FROM case_match_claims WHERE channel=? AND currency=? AND record_key=?""",
                             (channel,currency,record)).fetchone()
         if existing and existing["group_key"]!=group:
@@ -243,7 +310,7 @@ def _claim_match(db, case_id, channel, result):
             db.execute("""INSERT OR IGNORE INTO case_match_acceptances
                           SELECT id,?,?,? FROM cases WHERE id=? AND state IN ('CONFIRMED','RESOLVED')""",
                        (channel,currency,group,existing["case_id"]))
-    db.execute("INSERT INTO case_match_acceptances VALUES(?,?,?,?)",(case_id,channel,currency,group))
+    db.execute("INSERT OR IGNORE INTO case_match_acceptances VALUES(?,?,?,?)",(case_id,channel,currency,group))
 
 
 def release_case_match(db, case_id):

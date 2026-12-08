@@ -1,0 +1,65 @@
+name: PayRecon readiness
+
+on:
+  push:
+    branches:
+      - feat/payrecon
+      - codex/payrecon-production-readiness
+  pull_request:
+    paths:
+      - api/**
+      - ui/**
+      - benchmark/payrecon/**
+      - scripts/payrecon_backup.py
+      - .github/workflows/payrecon-ci.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  payment-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: api
+      PYTHONUTF8: '1'
+      OPENAI_BASE_URL: http://127.0.0.1:9/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: api/requirements.txt
+      - run: python -m pip install -r api/requirements.txt
+      - name: PayRecon regression and archive audit
+        run: |
+          python -m pytest -q benchmark/payrecon --junitxml=payrecon-junit.xml
+          python benchmark/payrecon/next/replay_p3.py
+          python benchmark/payrecon/next/evaluate.py --arms rules fixed hybrid --out payrecon-offline-ci
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: payrecon-regression
+          path: |
+            payrecon-junit.xml
+            payrecon-offline-ci/summary.json
+          if-no-files-found: ignore
+
+  finance-workbench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm ci
+      - run: npm run type-check
+      - run: npm run build-only

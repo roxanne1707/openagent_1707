@@ -6,7 +6,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from .domain import Entry, parse
+from .domain import Entry, csv_records, parse
+from .import_quality import request_digest, summarize
 from .workday import check_scope
 
 
@@ -20,6 +21,10 @@ CREATE TABLE IF NOT EXISTS files(source TEXT, hash TEXT, name TEXT, raw BLOB, ma
 CREATE TABLE IF NOT EXISTS file_coverage(source TEXT, hash TEXT, channel TEXT, currency TEXT,
  from_day TEXT, to_day TEXT, PRIMARY KEY(source,hash,channel,currency,from_day,to_day),
  FOREIGN KEY(source,hash) REFERENCES files(source,hash));
+CREATE TABLE IF NOT EXISTS file_quality(source TEXT, hash TEXT, report TEXT NOT NULL,
+ PRIMARY KEY(source,hash), FOREIGN KEY(source,hash) REFERENCES files(source,hash));
+CREATE TABLE IF NOT EXISTS import_requests(request_key TEXT PRIMARY KEY, payload TEXT NOT NULL,
+ source TEXT NOT NULL, hash TEXT NOT NULL, FOREIGN KEY(source,hash) REFERENCES files(source,hash));
 CREATE TABLE IF NOT EXISTS entries(channel TEXT, kind TEXT, id TEXT, data TEXT NOT NULL,
  PRIMARY KEY(channel,kind,id));
 CREATE TABLE IF NOT EXISTS origins(source TEXT, hash TEXT, row INTEGER, channel TEXT, kind TEXT, id TEXT,
@@ -41,6 +46,9 @@ CREATE TABLE IF NOT EXISTS case_report_history(case_id TEXT REFERENCES cases(id)
 CREATE TABLE IF NOT EXISTS workday_requests(request_key TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES runs(id));
 CREATE TABLE IF NOT EXISTS case_rechecks(case_id TEXT REFERENCES cases(id), run_id TEXT REFERENCES runs(id),
  result TEXT NOT NULL, PRIMARY KEY(case_id,run_id));
+CREATE TABLE IF NOT EXISTS case_recheck_schedule(
+ case_id TEXT PRIMARY KEY REFERENCES cases(id), due REAL NOT NULL, completed_run TEXT REFERENCES runs(id));
+CREATE INDEX IF NOT EXISTS pending_rechecks ON case_recheck_schedule(due) WHERE completed_run IS NULL;
 CREATE TABLE IF NOT EXISTS case_conversations(
  case_id TEXT PRIMARY KEY REFERENCES cases(id), conversation_id TEXT NOT NULL UNIQUE);
 CREATE TABLE IF NOT EXISTS case_turns(
@@ -51,6 +59,16 @@ CREATE TABLE IF NOT EXISTS case_turns(
 CREATE TABLE IF NOT EXISTS case_turn_steps(
  turn_id TEXT REFERENCES case_turns(id), attempt INTEGER, step_no INTEGER, event TEXT NOT NULL,
  PRIMARY KEY(turn_id,attempt,step_no));
+CREATE INDEX IF NOT EXISTS turns_active ON case_turns(state,lease_until);
+CREATE TABLE IF NOT EXISTS case_turn_decisions(
+ turn_id TEXT NOT NULL REFERENCES case_turns(id), attempt INTEGER NOT NULL, decision INTEGER NOT NULL,
+ reserved_tokens INTEGER NOT NULL, actual_tokens INTEGER,
+ PRIMARY KEY(turn_id,attempt,decision));
+CREATE TABLE IF NOT EXISTS case_turn_dispatch(
+ turn_id TEXT PRIMARY KEY REFERENCES case_turns(id), attempts INTEGER NOT NULL DEFAULT 0,
+ next_attempt REAL NOT NULL DEFAULT 0, token TEXT, last_error TEXT);
+CREATE TABLE IF NOT EXISTS case_turn_auth(
+ turn_id TEXT PRIMARY KEY REFERENCES case_turns(id), session_id TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS case_match_reviews(
  turn_id TEXT REFERENCES case_turns(id), candidate INTEGER, actor TEXT NOT NULL, decision TEXT NOT NULL,
  note TEXT NOT NULL, stamp TEXT NOT NULL, PRIMARY KEY(turn_id,candidate));
@@ -66,10 +84,14 @@ CREATE TABLE IF NOT EXISTS memories(case_id TEXT PRIMARY KEY REFERENCES cases(id
 
 
 class Store:
+    @staticmethod
+    def account_path(root,account):
+        return Path(root)/(hashlib.sha256(str(account).encode()).hexdigest()+".sqlite3")
+
     def __init__(self, root, account):
         path = Path(root)
         path.mkdir(parents=True, exist_ok=True)
-        self.path = path / (hashlib.sha256(str(account).encode()).hexdigest()+".sqlite3")
+        self.path = self.account_path(path,account)
         with self.connect() as db:
             db.executescript(SCHEMA)
 
@@ -84,7 +106,7 @@ class Store:
         finally:
             db.close()
 
-    def ingest(self, source, name, raw, mapping=None, *, coverage=()):
+    def ingest(self, source, name, raw, mapping=None, *, coverage=(), actor=None, request_key=None):
         scopes = [check_scope({**scope, "source":source}) for scope in coverage]
         digest, rows = parse(source, raw, mapping, allow_empty=bool(scopes))
         if scopes and any(not any(scope["channel"] == row.channel and scope["currency"] == row.currency
@@ -92,16 +114,25 @@ class Store:
                           for row in rows):
             raise ValueError("文件有记录落在声明的渠道、币种或日期之外")
         config = json.dumps(mapping or {}, sort_keys=True)
+        payload = request_digest(source,digest,config,scopes) if request_key else None
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
+            if request_key:
+                prior=db.execute("SELECT payload FROM import_requests WHERE request_key=?",(request_key,)).fetchone()
+                if prior and prior[0]!=payload:
+                    raise ValueError("此导入请求编号已关联其他账单或覆盖范围")
             old = db.execute("SELECT mapping FROM files WHERE source=? AND hash=?", (source,digest)).fetchone()
             if old:
                 if old["mapping"] != config:
                     raise ValueError("同一文件已有不同字段映射")
             else:
                 db.execute("INSERT INTO files VALUES(?,?,?,?,?,?)", (source,digest,name,raw,config,now()))
+                db.execute("INSERT INTO file_quality VALUES(?,?,?)",
+                           (source,digest,json.dumps(summarize(source,digest,rows,scopes,actor),ensure_ascii=False)))
             db.executemany("INSERT OR IGNORE INTO file_coverage VALUES(?,?,?,?,?,?)",
                            [(source,digest,r["channel"],r["currency"],r["from"],r["to"]) for r in scopes])
+            if request_key:
+                db.execute("INSERT OR IGNORE INTO import_requests VALUES(?,?,?,?)",(request_key,payload,source,digest))
             if old:
                 return {"file":digest, "inserted":0, "replayed":True}
             inserted = 0
@@ -116,6 +147,19 @@ class Store:
                 inserted += cur.rowcount
                 db.execute("INSERT INTO origins VALUES(?,?,?,?,?,?)", (source,digest,entry.row,*key))
         return {"file":digest, "inserted":inserted, "replayed":False}
+
+    def import_quality(self, source, digest):
+        with self.connect() as db:
+            file = db.execute("""SELECT f.created_at,q.report FROM files f LEFT JOIN file_quality q
+                                 USING(source,hash) WHERE f.source=? AND f.hash=?""",
+                              (source,digest)).fetchone()
+            if not file:
+                raise KeyError(digest)
+            scopes = db.execute("""SELECT channel,currency,from_day AS 'from',to_day AS 'to'
+                                   FROM file_coverage WHERE source=? AND hash=? ORDER BY 1,2,3,4""",
+                                (source,digest)).fetchall()
+        report = json.loads(file["report"]) if file["report"] else {"source":source,"sha256":digest,"parser":"legacy"}
+        return {**report,"created_at":file["created_at"],"coverage_declarations":[dict(row) for row in scopes]}
 
     def run(self, evaluate, as_of, coverage, files=None):
         with self.connect() as db:
@@ -175,8 +219,11 @@ class Store:
         for case in cases:
             case["severity"]="REVIEW" if not case["sufficient"] else "HIGH" if case["type"] in {"PAYOUT_MISMATCH","BANK_MISSING","DUPLICATE_TRANSACTION"} else "STANDARD"
             key = uuid4().hex
-            state = "WAITING_FOR_DATA" if case.get("missing") or case.get("needs_timing") else "NEW"
+            state = "WAITING_FOR_DATA" if case.get("missing") or case.get("needs_timing") or case.get("wait_until") else "NEW"
             db.execute("INSERT INTO cases(id,run_id,state,detail) VALUES(?,?,?,?)",(key,run,state,json.dumps(case)))
+            if case.get("wait_until"):
+                db.execute("INSERT INTO case_recheck_schedule(case_id,due) VALUES(?,?)",
+                           (key,datetime.fromisoformat(case["wait_until"]).timestamp()))
             db.execute("INSERT INTO audit(case_id,stamp,actor,state,note) VALUES(?,?,?,?,?)",
                        (key,now(),"reconciliation",state,case["type"]))
         return {"run":run, **result, "case_count":len(cases)}
@@ -206,8 +253,19 @@ class Store:
         if evidence.get("evidence_type")!="original_record":
             raise KeyError(evidence_id)
         with self.connect() as db:
-            f=db.execute("SELECT raw,name FROM files WHERE source=? AND hash=?",(evidence["source_system"],evidence["file"])).fetchone()
+            f=db.execute("""SELECT f.raw,f.name,q.report FROM files f LEFT JOIN file_quality q
+                            USING(source,hash) WHERE f.source=? AND f.hash=?""",
+                         (evidence["source_system"],evidence["file"])).fetchone()
         if not f:
+            raise KeyError(evidence_id)
+        if hashlib.sha256(f["raw"]).hexdigest()!=evidence["file"]:
+            raise ValueError("原始凭证摘要不一致，无法读取")
+        if f["report"]:
+            columns,records=csv_records(bytes(f["raw"]))
+            for start,cells in records:
+                if start==evidence["row"]:
+                    return dict(name=f["name"],sha256=evidence["file"],row=start,columns=columns,
+                                values=dict(zip(columns,cells)))
             raise KeyError(evidence_id)
         reader=csv.DictReader(io.StringIO(bytes(f["raw"]).decode("utf-8-sig"),newline=""))
         columns=reader.fieldnames
@@ -267,7 +325,7 @@ class Store:
     def review_recheck(self,key,version,run,state,actor,note):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
-            current=db.execute("SELECT version,state FROM cases WHERE id=?",(key,)).fetchone()
+            current=db.execute("SELECT version,state,detail FROM cases WHERE id=?",(key,)).fetchone()
             if current is None:
                 raise KeyError(key)
             review=db.execute("SELECT run_id,result FROM case_rechecks WHERE case_id=? ORDER BY rowid DESC LIMIT 1",(key,)).fetchone()
@@ -277,6 +335,15 @@ class Store:
             if state=="RESOLVED":
                 if current["state"] in {"RESOLVED","FALSE_POSITIVE","INVESTIGATING"} or result["outcome"]!="MATCHED":
                     raise ValueError("当前工单不能按匹配结果关闭")
+                from .followup_state import _claim_match
+                evidence=result["evidence"]
+                bank=sorted(row["record"] for row in evidence if row["kind"]=="deposit")
+                payouts=sorted(row["record"] for row in evidence if row["kind"]=="payout")
+                if not bank or not payouts:
+                    raise ValueError("复查缺少可核对的银行及出款原始凭证")
+                detail=json.loads(current["detail"])
+                _claim_match(db,key,detail["channel"],{"bank_references":bank,"payout_ids":payouts,
+                                                      "currency":detail["currency"]})
                 action="人工确认复查匹配"
             elif state=="NEW":
                 if (current["state"] not in {"RESOLVED","FALSE_POSITIVE","CONFIRMED"} or result["outcome"]=="MATCHED"

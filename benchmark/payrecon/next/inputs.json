@@ -1,0 +1,14 @@
+[
+  {"id":"R01","fixture":"calendar","ref":"PR-CAL-PAYOUT","questions":["还有哪些账单需要补充？"]},
+  {"id":"R02","fixture":"workday","ref":"PR-WD-LATE","questions":["银行账单覆盖范围"]},
+  {"id":"R03","fixture":"split","ref":"PR-SPLIT-UNIQUE","questions":["是否存在分笔到账？"]},
+  {"id":"R04","fixture":"split","ref":"PR-SPLIT-AMBIGUOUS","questions":["是否存在分笔到账？"]},
+  {"id":"R05","fixture":"calendar","ref":"PR-CAL-PAYOUT","questions":["复算工单金额"]},
+  {"id":"R06","fixture":"workday","ref":"PR-WD-REVIEW","questions":["重新核算工单金额"]},
+  {"id":"R07","fixture":"combined","ref":"PR-P2-PAYOUT-A","questions":["这笔款会不会跟另一笔出款一起入账？找出组合，再查这张银行凭证的资金归属。"]},
+  {"id":"R08","fixture":"split","ref":"PR-SPLIT-OWNERSHIP","questions":["银行可能拆成小额入账。请调查分笔到账，并排除已有归属的流水。"]},
+  {"id":"R09","fixture":"combined","ref":"PR-P2-PAYOUT-B","questions":["这次调查查了哪几天的银行账单？","基于刚才查到的账期，继续核对多笔出款是否合并到账。"]},
+  {"id":"R10","fixture":"calendar","ref":"PR-CAL-PAYOUT","questions":["还有哪些账单需要补充？","重新核算工单金额"],"supplement_before":2},
+  {"id":"R11","fixture":"workday","ref":"PR-WD-LATE","questions":["不要猜是否到账，先明确还缺哪些资料。"]},
+  {"id":"R12","fixture":"split","ref":"PR-SPLIT-AMBIGUOUS","questions":["请核查分笔到账。如果有多个金额相同的组合，请留给财务核对。"]}
+]

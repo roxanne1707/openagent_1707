@@ -91,8 +91,9 @@ class FollowupTools:
     def check_statement_coverage(self):
         anchor=self.payout or self.root
         entry=Entry(**anchor)
-        rule=rule_for(entry)
-        due=bank_deadline(entry,rule)
+        calendar=self.run.get("calendar")
+        rule=rule_for(entry,calendar["rules"] if calendar else None)
+        due=bank_deadline(entry,rule,calendar)
         until=self.observed.astimezone(ZoneInfo(rule["tz"])).date() if rule else self.observed.date()
         scope={"source":"bank","channel":self.channel,"currency":self.currency,
                "from":anchor["business_date"],"to":max(anchor["business_date"],until.isoformat())}
@@ -100,7 +101,8 @@ class FollowupTools:
             span[key]==scope[key] for key in ("source","channel","currency"))]
         return ToolResult({"scope":scope,"covered":declared,"missing":gaps(scope,list(merge_coverage(declared))),
                            "file_bound":bool(self.run.get("workday")),"observed_at":self.run["as_of"],
-                           "bank_window":{"due_at":due.isoformat(),"rule":rule["version"],
+                            "bank_window":{"due_at":due.isoformat(),"rule":rule["version"],
+                                           **({"calendar":calendar["id"]} if calendar else {}),
                                           "elapsed":self.observed>=due} if due else None},[anchor])
 
     def find_bank_candidates(self):
@@ -263,6 +265,9 @@ class FollowupTools:
                                "difference":self.detail.get("difference"),"currency":self.currency,
                                "basis":"case_snapshot"},self.detail["records"][:PAYOUT_LIMIT])
         bank=self._bank(bank_reference)
+        if self.rechecked_amounts is not None:
+            return ToolResult({"bank_reference":bank_reference,"reason":"already_matched",
+                               "currency":self.currency},[bank])
         rows=group["groups"]
         if len(rows)!=1:
             return ToolResult({"bank_reference":bank_reference,"reason":"multiple_groups" if rows else "no_group",

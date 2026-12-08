@@ -26,7 +26,9 @@ const note = ref('')
 const localDate = new Date().toLocaleDateString('sv-SE')
 const localInput = (value:Date) => new Date(value.getTime()-value.getTimezoneOffset()*60000).toISOString().slice(0,16)
 const observation = ref(localInput(new Date()))
-const scope = ref({channel:'JadePay',currency:'USD',from:localDate,to:localDate})
+const scope = ref<{channel:string;currency:string;from:string;to:string;calendar_profile?:string}>({
+  channel:'JadePay',currency:'USD',from:localDate,to:localDate,
+})
 const declared = ref({...scope.value})
 const sourceNames:Record<string,string> = {merchant:'商户流水',channel:'支付渠道结算账单',bank:'银行入账账单'}
 const views: {id:View; title:string}[] = [
@@ -245,7 +247,7 @@ function showCase(id:string) {
 function selectCase(id:string) {
   return action(async()=>{await open(id);revealCase()})
 }
-async function demo(workflow:"1"|"2"|"3"="1") {
+async function demo(workflow:"1"|"2"|"3"|"4"="1") {
   await action(async()=>{
     const config=(await post<Reply>(prefix+'/demo?workflow='+workflow,{})).data
     observation.value=localInput(new Date(config.as_of))
@@ -260,17 +262,28 @@ async function demo(workflow:"1"|"2"|"3"="1") {
     supplementFor.value=''
     await refresh()
     tab.value='workday'
-    queueSelection.value=workflow==='1' && workday.value?.cases.some((row:Row)=>row.bucket==='WAITING_FOR_DATA')
-      ? 'files' : 'investigate'
+    queueSelection.value=workflow==='4' && workday.value?.waiting_details.length ? 'waiting'
+      : (workflow==='1' || workflow==='4') && workday.value?.cases.some((row:Row)=>row.bucket==='WAITING_FOR_DATA')
+        ? 'files' : 'investigate'
     if (workflow==='2') {
       notice.value='已载入合并到账示例。打开 PR-P2-PAYOUT-A 追问。'
     } else if (workflow==='3') {
       notice.value='已载入三个分笔到账示例。可从 PR-SPLIT-UNIQUE 开始核查。'
+    } else if (workflow==='4') {
+      notice.value='已载入工作日结算示例。执行到期复查后，可在原工单补传银行账单并人工结案。'
     } else {
       const needsStatement=workday.value?.cases.some((row:Row)=>row.reference==='PR-WD-LATE' && row.bucket==='WAITING_FOR_DATA')
       notice.value=needsStatement?'已导入并核对示例账单。打开待补资料中的工单，体验补传复查。'
         :'示例批次已有处理记录，可打开工单查看证据与操作历史。'
     }
+  })
+}
+function refreshDue() {
+  return action(async()=>{
+    const result=(await post<Reply>(prefix+'/operations/sweep',{})).data
+    await refresh()
+    if (workday.value?.cases.some((row:Row)=>row.bucket==='WAITING_FOR_DATA')) queueSelection.value='files'
+    notice.value=result.rechecked ? '已复查 '+result.rechecked+' 条到期出款。请核对待补资料。' : '当前没有新增到期复查。'
   })
 }
 function revisitWorkday() {
@@ -406,6 +419,7 @@ onUnmounted(()=>clearInterval(timer))
               <a-doption @click="demo()">导入合成示例</a-doption>
               <a-doption @click="demo('2')">试用合并到账调查</a-doption>
               <a-doption @click="demo('3')">试用分笔到账调查</a-doption>
+               <a-doption @click="demo('4')">试用工作日到账复查</a-doption>
             </template>
           </a-dropdown>
           <a-button type="primary" :disabled="busy" @click="tab='bills'">
@@ -434,9 +448,13 @@ onUnmounted(()=>clearInterval(timer))
             <div>
               <strong>{{ workday.workday.channel }} · {{ workday.workday.currency }}</strong>
               <span class="pr-muted"> {{ period(workday.workday) }}</span>
+              <span v-if="workday.workday.calendar_profile" class="pr-tag is-info">工作日演示规则</span>
             </div>
             <div class="pr-actions pr-period-actions">
               <span class="pr-muted">观察截止 {{ dateText(workday.as_of) }}</span>
+              <a-button v-if="workday.workday.calendar_profile" type="outline" size="small" :disabled="busy" @click="refreshDue">
+                执行到期复查
+              </a-button>
               <a-button type="text" size="small" :disabled="busy" @click="revisitWorkday">查看批次账单</a-button>
             </div>
           </div>
@@ -640,6 +658,12 @@ onUnmounted(()=>clearInterval(timer))
             <label class="pr-field">对账币种<input v-model="scope.currency" maxlength="3" /></label>
             <label class="pr-field">账期开始<input v-model="scope.from" type="date" /></label>
             <label class="pr-field">账期结束<input v-model="scope.to" type="date" /></label>
+            <label class="pr-field">结算日历
+              <select v-model="scope.calendar_profile">
+                <option :value="undefined">原有自然日规则</option>
+                <option value="synthetic-business-days-v1">合成工作日规则</option>
+              </select>
+            </label>
             <label class="pr-field pr-span-all">观察截止时间（本机时间）<input v-model="observation" type="datetime-local" /></label>
           </div>
           <div class="pr-between pr-file-heading">
