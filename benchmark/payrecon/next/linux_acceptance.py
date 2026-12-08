@@ -10,6 +10,7 @@ import secrets
 import socket
 import ssl
 import subprocess
+from time import monotonic, sleep
 from uuid import UUID, uuid4
 
 from cryptography import x509
@@ -60,6 +61,18 @@ def certificate(out):
         serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption(),
     ))
     return ca
+
+
+def wait_for_proxy(client, api):
+    deadline = monotonic() + 25
+    while monotonic() < deadline:
+        try:
+            if client.get(api + "/healthz", timeout=3).ok:
+                return
+        except requests.ConnectionError:
+            pass
+        sleep(.5)
+    raise TimeoutError("The trusted HTTPS proxy did not reach the restarted API")
 
 
 def verify_backend(out, compose, env, archive):
@@ -163,6 +176,7 @@ def main():
         with requests.Session() as client:
             client.trust_env = False
             client.verify = str(ca)
+            wait_for_proxy(client, api)
             authenticate(client, api, accounts[0])
             endpoint = api + "/payrecon/cases/" + smoke["case_id"]
             case = client.get(endpoint, timeout=10).json()["data"]
