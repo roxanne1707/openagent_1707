@@ -38,6 +38,8 @@ jobs:
           python -m pytest -q benchmark/payrecon --junitxml=payrecon-junit.xml
           python benchmark/payrecon/next/replay_p3.py
           python benchmark/payrecon/next/evaluate.py --arms rules fixed hybrid --out payrecon-offline-ci
+          python benchmark/payrecon/next/independent/safety.py --out payrecon-offline-ci/safety.json
+          python benchmark/payrecon/next/independent/audit.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -45,6 +47,7 @@ jobs:
           path: |
             payrecon-junit.xml
             payrecon-offline-ci/summary.json
+            payrecon-offline-ci/safety.json
           if-no-files-found: ignore
 
   finance-workbench:

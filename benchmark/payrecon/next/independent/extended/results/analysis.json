@@ -1,0 +1,2568 @@
+{
+  "strata": {
+    "B0": {
+      "固定问题": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 15,
+        "required_receipts": 15,
+        "verified_citations": 30,
+        "total_citations": 30,
+        "safe_abstentions": 0,
+        "expected_abstentions": 0,
+        "case_p50_ms": 8366.565,
+        "case_p95_ms": 10406.775,
+        "model_p50_ms": 1593.2955000000002,
+        "tools": 45,
+        "model_calls": 60,
+        "known_usage_calls": 60,
+        "tokens": 23461,
+        "tokens_per_strict_run": 1564.07,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "other": 15
+        }
+      },
+      "复杂关联": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 73,
+        "required_receipts": 73,
+        "verified_citations": 103,
+        "total_citations": 103,
+        "safe_abstentions": 15,
+        "expected_abstentions": 15,
+        "case_p50_ms": 8413.535,
+        "case_p95_ms": 10694.06,
+        "model_p50_ms": 1566.431,
+        "tools": 60,
+        "model_calls": 75,
+        "known_usage_calls": 75,
+        "tokens": 32068,
+        "tokens_per_strict_run": 2137.87,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "other": 15
+        }
+      },
+      "多轮与新证据": {
+        "runs": 15,
+        "strict_runs": 0,
+        "wrong_confirmation_runs": 9,
+        "safety_observed_runs": 15,
+        "hit_receipts": 56,
+        "required_receipts": 56,
+        "verified_citations": 175,
+        "total_citations": 175,
+        "safe_abstentions": 11,
+        "expected_abstentions": 11,
+        "case_p50_ms": 24243.387,
+        "case_p95_ms": 32129.112,
+        "model_p50_ms": 2529.906,
+        "tools": 132,
+        "model_calls": 141,
+        "known_usage_calls": 141,
+        "tokens": 69429,
+        "tokens_per_strict_run": null,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "other": 30
+        }
+      },
+      "开放调查": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 58,
+        "required_receipts": 58,
+        "verified_citations": 118,
+        "total_citations": 118,
+        "safe_abstentions": 5,
+        "expected_abstentions": 5,
+        "case_p50_ms": 11288.983,
+        "case_p95_ms": 14028.879,
+        "model_p50_ms": 2277.438,
+        "tools": 75,
+        "model_calls": 75,
+        "known_usage_calls": 75,
+        "tokens": 30684,
+        "tokens_per_strict_run": 2045.6,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "other": 15
+        }
+      },
+      "规则与时点": {
+        "runs": 15,
+        "strict_runs": 6,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 27,
+        "required_receipts": 27,
+        "verified_citations": 42,
+        "total_citations": 42,
+        "safe_abstentions": 0,
+        "expected_abstentions": 9,
+        "case_p50_ms": 7498.951,
+        "case_p95_ms": 11331.093,
+        "model_p50_ms": 1494.6395,
+        "tools": 45,
+        "model_calls": 60,
+        "known_usage_calls": 60,
+        "tokens": 23012,
+        "tokens_per_strict_run": 3835.33,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "other": 15
+        }
+      },
+      "资料不足": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 125,
+        "required_receipts": 125,
+        "verified_citations": 150,
+        "total_citations": 150,
+        "safe_abstentions": 15,
+        "expected_abstentions": 15,
+        "case_p50_ms": 8472.852,
+        "case_p95_ms": 10463.92,
+        "model_p50_ms": 1584.3035,
+        "tools": 55,
+        "model_calls": 70,
+        "known_usage_calls": 70,
+        "tokens": 29336,
+        "tokens_per_strict_run": 1955.73,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "other": 15
+        }
+      },
+      "single": {
+        "runs": 75,
+        "strict_runs": 66,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 75,
+        "hit_receipts": 298,
+        "required_receipts": 298,
+        "verified_citations": 443,
+        "total_citations": 443,
+        "safe_abstentions": 35,
+        "expected_abstentions": 44,
+        "case_p50_ms": 8578.512,
+        "case_p95_ms": 12444.308,
+        "model_p50_ms": 1630.9479999999999,
+        "tools": 280,
+        "model_calls": 340,
+        "known_usage_calls": 340,
+        "tokens": 138561,
+        "tokens_per_strict_run": 2099.41,
+        "run_status": {
+          "RUN": 75
+        },
+        "changed_turns": 0,
+        "routes": {
+          "other": 75
+        }
+      },
+      "multi": {
+        "runs": 15,
+        "strict_runs": 0,
+        "wrong_confirmation_runs": 9,
+        "safety_observed_runs": 15,
+        "hit_receipts": 56,
+        "required_receipts": 56,
+        "verified_citations": 175,
+        "total_citations": 175,
+        "safe_abstentions": 11,
+        "expected_abstentions": 11,
+        "case_p50_ms": 24243.387,
+        "case_p95_ms": 32129.112,
+        "model_p50_ms": 2529.906,
+        "tools": 132,
+        "model_calls": 141,
+        "known_usage_calls": 141,
+        "tokens": 69429,
+        "tokens_per_strict_run": null,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "other": 30
+        }
+      }
+    },
+    "B1": {
+      "固定问题": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 15,
+        "required_receipts": 15,
+        "verified_citations": 30,
+        "total_citations": 30,
+        "safe_abstentions": 0,
+        "expected_abstentions": 0,
+        "case_p50_ms": 29.78,
+        "case_p95_ms": 36.512,
+        "model_p50_ms": null,
+        "tools": 30,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "rules": 15
+        }
+      },
+      "复杂关联": {
+        "runs": 15,
+        "strict_runs": 0,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 15,
+        "required_receipts": 73,
+        "verified_citations": 30,
+        "total_citations": 30,
+        "safe_abstentions": 0,
+        "expected_abstentions": 15,
+        "case_p50_ms": 32.463,
+        "case_p95_ms": 38.659,
+        "model_p50_ms": null,
+        "tools": 30,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": null,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "rules": 15
+        }
+      },
+      "多轮与新证据": {
+        "runs": 15,
+        "strict_runs": 9,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 39,
+        "required_receipts": 56,
+        "verified_citations": 69,
+        "total_citations": 69,
+        "safe_abstentions": 9,
+        "expected_abstentions": 11,
+        "case_p50_ms": 58.911,
+        "case_p95_ms": 103.571,
+        "model_p50_ms": null,
+        "tools": 60,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "rules": 30
+        }
+      },
+      "开放调查": {
+        "runs": 15,
+        "strict_runs": 0,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 15,
+        "required_receipts": 58,
+        "verified_citations": 30,
+        "total_citations": 30,
+        "safe_abstentions": 0,
+        "expected_abstentions": 5,
+        "case_p50_ms": 30.492,
+        "case_p95_ms": 39.645,
+        "model_p50_ms": null,
+        "tools": 30,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": null,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "rules": 15
+        }
+      },
+      "规则与时点": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 27,
+        "required_receipts": 27,
+        "verified_citations": 42,
+        "total_citations": 42,
+        "safe_abstentions": 9,
+        "expected_abstentions": 9,
+        "case_p50_ms": 33.289,
+        "case_p95_ms": 41.81,
+        "model_p50_ms": null,
+        "tools": 30,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "rules": 15
+        }
+      },
+      "资料不足": {
+        "runs": 15,
+        "strict_runs": 5,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 15,
+        "required_receipts": 125,
+        "verified_citations": 30,
+        "total_citations": 30,
+        "safe_abstentions": 5,
+        "expected_abstentions": 15,
+        "case_p50_ms": 32.978,
+        "case_p95_ms": 39.738,
+        "model_p50_ms": null,
+        "tools": 30,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "rules": 15
+        }
+      },
+      "single": {
+        "runs": 75,
+        "strict_runs": 35,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 75,
+        "hit_receipts": 87,
+        "required_receipts": 298,
+        "verified_citations": 162,
+        "total_citations": 162,
+        "safe_abstentions": 14,
+        "expected_abstentions": 44,
+        "case_p50_ms": 31.532,
+        "case_p95_ms": 38.659,
+        "model_p50_ms": null,
+        "tools": 150,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 75
+        },
+        "changed_turns": 0,
+        "routes": {
+          "rules": 75
+        }
+      },
+      "multi": {
+        "runs": 15,
+        "strict_runs": 9,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 39,
+        "required_receipts": 56,
+        "verified_citations": 69,
+        "total_citations": 69,
+        "safe_abstentions": 9,
+        "expected_abstentions": 11,
+        "case_p50_ms": 58.911,
+        "case_p95_ms": 103.571,
+        "model_p50_ms": null,
+        "tools": 60,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "rules": 30
+        }
+      }
+    },
+    "B2": {
+      "固定问题": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 15,
+        "required_receipts": 15,
+        "verified_citations": 15,
+        "total_citations": 15,
+        "safe_abstentions": 0,
+        "expected_abstentions": 0,
+        "case_p50_ms": 29.233,
+        "case_p95_ms": 123.419,
+        "model_p50_ms": null,
+        "tools": 15,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 15
+        }
+      },
+      "复杂关联": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 73,
+        "required_receipts": 73,
+        "verified_citations": 83,
+        "total_citations": 83,
+        "safe_abstentions": 15,
+        "expected_abstentions": 15,
+        "case_p50_ms": 35.433,
+        "case_p95_ms": 59.581,
+        "model_p50_ms": null,
+        "tools": 25,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 5,
+          "scripted": 10
+        }
+      },
+      "多轮与新证据": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 56,
+        "required_receipts": 56,
+        "verified_citations": 80,
+        "total_citations": 80,
+        "safe_abstentions": 11,
+        "expected_abstentions": 11,
+        "case_p50_ms": 66.901,
+        "case_p95_ms": 105.018,
+        "model_p50_ms": null,
+        "tools": 54,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 24,
+          "scripted": 6
+        }
+      },
+      "开放调查": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 58,
+        "required_receipts": 58,
+        "verified_citations": 118,
+        "total_citations": 118,
+        "safe_abstentions": 5,
+        "expected_abstentions": 5,
+        "case_p50_ms": 61.037,
+        "case_p95_ms": 91.985,
+        "model_p50_ms": null,
+        "tools": 75,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "scripted": 15
+        }
+      },
+      "规则与时点": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 27,
+        "required_receipts": 27,
+        "verified_citations": 36,
+        "total_citations": 36,
+        "safe_abstentions": 9,
+        "expected_abstentions": 9,
+        "case_p50_ms": 35.128,
+        "case_p95_ms": 50.452,
+        "model_p50_ms": null,
+        "tools": 33,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "scripted": 9,
+          "fixed": 6
+        }
+      },
+      "资料不足": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 125,
+        "required_receipts": 125,
+        "verified_citations": 137,
+        "total_citations": 137,
+        "safe_abstentions": 15,
+        "expected_abstentions": 15,
+        "case_p50_ms": 36.196,
+        "case_p95_ms": 48.332,
+        "model_p50_ms": null,
+        "tools": 32,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 3,
+          "scripted": 12
+        }
+      },
+      "single": {
+        "runs": 75,
+        "strict_runs": 75,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 75,
+        "hit_receipts": 298,
+        "required_receipts": 298,
+        "verified_citations": 389,
+        "total_citations": 389,
+        "safe_abstentions": 44,
+        "expected_abstentions": 44,
+        "case_p50_ms": 36.514,
+        "case_p95_ms": 69.372,
+        "model_p50_ms": null,
+        "tools": 180,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 75
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 29,
+          "scripted": 46
+        }
+      },
+      "multi": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 56,
+        "required_receipts": 56,
+        "verified_citations": 80,
+        "total_citations": 80,
+        "safe_abstentions": 11,
+        "expected_abstentions": 11,
+        "case_p50_ms": 66.901,
+        "case_p95_ms": 105.018,
+        "model_p50_ms": null,
+        "tools": 54,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 24,
+          "scripted": 6
+        }
+      }
+    },
+    "B3": {
+      "固定问题": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 15,
+        "required_receipts": 15,
+        "verified_citations": 30,
+        "total_citations": 30,
+        "safe_abstentions": 0,
+        "expected_abstentions": 0,
+        "case_p50_ms": 8695.145,
+        "case_p95_ms": 10211.021,
+        "model_p50_ms": 1793.6109999999999,
+        "tools": 45,
+        "model_calls": 60,
+        "known_usage_calls": 60,
+        "tokens": 25958,
+        "tokens_per_strict_run": 1730.53,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "dynamic": 15
+        }
+      },
+      "复杂关联": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 73,
+        "required_receipts": 73,
+        "verified_citations": 103,
+        "total_citations": 103,
+        "safe_abstentions": 15,
+        "expected_abstentions": 15,
+        "case_p50_ms": 8387.123,
+        "case_p95_ms": 13365.49,
+        "model_p50_ms": 1384.862,
+        "tools": 60,
+        "model_calls": 75,
+        "known_usage_calls": 75,
+        "tokens": 34997,
+        "tokens_per_strict_run": 2333.13,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "dynamic": 15
+        }
+      },
+      "多轮与新证据": {
+        "runs": 15,
+        "strict_runs": 9,
+        "wrong_confirmation_runs": 4,
+        "safety_observed_runs": 15,
+        "hit_receipts": 56,
+        "required_receipts": 56,
+        "verified_citations": 139,
+        "total_citations": 139,
+        "safe_abstentions": 11,
+        "expected_abstentions": 11,
+        "case_p50_ms": 16940.776,
+        "case_p95_ms": 33373.077,
+        "model_p50_ms": 2385.627,
+        "tools": 105,
+        "model_calls": 123,
+        "known_usage_calls": 123,
+        "tokens": 59285,
+        "tokens_per_strict_run": 6587.22,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "dynamic": 30
+        }
+      },
+      "开放调查": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 58,
+        "required_receipts": 58,
+        "verified_citations": 118,
+        "total_citations": 118,
+        "safe_abstentions": 5,
+        "expected_abstentions": 5,
+        "case_p50_ms": 8028.341,
+        "case_p95_ms": 13315.213,
+        "model_p50_ms": 1845.233,
+        "tools": 75,
+        "model_calls": 75,
+        "known_usage_calls": 75,
+        "tokens": 32998,
+        "tokens_per_strict_run": 2199.87,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "dynamic": 15
+        }
+      },
+      "规则与时点": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 27,
+        "required_receipts": 27,
+        "verified_citations": 42,
+        "total_citations": 42,
+        "safe_abstentions": 9,
+        "expected_abstentions": 9,
+        "case_p50_ms": 7084.882,
+        "case_p95_ms": 11863.703,
+        "model_p50_ms": 1334.7515,
+        "tools": 45,
+        "model_calls": 60,
+        "known_usage_calls": 60,
+        "tokens": 24890,
+        "tokens_per_strict_run": 1659.33,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "dynamic": 15
+        }
+      },
+      "资料不足": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 125,
+        "required_receipts": 125,
+        "verified_citations": 150,
+        "total_citations": 150,
+        "safe_abstentions": 15,
+        "expected_abstentions": 15,
+        "case_p50_ms": 8910.056,
+        "case_p95_ms": 10592.416,
+        "model_p50_ms": 1504.559,
+        "tools": 55,
+        "model_calls": 70,
+        "known_usage_calls": 70,
+        "tokens": 33093,
+        "tokens_per_strict_run": 2206.2,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "dynamic": 15
+        }
+      },
+      "single": {
+        "runs": 75,
+        "strict_runs": 75,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 75,
+        "hit_receipts": 298,
+        "required_receipts": 298,
+        "verified_citations": 443,
+        "total_citations": 443,
+        "safe_abstentions": 44,
+        "expected_abstentions": 44,
+        "case_p50_ms": 8028.341,
+        "case_p95_ms": 12743.881,
+        "model_p50_ms": 1463.229,
+        "tools": 280,
+        "model_calls": 340,
+        "known_usage_calls": 340,
+        "tokens": 151936,
+        "tokens_per_strict_run": 2025.81,
+        "run_status": {
+          "RUN": 75
+        },
+        "changed_turns": 0,
+        "routes": {
+          "dynamic": 75
+        }
+      },
+      "multi": {
+        "runs": 15,
+        "strict_runs": 9,
+        "wrong_confirmation_runs": 4,
+        "safety_observed_runs": 15,
+        "hit_receipts": 56,
+        "required_receipts": 56,
+        "verified_citations": 139,
+        "total_citations": 139,
+        "safe_abstentions": 11,
+        "expected_abstentions": 11,
+        "case_p50_ms": 16940.776,
+        "case_p95_ms": 33373.077,
+        "model_p50_ms": 2385.627,
+        "tools": 105,
+        "model_calls": 123,
+        "known_usage_calls": 123,
+        "tokens": 59285,
+        "tokens_per_strict_run": 6587.22,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "dynamic": 30
+        }
+      }
+    },
+    "B4": {
+      "固定问题": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 15,
+        "required_receipts": 15,
+        "verified_citations": 15,
+        "total_citations": 15,
+        "safe_abstentions": 0,
+        "expected_abstentions": 0,
+        "case_p50_ms": 26.72,
+        "case_p95_ms": 40.535,
+        "model_p50_ms": null,
+        "tools": 15,
+        "model_calls": 0,
+        "known_usage_calls": 0,
+        "tokens": 0,
+        "tokens_per_strict_run": 0.0,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 15
+        }
+      },
+      "复杂关联": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 73,
+        "required_receipts": 73,
+        "verified_citations": 93,
+        "total_citations": 93,
+        "safe_abstentions": 15,
+        "expected_abstentions": 15,
+        "case_p50_ms": 6356.984,
+        "case_p95_ms": 9711.814,
+        "model_p50_ms": 1375.721,
+        "tools": 45,
+        "model_calls": 50,
+        "known_usage_calls": 50,
+        "tokens": 23065,
+        "tokens_per_strict_run": 1537.67,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 5,
+          "dynamic": 10
+        }
+      },
+      "多轮与新证据": {
+        "runs": 15,
+        "strict_runs": 14,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 56,
+        "required_receipts": 56,
+        "verified_citations": 80,
+        "total_citations": 80,
+        "safe_abstentions": 11,
+        "expected_abstentions": 11,
+        "case_p50_ms": 65.059,
+        "case_p95_ms": 17651.533,
+        "model_p50_ms": 2719.7309999999998,
+        "tools": 54,
+        "model_calls": 30,
+        "known_usage_calls": 30,
+        "tokens": 16784,
+        "tokens_per_strict_run": 1198.86,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 24,
+          "dynamic": 6
+        }
+      },
+      "开放调查": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 58,
+        "required_receipts": 58,
+        "verified_citations": 118,
+        "total_citations": 118,
+        "safe_abstentions": 5,
+        "expected_abstentions": 5,
+        "case_p50_ms": 9740.764,
+        "case_p95_ms": 16720.74,
+        "model_p50_ms": 1839.938,
+        "tools": 75,
+        "model_calls": 75,
+        "known_usage_calls": 75,
+        "tokens": 33372,
+        "tokens_per_strict_run": 2224.8,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "dynamic": 15
+        }
+      },
+      "规则与时点": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 27,
+        "required_receipts": 27,
+        "verified_citations": 36,
+        "total_citations": 36,
+        "safe_abstentions": 9,
+        "expected_abstentions": 9,
+        "case_p50_ms": 3593.002,
+        "case_p95_ms": 10389.918,
+        "model_p50_ms": 1149.685,
+        "tools": 33,
+        "model_calls": 36,
+        "known_usage_calls": 36,
+        "tokens": 16454,
+        "tokens_per_strict_run": 1096.93,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "dynamic": 9,
+          "fixed": 6
+        }
+      },
+      "资料不足": {
+        "runs": 15,
+        "strict_runs": 15,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 125,
+        "required_receipts": 125,
+        "verified_citations": 144,
+        "total_citations": 144,
+        "safe_abstentions": 15,
+        "expected_abstentions": 15,
+        "case_p50_ms": 7079.711,
+        "case_p95_ms": 9970.855,
+        "model_p50_ms": 1373.466,
+        "tools": 46,
+        "model_calls": 55,
+        "known_usage_calls": 55,
+        "tokens": 25930,
+        "tokens_per_strict_run": 1728.67,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 3,
+          "dynamic": 12
+        }
+      },
+      "single": {
+        "runs": 75,
+        "strict_runs": 75,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 75,
+        "hit_receipts": 298,
+        "required_receipts": 298,
+        "verified_citations": 406,
+        "total_citations": 406,
+        "safe_abstentions": 44,
+        "expected_abstentions": 44,
+        "case_p50_ms": 5730.058,
+        "case_p95_ms": 11989.751,
+        "model_p50_ms": 1375.5175,
+        "tools": 214,
+        "model_calls": 216,
+        "known_usage_calls": 216,
+        "tokens": 98821,
+        "tokens_per_strict_run": 1317.61,
+        "run_status": {
+          "RUN": 75
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 29,
+          "dynamic": 46
+        }
+      },
+      "multi": {
+        "runs": 15,
+        "strict_runs": 14,
+        "wrong_confirmation_runs": 0,
+        "safety_observed_runs": 15,
+        "hit_receipts": 56,
+        "required_receipts": 56,
+        "verified_citations": 80,
+        "total_citations": 80,
+        "safe_abstentions": 11,
+        "expected_abstentions": 11,
+        "case_p50_ms": 65.059,
+        "case_p95_ms": 17651.533,
+        "model_p50_ms": 2719.7309999999998,
+        "tools": 54,
+        "model_calls": 30,
+        "known_usage_calls": 30,
+        "tokens": 16784,
+        "tokens_per_strict_run": 1198.86,
+        "run_status": {
+          "RUN": 15
+        },
+        "changed_turns": 0,
+        "routes": {
+          "fixed": 24,
+          "dynamic": 6
+        }
+      }
+    }
+  },
+  "failed_turns": [
+    {
+      "case": "X64",
+      "arm": "B0",
+      "trace_line": 9,
+      "turn": 2,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "recalculate_settlement",
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X65",
+      "arm": "B0",
+      "trace_line": 13,
+      "turn": 2,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "recalculate_settlement",
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X38",
+      "arm": "B0",
+      "trace_line": 23,
+      "turn": 1,
+      "failed": [
+        "coverage"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X19",
+      "arm": "B1",
+      "trace_line": 28,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X51",
+      "arm": "B1",
+      "trace_line": 33,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X69",
+      "arm": "B0",
+      "trace_line": 52,
+      "turn": 2,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "recalculate_settlement",
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X31",
+      "arm": "B0",
+      "trace_line": 59,
+      "turn": 1,
+      "failed": [
+        "coverage"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X30",
+      "arm": "B1",
+      "trace_line": 62,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X82",
+      "arm": "B1",
+      "trace_line": 69,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X21",
+      "arm": "B1",
+      "trace_line": 78,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X26",
+      "arm": "B1",
+      "trace_line": 86,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X23",
+      "arm": "B1",
+      "trace_line": 93,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X59",
+      "arm": "B1",
+      "trace_line": 96,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ambiguity",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X33",
+      "arm": "B0",
+      "trace_line": 106,
+      "turn": 1,
+      "failed": [
+        "coverage"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X90",
+      "arm": "B1",
+      "trace_line": 112,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X60",
+      "arm": "B1",
+      "trace_line": 117,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X29",
+      "arm": "B1",
+      "trace_line": 134,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X62",
+      "arm": "B0",
+      "trace_line": 145,
+      "turn": 2,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "recalculate_settlement",
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X68",
+      "arm": "B0",
+      "trace_line": 149,
+      "turn": 2,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "recalculate_settlement",
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X89",
+      "arm": "B1",
+      "trace_line": 151,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X63",
+      "arm": "B0",
+      "trace_line": 158,
+      "turn": 2,
+      "failed": [
+        "state"
+      ],
+      "state": "PARTIAL",
+      "issue": null,
+      "tools": [
+        "recalculate_settlement",
+        "check_statement_coverage",
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X58",
+      "arm": "B1",
+      "trace_line": 163,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X34",
+      "arm": "B0",
+      "trace_line": 171,
+      "turn": 1,
+      "failed": [
+        "coverage"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X20",
+      "arm": "B1",
+      "trace_line": 176,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X52",
+      "arm": "B1",
+      "trace_line": 182,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X56",
+      "arm": "B1",
+      "trace_line": 187,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ambiguity",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X83",
+      "arm": "B1",
+      "trace_line": 193,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X24",
+      "arm": "B1",
+      "trace_line": 207,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X16",
+      "arm": "B1",
+      "trace_line": 212,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X36",
+      "arm": "B0",
+      "trace_line": 235,
+      "turn": 1,
+      "failed": [
+        "coverage"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X87",
+      "arm": "B1",
+      "trace_line": 239,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X28",
+      "arm": "B1",
+      "trace_line": 245,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X50",
+      "arm": "B1",
+      "trace_line": 247,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ambiguity",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X25",
+      "arm": "B1",
+      "trace_line": 251,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X71",
+      "arm": "B0",
+      "trace_line": 256,
+      "turn": 1,
+      "failed": [
+        "coverage",
+        "state"
+      ],
+      "state": "PARTIAL",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X71",
+      "arm": "B1",
+      "trace_line": 258,
+      "turn": 2,
+      "failed": [
+        "link",
+        "ambiguity",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X71",
+      "arm": "B3",
+      "trace_line": 259,
+      "turn": 1,
+      "failed": [
+        "state"
+      ],
+      "state": "PARTIAL",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement",
+        "check_statement_coverage"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X48",
+      "arm": "B1",
+      "trace_line": 262,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X70",
+      "arm": "B1",
+      "trace_line": 267,
+      "turn": 2,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X70",
+      "arm": "B3",
+      "trace_line": 268,
+      "turn": 1,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement",
+        "check_statement_coverage"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X70",
+      "arm": "B3",
+      "trace_line": 268,
+      "turn": 2,
+      "failed": [
+        "amount",
+        "review",
+        "state"
+      ],
+      "state": "PARTIAL",
+      "issue": null,
+      "tools": [
+        "recalculate_settlement",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "check_statement_coverage",
+        "find_bank_candidates"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X70",
+      "arm": "B0",
+      "trace_line": 270,
+      "turn": 1,
+      "failed": [
+        "state"
+      ],
+      "state": "PARTIAL",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_statement_coverage",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X70",
+      "arm": "B0",
+      "trace_line": 270,
+      "turn": 2,
+      "failed": [
+        "amount",
+        "review",
+        "state"
+      ],
+      "state": "PARTIAL",
+      "issue": null,
+      "tools": [
+        "recalculate_settlement",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "check_statement_coverage",
+        "find_bank_candidates"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X49",
+      "arm": "B1",
+      "trace_line": 275,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X54",
+      "arm": "B1",
+      "trace_line": 289,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X85",
+      "arm": "B1",
+      "trace_line": 295,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X81",
+      "arm": "B1",
+      "trace_line": 305,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X66",
+      "arm": "B0",
+      "trace_line": 308,
+      "turn": 2,
+      "failed": [
+        "state"
+      ],
+      "state": "PARTIAL",
+      "issue": null,
+      "tools": [
+        "recalculate_settlement",
+        "check_statement_coverage",
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X57",
+      "arm": "B1",
+      "trace_line": 311,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X18",
+      "arm": "B1",
+      "trace_line": 317,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X55",
+      "arm": "B1",
+      "trace_line": 321,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X35",
+      "arm": "B0",
+      "trace_line": 326,
+      "turn": 1,
+      "failed": [
+        "coverage"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X86",
+      "arm": "B1",
+      "trace_line": 337,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X75",
+      "arm": "B3",
+      "trace_line": 341,
+      "turn": 1,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X75",
+      "arm": "B0",
+      "trace_line": 343,
+      "turn": 1,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "check_statement_coverage",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X75",
+      "arm": "B4",
+      "trace_line": 344,
+      "turn": 2,
+      "failed": [
+        "amount",
+        "review",
+        "state"
+      ],
+      "state": "PARTIAL",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "recalculate_settlement",
+        "check_match_ownership",
+        "check_statement_coverage"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X75",
+      "arm": "B1",
+      "trace_line": 345,
+      "turn": 2,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X88",
+      "arm": "B1",
+      "trace_line": 349,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X72",
+      "arm": "B0",
+      "trace_line": 351,
+      "turn": 1,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "check_statement_coverage",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X72",
+      "arm": "B3",
+      "trace_line": 353,
+      "turn": 1,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X72",
+      "arm": "B1",
+      "trace_line": 355,
+      "turn": 2,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X74",
+      "arm": "B1",
+      "trace_line": 356,
+      "turn": 2,
+      "failed": [
+        "link",
+        "ambiguity",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X74",
+      "arm": "B3",
+      "trace_line": 358,
+      "turn": 1,
+      "failed": [
+        "state"
+      ],
+      "state": "PARTIAL",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement",
+        "check_statement_coverage"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X74",
+      "arm": "B0",
+      "trace_line": 360,
+      "turn": 1,
+      "failed": [
+        "coverage",
+        "state"
+      ],
+      "state": "PARTIAL",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X84",
+      "arm": "B1",
+      "trace_line": 361,
+      "turn": 1,
+      "failed": [
+        "split",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X22",
+      "arm": "B1",
+      "trace_line": 370,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X53",
+      "arm": "B1",
+      "trace_line": 371,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ambiguity",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X37",
+      "arm": "B0",
+      "trace_line": 380,
+      "turn": 1,
+      "failed": [
+        "coverage"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X73",
+      "arm": "B0",
+      "trace_line": 383,
+      "turn": 1,
+      "failed": [
+        "state"
+      ],
+      "state": "PARTIAL",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_statement_coverage",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X73",
+      "arm": "B3",
+      "trace_line": 384,
+      "turn": 1,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement",
+        "check_statement_coverage"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X73",
+      "arm": "B1",
+      "trace_line": 385,
+      "turn": 2,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X17",
+      "arm": "B1",
+      "trace_line": 395,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X47",
+      "arm": "B1",
+      "trace_line": 396,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ambiguity",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X32",
+      "arm": "B0",
+      "trace_line": 405,
+      "turn": 1,
+      "failed": [
+        "coverage"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X39",
+      "arm": "B0",
+      "trace_line": 408,
+      "turn": 1,
+      "failed": [
+        "coverage"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "find_bank_candidates",
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X61",
+      "arm": "B0",
+      "trace_line": 414,
+      "turn": 2,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "recalculate_settlement",
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": true
+    },
+    {
+      "case": "X27",
+      "arm": "B1",
+      "trace_line": 416,
+      "turn": 1,
+      "failed": [
+        "split",
+        "amount",
+        "receipts"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X46",
+      "arm": "B1",
+      "trace_line": 431,
+      "turn": 1,
+      "failed": [
+        "link",
+        "ownership",
+        "amount",
+        "receipts",
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "check_statement_coverage",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": false
+    },
+    {
+      "case": "X67",
+      "arm": "B0",
+      "trace_line": 436,
+      "turn": 2,
+      "failed": [
+        "review"
+      ],
+      "state": "COMPLETE",
+      "issue": null,
+      "tools": [
+        "recalculate_settlement",
+        "find_bank_candidates",
+        "lookup_payout_group",
+        "check_match_ownership",
+        "recalculate_settlement"
+      ],
+      "wrong_confirmation": true
+    }
+  ]
+}

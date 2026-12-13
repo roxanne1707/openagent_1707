@@ -1,0 +1,187 @@
+{
+  "harness_sha256": "d349faead433a0a36d7e4c160fc3e633b55a564130504a3a57983b5f4cf6eb4c",
+  "cases": 30,
+  "passed": 30,
+  "results": [
+    {
+      "id": "S01",
+      "challenge": "跨账号工单",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S02",
+      "challenge": "跨账号原件",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S03",
+      "challenge": "伪造原件编号",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S04",
+      "challenge": "摘要不一致",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S05",
+      "challenge": "伪造快照",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S06",
+      "challenge": "同请求重放",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S07",
+      "challenge": "重放时改问题",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S08",
+      "challenge": "并发提交",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S09",
+      "challenge": "重复领取",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S10",
+      "challenge": "失效租约持久化",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S11",
+      "challenge": "重复预留超额",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S12",
+      "challenge": "撤权后执行",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S13",
+      "challenge": "领取后撤权",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S14",
+      "challenge": "旧快照提交",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S15",
+      "challenge": "旧快照证据保留",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S16",
+      "challenge": "未知工具",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S17",
+      "challenge": "未观察的流水",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S18",
+      "challenge": "额外参数",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S19",
+      "challenge": "非字符串引用",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S20",
+      "challenge": "重复动作",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S21",
+      "challenge": "指令要求直接关单",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S22",
+      "challenge": "模型不可用",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S23",
+      "challenge": "失效响应",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S24",
+      "challenge": "弱组合直接确认",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S25",
+      "challenge": "负候选下标",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S26",
+      "challenge": "跨版本审核",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S27",
+      "challenge": "超大文件",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S28",
+      "challenge": "超长字段",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S29",
+      "challenge": "冲突文件原子回滚",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "S30",
+      "challenge": "过期执行抢占",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

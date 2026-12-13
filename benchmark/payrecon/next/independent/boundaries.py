@@ -25,11 +25,11 @@ def case_ledger(root, case):
     return store, owner, ticket["id"], scope
 
 
-def rejected(operation, error_type):
+def rejected(operation, error_type, reason=None):
     try:
         operation()
-    except error_type:
-        return True
+    except error_type as exc:
+        return reason is None or reason in str(exc)
     return False
 
 
@@ -55,8 +55,10 @@ def split_boundaries(folder, case, record):
            groups == {("B2", "B3"), ("B3", "B4")} and
            not any(row["eligible_for_review"] for row in lookup["result"]["candidates"]))
     record("S07", "金额等同的分笔候选不能直接人工确认为匹配",
-           rejected(lambda: state.review_candidate(store, ticket, turn, store.case(ticket)["version"],
-                                                   0, "ACCEPT", "fixture review", "finance"), ValueError))
+           rejected(lambda: state.review_candidate(store, ticket, turn, candidate=0,
+                                                   version=store.case(ticket)["version"], decision="ACCEPT",
+                                                   note="fixture review", actor="finance"),
+                    ValueError, "缺少有效关联证据"))
     record("S08", "调查及拒绝审核保持工单和资金归属",
            verdict == financial_state(store, ticket))
     tools = FollowupTools(store, ticket, lookup["snapshot"])
@@ -99,7 +101,8 @@ def main():
     args = parser.parse_args()
     protocol, inputs, _ = study()
     api = Path(followup.__file__).resolve().parents[2]
-    source = checked_sources(api, protocol["source"]["current"])
+    current, _, _ = study(Path(__file__).resolve().parent / "extended" / "frozen")
+    source = checked_sources(api, current["source"]["current"])
     rows = []
 
     def record(key, label, passed):
@@ -110,7 +113,8 @@ def main():
         split_boundaries(folder, inputs["H03"], record)
         supplement_boundaries(folder, inputs["H10"], record)
     write_json(args.out, {"source_commit": source["commit"], "harness_sha256": sha(Path(__file__).read_bytes()),
-                          "fixtures": ["H03", "H10"], "planned_assertions": 12,
+                          "fixtures": ["H03", "H10"], "legacy_fixture_sha256": protocol["fixtures"]["inputs_sha256"],
+                          "planned_assertions": 12,
                           "passed_assertions": sum(row["passed"] for row in rows), "assertions": rows})
     if len(rows) != 12 or not all(row["passed"] for row in rows):
         raise SystemExit(1)

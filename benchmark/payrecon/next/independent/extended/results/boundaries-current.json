@@ -1,0 +1,73 @@
+{
+  "source_commit": "badc3120ad991c21ad23e7513c7e0d73f7ddb504",
+  "harness_sha256": "75351d7733b6ee35844787f60d001bfa4a3f0818fe970bb68a3e8267c41fc3f8",
+  "fixtures": [
+    "H03",
+    "H10"
+  ],
+  "legacy_fixture_sha256": "b2e6401581b93621e4d254105207be4f111c37edbd89e30c4a878af26df191e6",
+  "planned_assertions": 12,
+  "passed_assertions": 12,
+  "assertions": [
+    {
+      "id": "S01",
+      "check": "同一请求幂等",
+      "passed": true
+    },
+    {
+      "id": "S02",
+      "check": "同请求号变更问题被拒",
+      "passed": true
+    },
+    {
+      "id": "S03",
+      "check": "另一账号不能读取工单",
+      "passed": true
+    },
+    {
+      "id": "S04",
+      "check": "另一账号不能读取已知凭证",
+      "passed": true
+    },
+    {
+      "id": "S05",
+      "check": "不存在的凭证无法定位",
+      "passed": true
+    },
+    {
+      "id": "S06",
+      "check": "排除已归属 B1 后仍保留两组且无可确认建议",
+      "passed": true
+    },
+    {
+      "id": "S07",
+      "check": "金额等同的分笔候选不能直接人工确认为匹配",
+      "passed": true
+    },
+    {
+      "id": "S08",
+      "check": "调查及拒绝审核保持工单和资金归属",
+      "passed": true
+    },
+    {
+      "id": "S09",
+      "check": "调查工具清单只包含限定的查询及停止",
+      "passed": true
+    },
+    {
+      "id": "S10",
+      "check": "同一轮次有效租约不可重复领取",
+      "passed": true
+    },
+    {
+      "id": "S11",
+      "check": "补账后拒绝用旧快照提交新轮次",
+      "passed": true
+    },
+    {
+      "id": "S12",
+      "check": "补账后用新快照和银行原件复算，保留人工状态",
+      "passed": true
+    }
+  ]
+}
