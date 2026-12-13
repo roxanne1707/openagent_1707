@@ -83,6 +83,25 @@ CREATE TABLE IF NOT EXISTS memories(case_id TEXT PRIMARY KEY REFERENCES cases(id
 """
 
 
+# A pre-calendar binary can read a new ledger but must never complete a review
+# without recording ownership. SQLite resolves trigger functions on the *writing*
+# connection, including connections opened before the upgrade.
+_LEDGER_TABLES = (
+    "files", "file_coverage", "file_quality", "import_requests", "entries", "origins",
+    "runs", "snapshot", "edges", "cases", "audit", "investigation_claims", "reviews",
+    "case_report_history", "workday_requests", "case_rechecks", "case_recheck_schedule",
+    "case_conversations", "case_turns", "case_turn_steps", "case_turn_decisions",
+    "case_turn_dispatch", "case_turn_auth", "case_match_reviews", "case_match_claims",
+    "case_match_acceptances", "memories",
+)
+_GUARDS = {
+    f"pr_v2_{table}_{op}": f"""CREATE TRIGGER IF NOT EXISTS pr_v2_{table}_{op}
+        BEFORE {op} ON {table} WHEN payrecon_writer_v2() IS NOT 1
+        BEGIN SELECT RAISE(ABORT,'incompatible PayRecon ledger writer'); END;"""
+    for table in _LEDGER_TABLES for op in ("INSERT", "UPDATE", "DELETE")
+}
+
+
 class Store:
     @staticmethod
     def account_path(root,account):
@@ -93,13 +112,20 @@ class Store:
         path.mkdir(parents=True, exist_ok=True)
         self.path = self.account_path(path,account)
         with self.connect() as db:
-            db.executescript(SCHEMA)
+            installed = {row[0] for row in db.execute(
+                "SELECT name FROM sqlite_master WHERE type='trigger' AND name GLOB 'pr_v2_*'"
+            )}
+            if not installed.issuperset(_GUARDS):
+                db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA + "\n".join(_GUARDS.values()) + "\nCOMMIT;")
+            else:
+                db.executescript(SCHEMA)
 
     @contextmanager
     def connect(self):
         db = sqlite3.connect(self.path, timeout=15)
         db.row_factory = sqlite3.Row
         try:
+            db.create_function("payrecon_writer_v2", 0, lambda: 1, deterministic=True)
             db.execute("PRAGMA foreign_keys=ON")
             with db:
                 yield db

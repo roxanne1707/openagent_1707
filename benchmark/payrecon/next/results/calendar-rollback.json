@@ -1,0 +1,26 @@
+{
+  "verified_on_local_date": "2026-12-12",
+  "scope": "isolated synthetic SQLite ledger on Windows",
+  "legacy_application": "3d44c9bdf32449f37f4334758d64396b2071cad8",
+  "current_application": "7c08b08310e357088cd5a6f83edb71d719de1084",
+  "harness": "benchmark/payrecon/next/schema_smoke.py",
+  "schema_expansion": "PASS",
+  "old_reader": "PASS",
+  "case": "f5e2d89561f044fa99d36a3408dc0ce6",
+  "run": "505c83c568d541faa321780886fbb2fa",
+  "file_sha256": "08e7ed4d58e099a7b9053e8f182b2a82d292280aa944efee02e09db20ada7e7f",
+  "csv_row": 2,
+  "calendar_rollback": {
+    "legacy_reader_preserves_receipt": true,
+    "legacy_writer_compatible": false,
+    "legacy_claims_after_close": 0,
+    "current_claims_after_close": 2,
+    "legacy_waiting_after_close": 1,
+    "current_waiting_after_close": 0,
+    "restored_state_audit_claims_and_receipts": "PASS",
+    "restored_ledger": {"files": 8, "cases": 3, "runs": 5, "turns": 0},
+    "sqlite_restore_seconds": 0.0656,
+    "calendar_receipt_sha256": "5769cba1e8000d7d25515fcd273c2c3e5e912d68b06e26a2e6ad3ca70db21d24",
+    "calendar_receipt_csv_row": 2
+  }
+}
