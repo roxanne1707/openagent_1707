@@ -27,10 +27,10 @@ def sha(data):
     return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
-def study():
-    protocol = json.loads((HERE / "protocol.json").read_bytes())
-    inputs = (HERE / "inputs.json").read_bytes()
-    gold = (HERE / "gold.json").read_bytes()
+def study(folder=HERE):
+    protocol = json.loads((folder / "protocol.json").read_bytes())
+    inputs = (folder / "inputs.json").read_bytes()
+    gold = (folder / "gold.json").read_bytes()
     if (sha(inputs) != protocol["fixtures"]["inputs_sha256"] or sha(gold) != protocol["fixtures"]["gold_sha256"]):
         raise ValueError("Fixture or judgment data differs from the frozen protocol")
     cases = {case["id"]: case for case in json.loads(inputs)}
@@ -195,8 +195,10 @@ def main():
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--offline", action="store_true", help="Run only the deterministic B1 and B2 arms")
     parser.add_argument("--rescore", type=Path, help="Rebuild a summary from recorded traces without a model")
+    parser.add_argument("--extended", action="store_true", help="Use the frozen 90-case protocol")
     args = parser.parse_args()
-    protocol, cases, expected = study()
+    folder = HERE / "extended" / "frozen" if args.extended else HERE
+    protocol, cases, expected = study(folder)
     if not (args.offline or args.rescore) and not all((args.legacy, args.llama_server, args.weights)):
         parser.error("Live comparison requires the frozen legacy tree, llama-server and local GGUF file")
     out = args.out.resolve()
@@ -219,7 +221,7 @@ def main():
     config = {
         "started_utc": datetime.now(timezone.utc).isoformat(),
         "python": platform.python_version(), "system": platform.platform(), "logical_cpus": os.cpu_count(),
-        "protocol_sha256": sha((HERE / "protocol.json").read_bytes()),
+        "protocol_sha256": sha((folder / "protocol.json").read_bytes()),
         "sources": {name: checked_sources(api, protocol["source"][name]) for name, api in source.items()},
         "harness": {name: sha((HERE / name).read_bytes()) for name in ("run.py", "worker.py", "score.py")},
     }
