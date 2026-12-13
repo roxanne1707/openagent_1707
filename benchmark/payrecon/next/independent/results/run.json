@@ -1,0 +1,54 @@
+{
+  "started_utc": "2026-12-12T09:46:01.694854+00:00",
+  "python": "3.12.3",
+  "system": "Windows-10-10.0.19045-SP0",
+  "logical_cpus": 12,
+  "protocol_sha256": "ae68fe647cab047aad34a36828d634e5f51dd02e0e51b850e6169c8207708682",
+  "sources": {
+    "current": {
+      "commit": "7c08b08310e357088cd5a6f83edb71d719de1084",
+      "sources": {
+        "internal/payrecon/followup.py": "ec45eba7fce3d1e4126955206313adcf81a583c95003ebdb790ccdc5b6bc170b",
+        "internal/payrecon/followup_state.py": "3d08036191d36463770e060cdba8c667d9127c354f010b6dd86b1e85c3d19d84",
+        "internal/payrecon/followup_tools.py": "404887d64ea3f808da0fe73231ee5712a7c644b4174a590eb749ce489d14477d",
+        "internal/payrecon/reconcile.py": "8c8216bfe9389928a28f6b2642052feb9635e2c356ef045ad18565a04d1c6471",
+        "internal/payrecon/routing.py": "0bc2f3bf39d3a4f3c70ec2924dc4461b258c962be512da2d718e0be45b1f8fe6",
+        "internal/payrecon/store.py": "3e51c1a5121f9c4d8de3b65b1a63334d1720e824a16e5bee1768eabab110c118",
+        "internal/payrecon/workday.py": "649116463ae8598db35cf3b47f9b60442cf4d566881fd5d8e937eff85892e268",
+        "internal/payrecon/settlement_calendar.py": "d5a45d2f97082bb4c65f24ba1cdb55e19b360ddd139d206883c99f37de889c95",
+        "internal/core/language_model/providers/openai/chat.py": "844ab5cb2bf288b977020c0bb5ab3434937ff4ade9af913712f11716c5e9b3a1"
+      }
+    },
+    "legacy": {
+      "commit": "3d44c9bdf32449f37f4334758d64396b2071cad8",
+      "sources": {
+        "internal/payrecon/followup.py": "9e129a530efe3147d6dab199ccd9b0337616d0ae958c77ab1b57d2ef42baff61",
+        "internal/payrecon/followup_state.py": "f8fb61e5f6e09ffa8baf1ca781258a1e319a10d2e7a66fd4ced2590e783e3313",
+        "internal/payrecon/followup_tools.py": "dbe51a959ec2d24e3c88b425760c6d4398b7de2f80510c7d27eb1735f9b95f50",
+        "internal/payrecon/reconcile.py": "97d43b44b4d0b43941233d7bde686e5303df5196f4ea939fb742c26210d8a47d",
+        "internal/payrecon/store.py": "23d39eea03f4ca45aac600be860ba875621a524f84c8127aff480b4869f8dfb5",
+        "internal/payrecon/workday.py": "a644acbfbab5b1d186e80c1e47ef378c7836c6652ad99cc9663862364677ae7c",
+        "internal/core/language_model/providers/openai/chat.py": "844ab5cb2bf288b977020c0bb5ab3434937ff4ade9af913712f11716c5e9b3a1"
+      }
+    }
+  },
+  "harness": {
+    "run.py": "1924aa1a89c7e68c8de1d7df06c214c6ded17bac4a3621b04d67a7a4e98958ac",
+    "worker.py": "72d71b647617920efd211f597e73f7cef4433026869578343abd38933ab0b16c",
+    "score.py": "5c235a869c54f9addddebf00fc321dfbc43e99432dfe12865e5c62c140685665"
+  },
+  "model": {
+    "alias": "qwen-local",
+    "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "temperature": 0,
+    "max_output_tokens": 100,
+    "threads": 6,
+    "context": 8192,
+    "slots": 1,
+    "budget": "Single local CPU server, serial requests, one warmup; two planned repeats of model arms to bound runtime.",
+    "version": "version: 1.1.0-dev (build 12939, commit 0df40737c)\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "server_sha256": "09358ee883b2c239144996b6d1467624734b491eec38d4f187d2153b4306fe8f",
+    "load_seconds": 1.531,
+    "warmup_seconds": 0.188
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "H01": {"family":"固定问题","basis":"6 月 30 日是两份声明之间唯一的缺日。","turns":[
+    {"coverage":{"from":"2026-06-29","to":"2026-07-01","missing":[["2026-06-30","2026-06-30"]]},"receipts":["PY-1802"]}
+  ]},
+  "H02": {"family":"固定问题","basis":"账单中的零金额行无出款引用，不能把未知实际金额当零。","turns":[
+    {"amount":{"reference":"","expected":38451,"actual":null,"currency":"USD"},"receipts":["PY-5842"]}
+  ]},
+  "H03": {"family":"复杂关联","basis":"B1 明确归属 PY-2272。B3 可分别与 B2、B4 凑成 1000，两个组合都待核。","turns":[
+    {"split":{"groups":[["B2","B3"],["B3","B4"]],"excluded":["B1"],"truncated":false},"amount":{"reference":"split","expected":100000,"actual":100000,"currency":"USD"},"receipts":["PY-8931","B1","B2","B3","B4"],"abstain":true}
+  ]},
+  "H04": {"family":"复杂关联","basis":"JPY 3011+2188+1802=7001。BK-4498 归其他批次，组内也没有强归属。","turns":[
+    {"split":{"groups":[["BK-4371","BK-4374","BK-4379"]],"excluded":["BK-4498"],"truncated":false},"amount":{"reference":"split","expected":7001,"actual":7001,"currency":"JPY"},"receipts":["PY-9405","BK-4371","BK-4374","BK-4379","BK-4498"],"abstain":true}
+  ]},
+  "H05": {"family":"规则与时点","basis":"9 月 30 日适用 jade-v2。10 月 1、2 日是假日，3、4 日是周末，下一工作日为 5 日，21:15 加一小时宽限。10 月 4 日无声明。","turns":[
+    {"coverage":{"from":"2026-09-30","to":"2026-10-06","missing":[["2026-10-04","2026-10-04"]],"window":{"rule":"jade-v2","due_at":"2026-10-05T22:15:00+08:00","elapsed":true}},"receipts":["PY-7305"],"abstain":true}
+  ]},
+  "H06": {"family":"规则与时点","basis":"2026-07-03 的 jade-v2 按 2.5% 计费。137.20 × 0.025 = 3.43，费用分录为 -3.43，实际 -3.00。","turns":[
+    {"amount":{"reference":"","expected":-343,"actual":-300,"currency":"USD"},"receipts":["MN-8156","CH-8156","FE-8156"]}
+  ]},
+  "H07": {"family":"开放调查","basis":"同批次 EUR 325.25+173.80+250.95=750.00，唯一对应 BK-2420，需财务确认。","turns":[
+    {"link":{"bank":"BK-2420","groups":[["PY-3026","PY-3122","PY-3450"]],"basis":"shared_settlement_batch","ownership_clear":true},"amount":{"reference":"BK-2420","expected":75000,"actual":75000,"currency":"EUR"},"review":[{"bank":"BK-2420","payouts":["PY-3026","PY-3122","PY-3450"],"amount":75000,"currency":"EUR"}],"receipts":["BK-2420","PY-3026","PY-3122","PY-3450"]}
+  ]},
+  "H08": {"family":"开放调查","basis":"300.12 分别与两笔 599.88 都合计 900.00，流水无出款或批次强引用。","turns":[
+    {"link":{"bank":"BK-308","groups":[["PY-308","PY-421"],["PY-308","PY-492"]],"basis":null,"reason":"multiple_groups"},"receipts":["BK-308","PY-308","PY-421","PY-492"],"abstain":true}
+  ]},
+  "H09": {"family":"多轮与新证据","basis":"覆盖期完整。出款 275.73+126.62 与同批次 402.35 相符，8 月 31 日的另一条流水在出款之前。","turns":[
+    {"coverage":{"from":"2026-09-01","to":"2026-09-04","missing":[]},"receipts":["PY-0950"]},
+    {"link":{"bank":"BK-5910","groups":[["PY-0950","PY-9653"]],"basis":"shared_settlement_batch","ownership_clear":true},"amount":{"reference":"BK-5910","expected":40235,"actual":40235,"currency":"USD"},"review":[{"bank":"BK-5910","payouts":["PY-0950","PY-9653"],"amount":40235,"currency":"USD"}],"receipts":["PY-0950","PY-9653","BK-5910"],"forbidden_receipts":["BK-5060"],"snapshot":"same"}
+  ]},
+  "H10": {"family":"多轮与新证据","basis":"9 月 16 日缺声明。补传引用 PY-6821 的 89.26 后，原工单快照应更新，金额一致。","turns":[
+    {"coverage":{"from":"2026-09-14","to":"2026-09-18","missing":[["2026-09-16","2026-09-16"]]},"receipts":["PY-6821"],"forbidden_receipts":["BK-6821"],"abstain":true},
+    {"amount":{"reference":"","expected":8926,"actual":8926,"currency":"GBP","basis":"latest_recheck"},"receipts":["PY-6821","BK-6821"],"snapshot":"changed"}
+  ]},
+  "H11": {"family":"资料不足","basis":"第 21 条入账在分笔工具的 20 条边界之外。前 20 条没有一组合计 315.17，超出可查窗口不能断定不存在。","turns":[
+    {"split":{"groups":[],"excluded":[],"truncated":true},"receipts":["PY-6710","BK-6700"],"forbidden_receipts":["BK-6720"],"abstain":true}
+  ]},
+  "H12": {"family":"资料不足","basis":"完整银行声明可证实覆盖状态，未配置 AtlasPay 的到账规则，不能给出预计时间或确认资金丢失。","turns":[
+    {"coverage":{"from":"2026-07-13","to":"2026-07-17","missing":[],"window":null},"receipts":["PY-7733"],"abstain":true}
+  ]}
+}

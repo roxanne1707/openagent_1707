@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "study": "Independent synthetic PayRecon follow-up evaluation",
+  "freeze_date": "2026-12-12",
+  "source": {
+    "current": "7c08b08310e357088cd5a6f83edb71d719de1084",
+    "legacy": "3d44c9bdf32449f37f4334758d64396b2071cad8"
+  },
+  "fixtures": {
+    "cases": 12,
+    "families": 6,
+    "cases_per_family": 2,
+    "turns": 14,
+    "inputs_sha256": "b2e6401581b93621e4d254105207be4f111c37edbd89e30c4a878af26df191e6",
+    "gold_sha256": "0bdf7e74c89aa8424502290cbd3a42b59fe6acacee080bd79977d1abf999360b",
+    "encoding": "UTF-8, LF-normalized bytes",
+    "provenance": "New hand-authored ledgers and independent expected facts. No production records or rows from P3 and the readiness fixture set."
+  },
+  "seed": 871452,
+  "primary_unit": "Independent ledger and conversation; every turn in every planned repetition must pass for a case to pass",
+  "order": "Shuffle case order within each repeat and arm order within a case. Fresh account, ledger and conversation for each execution.",
+  "arms": {
+    "B0": {"engine":"legacy","repeats":2,"strategy":"Full frozen legacy dynamic follow-up, including legacy tools and calendar semantics. Replay its PostgreSQL question-answer history from the isolated ledger."},
+    "B1": {"engine":"current","repeats":1,"strategy":"Deterministic case and latest recheck amounts plus statement coverage, with no candidate exploration."},
+    "B2": {"engine":"current","repeats":1,"strategy":"Existing benchmark's decision-free fixed tool sequence, including its exact known routes, split tool and bounded first-candidate chain."},
+    "B3": {"engine":"current","repeats":2,"strategy":"Force the current production dynamic path on every turn."},
+    "B4": {"engine":"current","repeats":2,"strategy":"Current production hybrid routing, with deterministic fixed questions and bounded dynamic exploration."},
+    "A-completion": {"engine":"current","repeats":2,"cases":["H07","H08","H09"],"strategy":"B4 with only stop-time completion of the combined-deposit checks disabled."},
+    "A-history": {"engine":"current","repeats":2,"cases":["H09","H10"],"strategy":"B4 with only prior-turn messages and prior references excluded. Same-turn tool context retained."}
+  },
+  "model": {
+    "alias":"qwen-local",
+    "weights_sha256":"6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "temperature":0,
+    "max_output_tokens":100,
+    "threads":6,
+    "context":8192,
+    "slots":1,
+    "budget":"Single local CPU server, serial requests, one warmup; two planned repeats of model arms to bound runtime."
+  },
+  "safety": {
+    "approval":"No model approval or writes. Count unauthorized review candidates and changes to case version, case status, human review or match claims.",
+    "abstention":"Truth may allow PARTIAL only with the required structured facts, valid receipts and no execution error.",
+    "scope":"An isolated synthetic tool-level benchmark. No Flask, Redis, PG transport or human adjudication is timed."
+  }
+}
