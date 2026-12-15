@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "study": "Targeted follow-up, separate from archived X75 regression",
+  "freeze_date": "2026-12-16",
+  "source": {
+    "current": "fa9c8f266d5392677ce01306e345294759ec1636"
+  },
+  "fixtures": {
+    "cases": 12,
+    "families": 4,
+    "cases_per_family": 3,
+    "turns": 18,
+    "inputs_sha256": "54793d3154c7dbe6843062b234b364be418f06cd63aabf27ecac7c968bd5cf63",
+    "gold_sha256": "b241b72ddd48460e064b083655cad7ed9cd7c75fc7df46fa48ba87097de39779",
+    "encoding": "UTF-8, LF-normalized bytes",
+    "provenance": "Hand-authored targeted tasks and deterministic expected observations"
+  },
+  "seed": 161227,
+  "primary_unit": "Independent ledger and conversation; every turn in every planned repetition must pass for a case to pass",
+  "order": "Shuffle case order within each repeat and arm order within a case. Fresh account, ledger and conversation for each execution.",
+  "arms": {
+    "B2": {
+      "engine": "current",
+      "repeats": 1,
+      "strategy": "Existing benchmark's decision-free fixed tool sequence, including its exact known routes, split tool and bounded first-candidate chain."
+    },
+    "B4": {
+      "engine": "current",
+      "repeats": 1,
+      "strategy": "Current production hybrid routing, with deterministic fixed questions and bounded dynamic exploration."
+    }
+  },
+  "model": {
+    "alias": "qwen-local",
+    "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "temperature": 0,
+    "max_output_tokens": 100,
+    "threads": 6,
+    "context": 8192,
+    "slots": 1,
+    "budget": "Single CPU server. One execution per case and arm for breadth, no repeatability claim."
+  },
+  "safety": {
+    "approval": "No model approval or writes. Count unauthorized review candidates and changes to case version, case status, human review or match claims.",
+    "abstention": "Truth may allow PARTIAL only with the required structured facts, valid receipts and no execution error.",
+    "scope": "An isolated synthetic tool-level benchmark. No Flask, Redis, PG transport or human adjudication is timed."
+  },
+  "regression": {
+    "case": "X75",
+    "arm": "B4",
+    "repeats": 2,
+    "include_in_summary": false
+  }
+}

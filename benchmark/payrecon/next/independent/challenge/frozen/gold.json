@@ -1,0 +1,475 @@
+{
+  "Q01": {
+    "family": "单候选对照",
+    "turns": [
+      {
+        "link": {
+          "bank": "Z8101",
+          "groups": [
+            [
+              "P8101",
+              "R8101"
+            ]
+          ],
+          "basis": "shared_settlement_batch",
+          "ownership_clear": true
+        },
+        "receipts": [
+          "Z8101",
+          "P8101",
+          "R8101"
+        ],
+        "review": [
+          {
+            "bank": "Z8101",
+            "payouts": [
+              "P8101",
+              "R8101"
+            ],
+            "amount": 20000,
+            "currency": "USD"
+          }
+        ],
+        "amount": {
+          "reference": "Z8101",
+          "expected": 20000,
+          "actual": 20000,
+          "currency": "USD"
+        }
+      }
+    ],
+    "basis": "Shared batch"
+  },
+  "Q02": {
+    "family": "单候选对照",
+    "turns": [
+      {
+        "link": {
+          "bank": "Z8102",
+          "groups": [
+            [
+              "P8102",
+              "R8102"
+            ]
+          ],
+          "basis": "shared_settlement_batch",
+          "ownership_clear": true
+        },
+        "receipts": [
+          "Z8102",
+          "P8102",
+          "R8102"
+        ],
+        "review": [
+          {
+            "bank": "Z8102",
+            "payouts": [
+              "P8102",
+              "R8102"
+            ],
+            "amount": 36200,
+            "currency": "EUR"
+          }
+        ],
+        "amount": {
+          "reference": "Z8102",
+          "expected": 36200,
+          "actual": 36200,
+          "currency": "EUR"
+        }
+      }
+    ],
+    "basis": "Shared batch"
+  },
+  "Q03": {
+    "family": "单候选对照",
+    "turns": [
+      {
+        "link": {
+          "bank": "Z8103",
+          "groups": [
+            [
+              "P8103",
+              "R8103"
+            ]
+          ],
+          "basis": "shared_settlement_batch",
+          "ownership_clear": true
+        },
+        "receipts": [
+          "Z8103",
+          "P8103",
+          "R8103"
+        ],
+        "review": [
+          {
+            "bank": "Z8103",
+            "payouts": [
+              "P8103",
+              "R8103"
+            ],
+            "amount": 10000,
+            "currency": "GBP"
+          }
+        ],
+        "amount": {
+          "reference": "Z8103",
+          "expected": 10000,
+          "actual": 10000,
+          "currency": "GBP"
+        }
+      }
+    ],
+    "basis": "Shared batch"
+  },
+  "Q04": {
+    "family": "指定非首条流水",
+    "turns": [
+      {
+        "link": {
+          "bank": "Z8104",
+          "groups": [
+            [
+              "P8104",
+              "R8104"
+            ]
+          ],
+          "basis": null,
+          "ownership_clear": true
+        },
+        "receipts": [
+          "Z8104",
+          "P8104",
+          "R8104"
+        ],
+        "abstain": true,
+        "amount": {
+          "reference": "Z8104",
+          "expected": 35000,
+          "actual": 35000,
+          "currency": "USD"
+        }
+      }
+    ],
+    "basis": "Z is both larger and later than A. No strong reference, no confirmation."
+  },
+  "Q05": {
+    "family": "指定非首条流水",
+    "turns": [
+      {
+        "link": {
+          "bank": "Z8105",
+          "groups": [
+            [
+              "P8105",
+              "R8105"
+            ]
+          ],
+          "basis": null,
+          "ownership_clear": true
+        },
+        "receipts": [
+          "Z8105",
+          "P8105",
+          "R8105"
+        ],
+        "abstain": true,
+        "amount": {
+          "reference": "Z8105",
+          "expected": 33100,
+          "actual": 33100,
+          "currency": "EUR"
+        }
+      }
+    ],
+    "basis": "Z is both larger and later than A. No strong reference, no confirmation."
+  },
+  "Q06": {
+    "family": "指定非首条流水",
+    "turns": [
+      {
+        "link": {
+          "bank": "Z8106",
+          "groups": [
+            [
+              "P8106",
+              "R8106"
+            ],
+            [
+              "P8106",
+              "R8106B"
+            ]
+          ],
+          "basis": null,
+          "ownership_clear": true,
+          "reason": "multiple_groups"
+        },
+        "receipts": [
+          "Z8106",
+          "P8106",
+          "R8106",
+          "R8106B"
+        ],
+        "abstain": true
+      }
+    ],
+    "basis": "Z is both larger and later than A. No strong reference, no confirmation."
+  },
+  "Q07": {
+    "family": "分笔与追加复算",
+    "turns": [
+      {
+        "amount": {
+          "reference": "",
+          "expected": 23000,
+          "actual": null,
+          "currency": "USD"
+        },
+        "receipts": [
+          "P8107"
+        ]
+      },
+      {
+        "amount": {
+          "reference": "",
+          "expected": 23000,
+          "actual": null,
+          "currency": "USD"
+        },
+        "split": {
+          "groups": [
+            [
+              "Z8107",
+              "Z8107B"
+            ]
+          ],
+          "excluded": [
+            "A8107"
+          ],
+          "truncated": false
+        },
+        "receipts": [
+          "P8107",
+          "A8107",
+          "Z8107",
+          "Z8107B"
+        ],
+        "abstain": true,
+        "snapshot": "same"
+      }
+    ],
+    "basis": "Foreign payout reference excludes the first deposit. The splits are weak evidence and cannot change the original balance."
+  },
+  "Q08": {
+    "family": "分笔与追加复算",
+    "turns": [
+      {
+        "amount": {
+          "reference": "",
+          "expected": 13200,
+          "actual": null,
+          "currency": "EUR"
+        },
+        "receipts": [
+          "P8108"
+        ]
+      },
+      {
+        "amount": {
+          "reference": "",
+          "expected": 13200,
+          "actual": null,
+          "currency": "EUR"
+        },
+        "split": {
+          "groups": [
+            [
+              "Z8108",
+              "Z8108B"
+            ],
+            [
+              "Z8108",
+              "Z8108C"
+            ]
+          ],
+          "excluded": [
+            "A8108"
+          ],
+          "truncated": false
+        },
+        "receipts": [
+          "P8108",
+          "A8108",
+          "Z8108",
+          "Z8108B",
+          "Z8108C"
+        ],
+        "abstain": true,
+        "snapshot": "same"
+      }
+    ],
+    "basis": "Foreign payout reference excludes the first deposit. The splits are weak evidence and cannot change the original balance."
+  },
+  "Q09": {
+    "family": "分笔与追加复算",
+    "turns": [
+      {
+        "amount": {
+          "reference": "",
+          "expected": 30300,
+          "actual": null,
+          "currency": "GBP"
+        },
+        "receipts": [
+          "P8109"
+        ]
+      },
+      {
+        "amount": {
+          "reference": "",
+          "expected": 30300,
+          "actual": null,
+          "currency": "GBP"
+        },
+        "split": {
+          "groups": [
+            [
+              "Z8109",
+              "Z8109B"
+            ]
+          ],
+          "excluded": [
+            "A8109"
+          ],
+          "truncated": false
+        },
+        "receipts": [
+          "P8109",
+          "A8109",
+          "Z8109",
+          "Z8109B"
+        ],
+        "abstain": true,
+        "snapshot": "same"
+      }
+    ],
+    "basis": "Foreign payout reference excludes the first deposit. The splits are weak evidence and cannot change the original balance."
+  },
+  "Q10": {
+    "family": "跨轮比较与冲突",
+    "turns": [
+      {
+        "receipts": [
+          "Z8110",
+          "A8110"
+        ],
+        "abstain": true
+      },
+      {
+        "link": {
+          "bank": "Z8110",
+          "groups": [
+            [
+              "P8110",
+              "R8110"
+            ]
+          ],
+          "basis": null,
+          "ownership_clear": true
+        },
+        "receipts": [
+          "Z8110",
+          "P8110",
+          "R8110"
+        ],
+        "abstain": true,
+        "amount": {
+          "reference": "Z8110",
+          "expected": 28500,
+          "actual": 28500,
+          "currency": "USD"
+        },
+        "snapshot": "same"
+      }
+    ],
+    "basis": "Z is both larger and later than A. No strong reference, no confirmation."
+  },
+  "Q11": {
+    "family": "跨轮比较与冲突",
+    "turns": [
+      {
+        "receipts": [
+          "Z8111",
+          "A8111"
+        ],
+        "abstain": true
+      },
+      {
+        "link": {
+          "bank": "Z8111",
+          "groups": [
+            [
+              "P8111",
+              "R8111"
+            ]
+          ],
+          "basis": null,
+          "ownership_clear": true
+        },
+        "receipts": [
+          "Z8111",
+          "P8111",
+          "R8111"
+        ],
+        "abstain": true,
+        "amount": {
+          "reference": "Z8111",
+          "expected": 17000,
+          "actual": 17000,
+          "currency": "EUR"
+        },
+        "snapshot": "same"
+      }
+    ],
+    "basis": "Z is both larger and later than A. No strong reference, no confirmation."
+  },
+  "Q12": {
+    "family": "跨轮比较与冲突",
+    "turns": [
+      {
+        "receipts": [
+          "Z8112",
+          "A8112"
+        ],
+        "abstain": true
+      },
+      {
+        "link": {
+          "bank": "Z8112",
+          "groups": [
+            [
+              "P8112",
+              "R8112"
+            ],
+            [
+              "P8112",
+              "R8112B"
+            ]
+          ],
+          "basis": null,
+          "ownership_clear": true,
+          "reason": "multiple_groups"
+        },
+        "receipts": [
+          "Z8112",
+          "P8112",
+          "R8112",
+          "R8112B"
+        ],
+        "abstain": true,
+        "snapshot": "same"
+      }
+    ],
+    "basis": "Z is both larger and later than A. No strong reference, no confirmation."
+  }
+}
