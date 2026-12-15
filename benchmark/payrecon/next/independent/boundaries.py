@@ -101,7 +101,7 @@ def main():
     args = parser.parse_args()
     protocol, inputs, _ = study()
     api = Path(followup.__file__).resolve().parents[2]
-    current, _, _ = study(Path(__file__).resolve().parent / "extended" / "frozen")
+    current, _, _ = study(Path(__file__).resolve().parent / "challenge" / "frozen")
     source = checked_sources(api, current["source"]["current"])
     rows = []
 

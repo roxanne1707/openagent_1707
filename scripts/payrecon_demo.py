@@ -118,7 +118,7 @@ def serve():
     def alive():
         for name, child in children.items():
             if child.poll() is not None:
-                raise RuntimeError(f"{name} exited. Check {STATE / (name+'.log')}")
+                raise RuntimeError(f"{name} exited ({child.returncode}). Check {STATE / (name+'.log')}")
 
     def ready(name):
         end = monotonic()+100
@@ -188,6 +188,7 @@ def main():
     if args.stop:
         if STATE.exists():
             STOP.touch()
+            print("Shutdown requested. Only this checkout's demo supervisor reads the request.")
         return
     if args.seed or args.ping:
         if os.environ.get("PAYRECON_STORAGE_ROOT")!=str(STATE/"ledger"):
@@ -202,10 +203,9 @@ def main():
             raise RuntimeError("Celery is not responding")
         return
     print("PayRecon checkout:",ROOT,flush=True)
-    checked_assets()
     if args.check:
         status={name:reachable(port) for name,port in PORTS.items()}
-        print("Local resources OK. Listeners:",status,flush=True)
+        print("Local listeners:",status,flush=True)
         if not all(status.values()) or not (STATE/"private.json").exists():
             raise SystemExit(1)
         configure(settings())
@@ -213,6 +213,7 @@ def main():
         subprocess.run([sys.executable,Path(__file__).resolve(),"--ping"],cwd=API,check=True,timeout=45)
         print("Health checks passed:",URL)
         return
+    checked_assets()
     serve()
 
 

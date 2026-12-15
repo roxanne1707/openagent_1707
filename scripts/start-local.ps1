@@ -1,6 +1,11 @@
-# Start the existing native demo after logging in to Windows.
+# Default to the PayRecon app from this checkout. -OpenAgent keeps the legacy stack.
+param([switch]$OpenAgent)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+if (-not $OpenAgent) {
+    & (Join-Path $root 'payrecon.cmd')
+    exit $LASTEXITCODE
+}
 $api = Join-Path $root 'api'
 $native = Join-Path $api 'tmp/native'
 $python = Join-Path $api '.venv/Scripts/python.exe'

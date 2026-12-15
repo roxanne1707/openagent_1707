@@ -4,14 +4,16 @@
 
 PayRecon 基于 [OpenAgent](https://github.com/Haohao-end/openagent) 二次开发，面向电商财务的每日渠道对账。把商户、渠道和银行的合成账单导入工作台后，可以从差错工单追到原始凭证，发起多轮调查，并由财务人员复核关单。
 
-[操作与演示](docs/payrecon/README.md) · [设计与实现](docs/payrecon/README.md#架构与调用) · [Benchmark](docs/payrecon/ROUND2_PHASE3_BENCHMARK.md)
+[五分钟演示](docs/payrecon/README.md#五分钟演示) · [设计与实现](docs/payrecon/README.md#架构与调用) · [90 案独立评测](benchmark/payrecon/next/independent/extended/README.md) · [12 案定向挑战](benchmark/payrecon/next/independent/challenge/README.md)
 
 ## 二次开发
 
 - **三方对账与覆盖检查**。匹配交易、结算批次、出款和银行流水。按账单覆盖和渠道结算时点分流，让缺账单、等结算和需要调查的差错进入各自的处理流程。
 - **可执行的工单调查**。工单绑定 OpenAgent 会话。追问可以触发新的只读业务工具，查银行候选、验证凭证归属并把证据回写工单。
 - **资金复算与人工复核**。确定性代码按最小货币单位复算差额，保留 CSV 行号和核算过程。支持合并、分笔到账和候选冲突复核，由财务人员确认根因或保留待查。
-- **可复现的评测**。用同一异常表现、不同真实原因的合成留出集对比首轮系统、动态追问和固定查账。36 个工单产生 288 次运行。动态追问和固定顺序基线在本批样本均达到严格通过标准，详细口径和开销见报告。
+- **可复现的评测**。90 个合成工单中，固定流程通过 90 个，混合路由通过 89 个，比全动态少用 45.27% Token。另设 12 个定向挑战，混合路由通过 8 个，固定流程通过 3 个。两组样本分别报告，包含失败案例和成本。
+
+![合成示例中，两笔出款对应一笔银行入账，等待财务确认](docs/payrecon/demo-combined.png)
 
 ## 本机演示
 
@@ -20,7 +22,9 @@ git clone --branch feat/payrecon --single-branch https://github.com/roxanne1707/
 cd openagent_1707
 ```
 
-按[本机部署说明](docs/openagent-pro/DEPLOYMENT.md)和[工作台运行说明](docs/payrecon/README.md#本机运行)准备环境。启动后在 `/payrecon` 点击「导入合成示例」，或用「试用分笔到账调查」验证等额候选无法唯一匹配时的保留处理。
+Windows 已备齐[运行依赖](docs/payrecon/README.md#本机运行)后，双击仓库根目录的 `payrecon.cmd`。脚本使用当前目录的前后端和独立演示账本。看到 Ready 后，用本机生成的 `api/tmp/payrecon-demo/demo.json` 中的账号密码[登录](http://127.0.0.1:3000/home?login=1)，打开[支付工作台](http://127.0.0.1:3000/payrecon)。不要公开账号文件。选择「演示数据 → 试用合并到账调查」，打开 USD 400 工单开始追问。
+
+运行 `payrecon.cmd --check` 检查服务，运行 `payrecon.cmd --stop` 请求停止。此入口仅供回环环境和合成数据演示。首次部署、可选向量索引与生产限制见[部署说明](docs/payrecon/readiness-operations.md)。
 
 早期实验文档中的提交号来自本地开发记录，公开分支包含当前源码、测试和已归档的评测轨迹。
 

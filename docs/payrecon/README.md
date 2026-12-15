@@ -8,11 +8,42 @@
 
 ## 本机运行
 
-在项目根目录运行已有的 Windows 启动脚本。该脚本依赖已配置的本地 OpenAgent 环境，首次配置参见 [OpenAgent 部署记录](../openagent-pro/DEPLOYMENT.md)。账户、数据库、模型和向量服务在本机运行。登录现有演示账户后访问 [支付工作台](http://127.0.0.1:3000/payrecon)。支付数据存入 api/storage/payrecon，每个账户独立 SQLite 文件，需按业务数据管理备份及文件访问权限。
+Windows 演示请在含有 `payrecon.cmd` 的当前分支根目录启动。脚本只读取这份检出的前后端。原开发环境和资源准备见 [OpenAgent 部署记录](../openagent-pro/DEPLOYMENT.md)。仓库不内置模型、数据库程序或密码。
+
+| 依赖 | 启动前检查 |
+|---|---|
+| Python 3.12 和 API 依赖 | `api/.venv/Scripts/python.exe` 或环境变量 `PAYRECON_PYTHON` 指定已安装 API 依赖的解释器 |
+| 前端 | Node 24、已在 `ui` 执行 `npm ci`，需要本地 Vite |
+| 本机服务 | PATH 可找到 `redis-server.exe`。在 `api/tmp/native` 或 `PAYRECON_ASSETS` 指定的资源目录备好 `postgres/bin`、`llama/llama-server.exe`、`qwen.gguf`、`dense` |
+| 词表 | `TIKTOKEN_CACHE_DIR` 或 `api/tmp/payrecon-readiness/tokenizers` 下有缓存的 cl100k_base，文件名 `9b5ad71b2ce5302211f9c61530b329a4922fc6a4` |
+
+本机如存在相邻的 `openagent-main`，脚本可复用其中的虚拟环境与 native 二进制资源。原工作目录、配置、账号和账本均保留。无需启动 Docker 即可演示对账和本地 Qwen 追问。此模式使用结构化规则回退，不启动 Weaviate 或自动扫描，工作日复查由按钮触发。
+
+1. 双击 `payrecon.cmd` 或执行 `.\scripts\start-local.ps1`。请保留启动窗口，待控制台显示 Ready。脚本在 127.0.0.1 上使用 UI 3000、API 5001、PostgreSQL 15442、Redis 16383 和模型 18091，并启动 Celery Worker。端口冲突时会拒绝混用服务。
+2. 从本地 `api/tmp/payrecon-demo/demo.json` 读取随机生成的账号密码，打开[密码登录页](http://127.0.0.1:3000/home?login=1)，选择侧栏「PayRecon 调查台」。工作台、演示用 PostgreSQL、SQLite、日志和私密配置均使用专用环境。不要分享或提交整个 `api/tmp`。仅在可信个人设备上使用合成数据。
+3. 另开终端运行 `.\payrecon.cmd --check` 验证监听端口、API 健康、模型、页面和 Celery 响应。若失败，查看 `api/tmp/payrecon-demo/*.log`。用 Ctrl+C 或 `.\payrecon.cmd --stop` 停止该演示，待端口释放后再启动，避免直接关闭启动窗口。
+
+## 五分钟演示
+
+**第 1 分钟，说明工单从哪里来。** 打开[资金对账工作台](http://127.0.0.1:3000/payrecon)，选择「演示数据 → 试用合并到账调查」。商户看到的是两笔出款，银行只有一笔贷记。打开编号 PR-P2-PAYOUT-A 的 USD 400 工单。
+
+**第 2 分钟，核查资金关系。** 在 AI 智能协查输入「这笔款会不会跟另一笔出款一起入账？找出组合，再查这张银行凭证的资金归属。」展开调查过程，核对 PR-P2-BANK-7K3、两笔出款 400 和 600、入账 1,000、差额 0。看实际调用次数和原件。候选保留待人工确认，模型不会写账。
+
+**第 3 分钟，演示不确定性。** 回到工作台，试用分笔到账调查。打开 PR-SPLIT-OWNERSHIP，输入「是否存在分笔到账？」核对已占用的 USED 流水被排除。另看 PR-SPLIT-AMBIGUOUS 的两组等额候选。即使金额相符，缺少唯一归属仍需人工复核。
+
+**第 4 分钟，演示补账和关单。** 选择「试用工作日到账复查 → 执行到期复查」。打开待补资料的 PR-CAL-PAYOUT，点击「补传账单 → 预览补充示例账单」，核对 11 月 10 日的 PR-CAL-BANK，再点「上传并复查原工单」。追问「复算工单金额」，核对原件第 2 行和 USD 400。写入人工复核记录，再点击「确认匹配并关单」。预览不会自动导入或关单。重复导入同批数据会保留历史状态，若已结案请从已处理队列查看，或使用尚未演示的独立账号。示例文件只在当前页面载入对应批次后提供。
+
+**第 5 分钟，展示技术取舍。** 打开[评测记录](http://127.0.0.1:3000/payrecon/benchmark)，对比[90 案](../../benchmark/payrecon/next/independent/extended/README.md)和[定向挑战](../../benchmark/payrecon/next/independent/challenge/README.md)。固定题优先走确定性工具。指定非首条流水和追加复算可受益于动态调查，但当前跨轮比较仍会选错复算目标。X75 复测计入回归，不追改历史通过率。
+
+![独立评测与定向挑战分开展示](demo-results.png)
+
+## 原 OpenAgent 环境与可选索引
+
+以下为原有已配置环境的独立启动方式。先停掉上面的演示服务。旧环境需要自己的 `api/.env`、本机数据库和模型，支付账本默认在 `api/storage/payrecon`，与新演示账号不互通。
 
 ~~~powershell
 docker compose -f docker/docker-compose.yaml up -d --pull never llmops-weaviate
-.\scripts\start-local.ps1
+.\scripts\start-local.ps1 -OpenAgent
 Push-Location api
 .\.venv\Scripts\python.exe -c "from app.http.app import app; from internal.extension.weaviate_extension import weaviate; from internal.payrecon.knowledge import index; ctx=app.app_context(); ctx.push(); index(weaviate.client)"
 Pop-Location

@@ -1,5 +1,7 @@
 # PayRecon 财务工作流深化与验收
 
+最新演示从[本机启动与五分钟演示](../../../docs/payrecon/README.md#本机运行)进入。当前分支新增[定向挑战与 X75 复测](independent/challenge/README.md)。历史测试结果保留各自版本，复跑冻结模型前需使用对应版本的 API 源码。
+
 实施基线为 PayRecon `3d44c9bdf32449f37f4334758d64396b2071cad8`，对应上游快照 `c714c9d5ac6235f7e3e32784ea3e9883b715d1e0`。实现提交为 `e33725ee374095593a6a13d7824a645a29df4580`。本次采用方案的 P0 路径和 A02 结算日历纵切片，在独立工作树中使用合成账单和回环服务验收。[环境与版本清单](results/provenance.json) · [部署与恢复手册](../../../docs/payrecon/readiness-operations.md)
 
 ## 财务流程
@@ -138,7 +140,7 @@ GitHub 上 `7c08b08` 触发的 `payment-regression` 和 `finance-workbench` 两�
 | G0 基线可追溯 | `PASS` | 锁定实现提交、依赖、模型、输入、金标、规则和提示词源码。 |
 | G1 数据与安全 | `PASS` | 已运行的合成安全用例覆盖账单质量、金额精度、凭证权限、两套演示日历、到期复查、事务归属和人工结案。多人商户、复杂银行账户及真实多渠道合同超出本纵切片。 |
 | G2 旧功能兼容 | `PASS` | 本轮 73 项专项、既有前端类型及构建、Linux 普通后端 2,780 项、实际核心链路与旧副本读取通过。Windows 环境差异和 20 个未跑的外部集成项单列。 |
-| G3 AI 质量 | `IN_PROGRESS` | 新增 12 案独立合成评测，B0–B4 和两项消融共 106 次实跑。B4 与固定流程均通过 12 案。12 条边界断言通过。[扩展 90 案](independent/extended/README.md)全部 450 次执行已逐条复核，安全检查 30/30。B4 通过 89/90，B2 通过 90/90，X75 组合金额复算遗漏待改进。[首轮独立评测](independent/README.md) |
+| G3 AI 质量 | `IN_PROGRESS` | [首轮独立评测](independent/README.md) 106 次、[扩展 90 案](independent/extended/README.md) 450 次已逐条复核。扩展集 B4 为 89/90，B2 为 90/90，安全检查 30/30。X75 经修复单独复测 2/2。[定向挑战](independent/challenge/README.md) B4 通过 8/12，B2 为 3/12。两组均未通过跨轮比较 3 案。 |
 | G4 性能与稳定 | `PASS` | 实测规则路由成本、持久化负载、Redis/Worker/PG 故障、告警及去重。数据规模和持续时间仍不足以签生产 SLO。 |
 | G5 部署 | `BLOCKED` | Linux/TLS 隔离栈、GitHub CI 和两库恢复有运行记录。已验证旧版拒写和兼容版接管。未升级文件不受保护，正式生产身份、证书、切换和回退路径还需验证。 |
 | G6 业务验收 | `PASS` | 实际登录/API 完成等待、缺账、补传、查证、人工结案、权限反例。真实商户试点未运行。 |

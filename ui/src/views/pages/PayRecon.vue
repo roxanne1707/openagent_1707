@@ -20,7 +20,12 @@ const fileInput = ref<HTMLInputElement>()
 const preview = ref<{columns:string[], samples:string[][], fields:string[]}>()
 const mapping = ref<Record<string,string>>({})
 const supplementFor = ref('')
-const sampleStatement = ref('')
+const sampleStatement = ref<{ run:string; reference:string; name:string; csv:string }>()
+const availableSample = computed(() => {
+  const sample = sampleStatement.value
+  return sample && active.value?.run===sample.run && active.value.detail.reference===sample.reference
+    && source.value==='bank' && supplementFor.value===active.value.id ? sample : undefined
+})
 const workday = ref<Row | null>(null)
 const note = ref('')
 const localDate = new Date().toLocaleDateString('sv-SE')
@@ -254,8 +259,12 @@ async function demo(workflow:"1"|"2"|"3"|"4"="1") {
     selectedFiles.value=config.files
     scope.value=config.workday
     declared.value={...config.workday}
-    sampleStatement.value=config.supplement
     const result=await submitRun()
+    sampleStatement.value=config.supplement && (workflow==='1' || workflow==='4') ? {
+      run:result.run, csv:config.supplement,
+      reference:workflow==='4'?'PR-CAL-PAYOUT':'PR-WD-LATE',
+      name:workflow==='4'?'calendar-bank-1110.csv':'workday-bank-0608.csv',
+    } : undefined
     current.value=result.run
     page.value=0
     active.value=undefined
@@ -310,11 +319,20 @@ function beginSupplement() {
   resetFile()
   tab.value='bills'
 }
+function useSample() {
+  const sample=availableSample.value
+  if (!sample) return
+  resetFile()
+  file.value=new File([sample.csv],sample.name,{type:'text/csv'})
+  return inspect()
+}
 function getSample() {
-  const url=URL.createObjectURL(new Blob([sampleStatement.value],{type:'text/csv'}))
+  const sample=availableSample.value
+  if (!sample) return
+  const url=URL.createObjectURL(new Blob([sample.csv],{type:'text/csv'}))
   const link=document.createElement('a')
   link.href=url
-  link.download='workday-bank-0608.csv'
+  link.download=sample.name
   link.click()
   setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
@@ -550,8 +568,10 @@ onUnmounted(()=>clearInterval(timer))
           </div>
           <div v-if="supplementFor" class="pr-import-context">
             <p class="pr-muted">工单 {{ active?.detail.reference }} · 导入后自动复查此工单。</p>
-            <a-button v-if="sampleStatement && active?.detail.reference==='PR-WD-LATE'" type="outline" size="small"
-              @click="getSample">下载缺少的示例账单</a-button>
+            <div v-if="availableSample" class="pr-actions">
+              <a-button type="outline" size="small" :disabled="busy" @click="useSample">预览补充示例账单</a-button>
+              <a-button type="text" size="small" @click="getSample">下载缺少的示例账单</a-button>
+            </div>
           </div>
           <ol class="pr-import-steps">
             <li class="pr-import-step">
@@ -730,7 +750,7 @@ onUnmounted(()=>clearInterval(timer))
           </div>
         </aside>
 
-        <article v-if="active" id="investigation-detail" class="pr-case-detail">
+        <article v-if="active" id="investigation-detail" class="pr-case-detail" :inert="busy" :aria-busy="busy">
           <section class="pr-panel pr-section">
             <div class="pr-between pr-case-title">
               <div>
