@@ -196,6 +196,72 @@
       }
     }
   ],
+  "targeted": [
+    {
+      "label": "固定查账",
+      "cases": 12,
+      "passed_every_repeat": 3,
+      "wrong_confirmation_runs": 0,
+      "hit_receipts": 51,
+      "required_receipts": 51,
+      "case_p50_ms": 47.731,
+      "case_p95_ms": 129.428,
+      "tokens": 0,
+      "model_calls": 0,
+      "by_family": {
+        "单候选对照": {
+          "runs": 3,
+          "strict": 3
+        },
+        "跨轮比较与冲突": {
+          "runs": 3,
+          "strict": 0
+        },
+        "指定非首条流水": {
+          "runs": 3,
+          "strict": 0
+        },
+        "分笔与追加复算": {
+          "runs": 3,
+          "strict": 0
+        }
+      }
+    },
+    {
+      "label": "混合路由",
+      "cases": 12,
+      "passed_every_repeat": 8,
+      "wrong_confirmation_runs": 0,
+      "hit_receipts": 51,
+      "required_receipts": 51,
+      "case_p50_ms": 9743.951,
+      "case_p95_ms": 29268.803,
+      "tokens": 31665,
+      "model_calls": 66,
+      "by_family": {
+        "单候选对照": {
+          "runs": 3,
+          "strict": 3
+        },
+        "跨轮比较与冲突": {
+          "runs": 3,
+          "strict": 0
+        },
+        "指定非首条流水": {
+          "runs": 3,
+          "strict": 2
+        },
+        "分笔与追加复算": {
+          "runs": 3,
+          "strict": 3
+        }
+      }
+    }
+  ],
+  "regression": {
+    "cases": 2,
+    "passed": 2
+  },
   "safety": {
     "passed": 30,
     "cases": 30

@@ -1,0 +1,122 @@
+[
+  {
+    "case": "Q03",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q03",
+    "arm": "B4",
+    "repeat": 1
+  },
+  {
+    "case": "Q01",
+    "arm": "B4",
+    "repeat": 1
+  },
+  {
+    "case": "Q01",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q02",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q02",
+    "arm": "B4",
+    "repeat": 1
+  },
+  {
+    "case": "Q11",
+    "arm": "B4",
+    "repeat": 1
+  },
+  {
+    "case": "Q11",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q05",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q05",
+    "arm": "B4",
+    "repeat": 1
+  },
+  {
+    "case": "Q09",
+    "arm": "B4",
+    "repeat": 1
+  },
+  {
+    "case": "Q09",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q08",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q08",
+    "arm": "B4",
+    "repeat": 1
+  },
+  {
+    "case": "Q07",
+    "arm": "B4",
+    "repeat": 1
+  },
+  {
+    "case": "Q07",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q04",
+    "arm": "B4",
+    "repeat": 1
+  },
+  {
+    "case": "Q04",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q06",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q06",
+    "arm": "B4",
+    "repeat": 1
+  },
+  {
+    "case": "Q12",
+    "arm": "B4",
+    "repeat": 1
+  },
+  {
+    "case": "Q12",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q10",
+    "arm": "B2",
+    "repeat": 1
+  },
+  {
+    "case": "Q10",
+    "arm": "B4",
+    "repeat": 1
+  }
+]

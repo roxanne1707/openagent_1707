@@ -7,6 +7,8 @@ const families = Object.keys(arms[0].by_family) as Array<keyof (typeof arms)[num
 const hybrid = arms.find(a => a.id === 'B4')!
 const dynamic = arms.find(a => a.id === 'B3')!
 const tokenReduction = ((1 - hybrid.tokens / dynamic.tokens) * 100).toFixed(2)
+const challenge = independent.targeted
+const scenarios = Object.keys(challenge[0].by_family) as Array<keyof (typeof challenge)[number]['by_family']>
 
 type Arm = {
   id:string; label:string; n:number; joint:number; evidence:number; wrong_conclusion:number
@@ -73,6 +75,23 @@ const seconds = (ms:number) => (ms / 1000).toFixed(3)
         <p>无效确认建议包括问题范围外的可审核候选。各组均未改写资金归属。耗时按工单累计，不含导入、消息排队和人工处理。安全检查单独计数。</p>
       </details>
     </section>
+    <details class="results-panel">
+      <summary>定向挑战 · {{ challenge[0].cases }} 个新工单与 X75 复测</summary>
+      <p>修复后，X75 的合并金额复算通过 {{ fraction(independent.regression.passed, independent.regression.cases) }} 次。以下挑战单独计分，侧重固定流程不擅长的任务。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="定向挑战结果">
+        <table>
+          <thead><tr><th scope="col">调查方法</th><th v-for="name in scenarios" :key="name" scope="col">{{ name }}</th>
+            <th scope="col">总通过</th><th scope="col">P50 秒</th><th scope="col">总 Token</th></tr></thead>
+          <tbody><tr v-for="arm in challenge" :key="arm.label">
+            <th scope="row">{{ arm.label }}</th>
+            <td v-for="name in scenarios" :key="name">{{ fraction(arm.by_family[name].strict,arm.by_family[name].runs) }}</td>
+            <td>{{ fraction(arm.passed_every_repeat,arm.cases) }}</td><td>{{ seconds(arm.case_p50_ms) }}</td>
+            <td>{{ arm.tokens.toLocaleString('en-US') }}</td>
+          </tr></tbody>
+        </table>
+      </div>
+      <p>混合路由能处理部分指定流水和追加复算问题。两种方法都未通过三道跨轮比较题，仍需人工核查。</p>
+    </details>
     <details v-if="holdout" class="results-panel">
       <summary>历史评测 · {{ holdout.heldout_cases }} 个合成工单</summary>
       <h2 id="holdout-title">银行未见单笔入账 · 留出集调查</h2>

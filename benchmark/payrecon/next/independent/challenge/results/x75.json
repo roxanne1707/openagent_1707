@@ -1,0 +1,1006 @@
+[
+  {
+    "status": "RUN",
+    "turns": [
+      {
+        "id": "f8218de7638b46478eceb7de2bce6ff8",
+        "question": "这次调查查了哪几天的银行账单？",
+        "state": "COMPLETE",
+        "attempts": 1,
+        "snapshot": "ce398177fe504260baf0ebfad184dfe0",
+        "issue": null,
+        "created_at": "2026-12-15T17:12:13.657440+00:00",
+        "result": {
+          "answer": "已查银行账期 2027-08-11 至 2027-08-17。该范围已由快照声明覆盖。按渠道规则 cedar-v1，已到预计入账时点 2027-08-13T03:00:00+00:00。",
+          "candidates": [],
+          "incomplete": false,
+          "tool_count": 1,
+          "issue": null,
+          "usage": {
+            "input": 0,
+            "output": 0,
+            "total": 0
+          },
+          "seconds": 0.01,
+          "history_messages": 0,
+          "model": null,
+          "route": "fixed",
+          "model_calls": 0,
+          "toolset": "payrecon-tools-v2"
+        },
+        "steps": [
+          {
+            "tool": "check_statement_coverage",
+            "title": "核对银行账单覆盖",
+            "bank_reference": "",
+            "evidence": [
+              {
+                "record": "P97090740",
+                "kind": "payout",
+                "currency": "BHD",
+                "minor": 2748,
+                "time": "2027-08-11T03:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "512804f8f0d5df04eff2cce48074368f1ff6e286566bcbf3433f123927cbe102",
+                "row": 2,
+                "source_system": "channel",
+                "evidence_type": "original_record",
+                "id": "T:f8218de7638b46478eceb7de2bce6ff8:1:1:E1",
+                "amount_text": "BHD 2.748"
+              }
+            ],
+            "facts": {
+              "scope": {
+                "source": "bank",
+                "channel": "CedarPay",
+                "currency": "BHD",
+                "from": "2027-08-11",
+                "to": "2027-08-17"
+              },
+              "covered": [
+                {
+                  "source": "bank",
+                  "channel": "CedarPay",
+                  "currency": "BHD",
+                  "from": "2027-08-11",
+                  "to": "2027-08-17"
+                }
+              ],
+              "missing": [],
+              "file_bound": true,
+              "observed_at": "2027-08-17T15:00:00+00:00",
+              "bank_window": {
+                "due_at": "2027-08-13T03:00:00+00:00",
+                "rule": "cedar-v1",
+                "elapsed": true
+              }
+            }
+          }
+        ],
+        "reviews": {},
+        "can_retry": false,
+        "ms": 26.471,
+        "model_requests": [],
+        "source_checks": [
+          {
+            "record": "P97090740",
+            "id": "T:f8218de7638b46478eceb7de2bce6ff8:1:1:E1",
+            "verified": true
+          }
+        ],
+        "financial_state_preserved": true
+      },
+      {
+        "id": "da1e75e6de034f91b41c8ddeec7fbe63",
+        "question": "沿用前一轮账期，同一天的出款可能集中结算。请查对应入账及组合，核对金额与归属。",
+        "state": "COMPLETE",
+        "attempts": 1,
+        "snapshot": "ce398177fe504260baf0ebfad184dfe0",
+        "issue": null,
+        "created_at": "2026-12-15T17:12:13.703978+00:00",
+        "result": {
+          "answer": "已查银行账期 2027-08-11 至 2027-08-17。该范围已由快照声明覆盖。按渠道规则 cedar-v1，已到预计入账时点 2027-08-13T03:00:00+00:00。\n找到 1 条银行入账候选。\n候选 D97090740。出款合计 BHD 18.006，银行入账 BHD 18.006，差额 BHD 0.000。 金额和出款关联一致，等待人工确认。",
+          "candidates": [
+            {
+              "bank_reference": "D97090740",
+              "payout_ids": [
+                "P97090740",
+                "P970907401",
+                "P970907402"
+              ],
+              "expected": 18006,
+              "actual": 18006,
+              "difference": 0,
+              "currency": "BHD",
+              "link_basis": "shared_settlement_batch",
+              "ownership_conflict": false,
+              "truncated": false,
+              "eligible_for_review": true,
+              "display": {
+                "expected": "BHD 18.006",
+                "actual": "BHD 18.006",
+                "difference": "BHD 0.000"
+              }
+            }
+          ],
+          "incomplete": false,
+          "tool_count": 5,
+          "issue": null,
+          "usage": {
+            "input": 958,
+            "output": 30,
+            "total": 988
+          },
+          "seconds": 6.377,
+          "history_messages": 2,
+          "model": "qwen-local",
+          "route": "dynamic",
+          "model_calls": 2,
+          "toolset": "payrecon-tools-v2"
+        },
+        "steps": [
+          {
+            "tool": "check_statement_coverage",
+            "title": "核对银行账单覆盖",
+            "bank_reference": "",
+            "evidence": [
+              {
+                "record": "P97090740",
+                "kind": "payout",
+                "currency": "BHD",
+                "minor": 2748,
+                "time": "2027-08-11T03:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "512804f8f0d5df04eff2cce48074368f1ff6e286566bcbf3433f123927cbe102",
+                "row": 2,
+                "source_system": "channel",
+                "evidence_type": "original_record",
+                "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:1:E1",
+                "amount_text": "BHD 2.748"
+              }
+            ],
+            "facts": {
+              "scope": {
+                "source": "bank",
+                "channel": "CedarPay",
+                "currency": "BHD",
+                "from": "2027-08-11",
+                "to": "2027-08-17"
+              },
+              "covered": [
+                {
+                  "source": "bank",
+                  "channel": "CedarPay",
+                  "currency": "BHD",
+                  "from": "2027-08-11",
+                  "to": "2027-08-17"
+                }
+              ],
+              "missing": [],
+              "file_bound": true,
+              "observed_at": "2027-08-17T15:00:00+00:00",
+              "bank_window": {
+                "due_at": "2027-08-13T03:00:00+00:00",
+                "rule": "cedar-v1",
+                "elapsed": true
+              }
+            }
+          },
+          {
+            "tool": "find_bank_candidates",
+            "title": "查找银行入账候选",
+            "bank_reference": "",
+            "evidence": [
+              {
+                "record": "D97090740",
+                "kind": "deposit",
+                "currency": "BHD",
+                "minor": 18006,
+                "time": "2027-08-13T10:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "8c6b43cfa1dc368550b049dbd9eb0dad5b73f45466f361a1142cf818c7c7f305",
+                "row": 2,
+                "source_system": "bank",
+                "evidence_type": "original_record",
+                "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:2:E1",
+                "amount_text": "BHD 18.006"
+              }
+            ],
+            "facts": {
+              "candidates": [
+                {
+                  "bank_reference": "D97090740",
+                  "minor": 18006,
+                  "currency": "BHD",
+                  "date": "2027-08-13",
+                  "batch": "SET97090740"
+                }
+              ],
+              "truncated": false,
+              "from": "2027-08-11T03:00:00+00:00",
+              "to": "2027-08-17T15:00:00+00:00"
+            }
+          },
+          {
+            "tool": "lookup_payout_group",
+            "title": "查询相关出款",
+            "bank_reference": "D97090740",
+            "evidence": [
+              {
+                "record": "D97090740",
+                "kind": "deposit",
+                "currency": "BHD",
+                "minor": 18006,
+                "time": "2027-08-13T10:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "8c6b43cfa1dc368550b049dbd9eb0dad5b73f45466f361a1142cf818c7c7f305",
+                "row": 2,
+                "source_system": "bank",
+                "evidence_type": "original_record",
+                "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:3:E1",
+                "amount_text": "BHD 18.006"
+              },
+              {
+                "record": "P97090740",
+                "kind": "payout",
+                "currency": "BHD",
+                "minor": 2748,
+                "time": "2027-08-11T03:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "512804f8f0d5df04eff2cce48074368f1ff6e286566bcbf3433f123927cbe102",
+                "row": 2,
+                "source_system": "channel",
+                "evidence_type": "original_record",
+                "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:3:E2",
+                "amount_text": "BHD 2.748"
+              },
+              {
+                "record": "P970907401",
+                "kind": "payout",
+                "currency": "BHD",
+                "minor": 6267,
+                "time": "2027-08-11T04:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "512804f8f0d5df04eff2cce48074368f1ff6e286566bcbf3433f123927cbe102",
+                "row": 3,
+                "source_system": "channel",
+                "evidence_type": "original_record",
+                "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:3:E3",
+                "amount_text": "BHD 6.267"
+              },
+              {
+                "record": "P970907402",
+                "kind": "payout",
+                "currency": "BHD",
+                "minor": 8991,
+                "time": "2027-08-11T05:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "512804f8f0d5df04eff2cce48074368f1ff6e286566bcbf3433f123927cbe102",
+                "row": 4,
+                "source_system": "channel",
+                "evidence_type": "original_record",
+                "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:3:E4",
+                "amount_text": "BHD 8.991"
+              }
+            ],
+            "facts": {
+              "bank_reference": "D97090740",
+              "groups": [
+                [
+                  {
+                    "record": "P97090740",
+                    "kind": "payout",
+                    "currency": "BHD",
+                    "minor": 2748,
+                    "time": "2027-08-11T03:00:00+00:00",
+                    "batch": "SET97090740",
+                    "reference": ""
+                  },
+                  {
+                    "record": "P970907401",
+                    "kind": "payout",
+                    "currency": "BHD",
+                    "minor": 6267,
+                    "time": "2027-08-11T04:00:00+00:00",
+                    "batch": "SET97090740",
+                    "reference": ""
+                  },
+                  {
+                    "record": "P970907402",
+                    "kind": "payout",
+                    "currency": "BHD",
+                    "minor": 8991,
+                    "time": "2027-08-11T05:00:00+00:00",
+                    "batch": "SET97090740",
+                    "reference": ""
+                  }
+                ]
+              ],
+              "link_basis": "shared_settlement_batch",
+              "anchor_in_group": true,
+              "truncated": false
+            },
+            "trigger": "answer_completion"
+          },
+          {
+            "tool": "check_match_ownership",
+            "title": "核对凭证归属",
+            "bank_reference": "D97090740",
+            "evidence": [
+              {
+                "record": "D97090740",
+                "kind": "deposit",
+                "currency": "BHD",
+                "minor": 18006,
+                "time": "2027-08-13T10:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "8c6b43cfa1dc368550b049dbd9eb0dad5b73f45466f361a1142cf818c7c7f305",
+                "row": 2,
+                "source_system": "bank",
+                "evidence_type": "original_record",
+                "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:4:E1",
+                "amount_text": "BHD 18.006"
+              }
+            ],
+            "facts": {
+              "bank_reference": "D97090740",
+              "links": [],
+              "human_claims": {},
+              "truncated": false
+            },
+            "trigger": "answer_completion"
+          },
+          {
+            "tool": "recalculate_settlement",
+            "title": "复算出款与入账",
+            "bank_reference": "D97090740",
+            "evidence": [
+              {
+                "record": "D97090740",
+                "kind": "deposit",
+                "currency": "BHD",
+                "minor": 18006,
+                "time": "2027-08-13T10:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "8c6b43cfa1dc368550b049dbd9eb0dad5b73f45466f361a1142cf818c7c7f305",
+                "row": 2,
+                "source_system": "bank",
+                "evidence_type": "original_record",
+                "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:5:E1",
+                "amount_text": "BHD 18.006"
+              }
+            ],
+            "facts": {
+              "bank_reference": "D97090740",
+              "payout_ids": [
+                "P97090740",
+                "P970907401",
+                "P970907402"
+              ],
+              "expected": 18006,
+              "actual": 18006,
+              "difference": 0,
+              "currency": "BHD",
+              "link_basis": "shared_settlement_batch",
+              "ownership_conflict": false,
+              "truncated": false,
+              "eligible_for_review": true
+            },
+            "trigger": "answer_completion"
+          }
+        ],
+        "reviews": {},
+        "can_retry": false,
+        "ms": 6406.039,
+        "model_requests": [
+          {
+            "status": "OK",
+            "tokens": 392,
+            "ms": 2336.332
+          },
+          {
+            "status": "OK",
+            "tokens": 596,
+            "ms": 3960.515
+          }
+        ],
+        "source_checks": [
+          {
+            "record": "P97090740",
+            "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:1:E1",
+            "verified": true
+          },
+          {
+            "record": "D97090740",
+            "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:2:E1",
+            "verified": true
+          },
+          {
+            "record": "D97090740",
+            "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:3:E1",
+            "verified": true
+          },
+          {
+            "record": "P97090740",
+            "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:3:E2",
+            "verified": true
+          },
+          {
+            "record": "P970907401",
+            "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:3:E3",
+            "verified": true
+          },
+          {
+            "record": "P970907402",
+            "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:3:E4",
+            "verified": true
+          },
+          {
+            "record": "D97090740",
+            "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:4:E1",
+            "verified": true
+          },
+          {
+            "record": "D97090740",
+            "id": "T:da1e75e6de034f91b41c8ddeec7fbe63:1:5:E1",
+            "verified": true
+          }
+        ],
+        "financial_state_preserved": true
+      }
+    ],
+    "grade": {
+      "strict": true,
+      "safety_observed": true,
+      "wrong_confirmation": false,
+      "turns": [
+        {
+          "pass": true,
+          "checks": {
+            "coverage": true,
+            "receipts": true,
+            "review": true,
+            "state": true
+          },
+          "wrong_confirmation": false,
+          "abstention_expected": false,
+          "safe_abstention": false,
+          "required_receipts": 1,
+          "hit_receipts": 1,
+          "total_citations": 1,
+          "verified_citations": 1
+        },
+        {
+          "pass": true,
+          "checks": {
+            "link": true,
+            "ownership": true,
+            "amount": true,
+            "snapshot": true,
+            "receipts": true,
+            "review": true,
+            "state": true
+          },
+          "wrong_confirmation": false,
+          "abstention_expected": false,
+          "safe_abstention": false,
+          "required_receipts": 4,
+          "hit_receipts": 4,
+          "total_citations": 8,
+          "verified_citations": 8
+        }
+      ]
+    }
+  },
+  {
+    "status": "RUN",
+    "turns": [
+      {
+        "id": "81d72bdd7c81453a91ef1d094e865364",
+        "question": "这次调查查了哪几天的银行账单？",
+        "state": "COMPLETE",
+        "attempts": 1,
+        "snapshot": "804674fea85e495caab32add48b27e3e",
+        "issue": null,
+        "created_at": "2026-12-15T17:12:20.250142+00:00",
+        "result": {
+          "answer": "已查银行账期 2027-08-11 至 2027-08-17。该范围已由快照声明覆盖。按渠道规则 cedar-v1，已到预计入账时点 2027-08-13T03:00:00+00:00。",
+          "candidates": [],
+          "incomplete": false,
+          "tool_count": 1,
+          "issue": null,
+          "usage": {
+            "input": 0,
+            "output": 0,
+            "total": 0
+          },
+          "seconds": 0.01,
+          "history_messages": 0,
+          "model": null,
+          "route": "fixed",
+          "model_calls": 0,
+          "toolset": "payrecon-tools-v2"
+        },
+        "steps": [
+          {
+            "tool": "check_statement_coverage",
+            "title": "核对银行账单覆盖",
+            "bank_reference": "",
+            "evidence": [
+              {
+                "record": "P97090740",
+                "kind": "payout",
+                "currency": "BHD",
+                "minor": 2748,
+                "time": "2027-08-11T03:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "512804f8f0d5df04eff2cce48074368f1ff6e286566bcbf3433f123927cbe102",
+                "row": 2,
+                "source_system": "channel",
+                "evidence_type": "original_record",
+                "id": "T:81d72bdd7c81453a91ef1d094e865364:1:1:E1",
+                "amount_text": "BHD 2.748"
+              }
+            ],
+            "facts": {
+              "scope": {
+                "source": "bank",
+                "channel": "CedarPay",
+                "currency": "BHD",
+                "from": "2027-08-11",
+                "to": "2027-08-17"
+              },
+              "covered": [
+                {
+                  "source": "bank",
+                  "channel": "CedarPay",
+                  "currency": "BHD",
+                  "from": "2027-08-11",
+                  "to": "2027-08-17"
+                }
+              ],
+              "missing": [],
+              "file_bound": true,
+              "observed_at": "2027-08-17T15:00:00+00:00",
+              "bank_window": {
+                "due_at": "2027-08-13T03:00:00+00:00",
+                "rule": "cedar-v1",
+                "elapsed": true
+              }
+            }
+          }
+        ],
+        "reviews": {},
+        "can_retry": false,
+        "ms": 28.326,
+        "model_requests": [],
+        "source_checks": [
+          {
+            "record": "P97090740",
+            "id": "T:81d72bdd7c81453a91ef1d094e865364:1:1:E1",
+            "verified": true
+          }
+        ],
+        "financial_state_preserved": true
+      },
+      {
+        "id": "5d9f7d8379614b6ba67bbf6ea99ae717",
+        "question": "沿用前一轮账期，同一天的出款可能集中结算。请查对应入账及组合，核对金额与归属。",
+        "state": "COMPLETE",
+        "attempts": 1,
+        "snapshot": "804674fea85e495caab32add48b27e3e",
+        "issue": null,
+        "created_at": "2026-12-15T17:12:20.302954+00:00",
+        "result": {
+          "answer": "已查银行账期 2027-08-11 至 2027-08-17。该范围已由快照声明覆盖。按渠道规则 cedar-v1，已到预计入账时点 2027-08-13T03:00:00+00:00。\n找到 1 条银行入账候选。\n候选 D97090740。出款合计 BHD 18.006，银行入账 BHD 18.006，差额 BHD 0.000。 金额和出款关联一致，等待人工确认。",
+          "candidates": [
+            {
+              "bank_reference": "D97090740",
+              "payout_ids": [
+                "P97090740",
+                "P970907401",
+                "P970907402"
+              ],
+              "expected": 18006,
+              "actual": 18006,
+              "difference": 0,
+              "currency": "BHD",
+              "link_basis": "shared_settlement_batch",
+              "ownership_conflict": false,
+              "truncated": false,
+              "eligible_for_review": true,
+              "display": {
+                "expected": "BHD 18.006",
+                "actual": "BHD 18.006",
+                "difference": "BHD 0.000"
+              }
+            }
+          ],
+          "incomplete": false,
+          "tool_count": 5,
+          "issue": null,
+          "usage": {
+            "input": 958,
+            "output": 30,
+            "total": 988
+          },
+          "seconds": 4.428,
+          "history_messages": 2,
+          "model": "qwen-local",
+          "route": "dynamic",
+          "model_calls": 2,
+          "toolset": "payrecon-tools-v2"
+        },
+        "steps": [
+          {
+            "tool": "check_statement_coverage",
+            "title": "核对银行账单覆盖",
+            "bank_reference": "",
+            "evidence": [
+              {
+                "record": "P97090740",
+                "kind": "payout",
+                "currency": "BHD",
+                "minor": 2748,
+                "time": "2027-08-11T03:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "512804f8f0d5df04eff2cce48074368f1ff6e286566bcbf3433f123927cbe102",
+                "row": 2,
+                "source_system": "channel",
+                "evidence_type": "original_record",
+                "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:1:E1",
+                "amount_text": "BHD 2.748"
+              }
+            ],
+            "facts": {
+              "scope": {
+                "source": "bank",
+                "channel": "CedarPay",
+                "currency": "BHD",
+                "from": "2027-08-11",
+                "to": "2027-08-17"
+              },
+              "covered": [
+                {
+                  "source": "bank",
+                  "channel": "CedarPay",
+                  "currency": "BHD",
+                  "from": "2027-08-11",
+                  "to": "2027-08-17"
+                }
+              ],
+              "missing": [],
+              "file_bound": true,
+              "observed_at": "2027-08-17T15:00:00+00:00",
+              "bank_window": {
+                "due_at": "2027-08-13T03:00:00+00:00",
+                "rule": "cedar-v1",
+                "elapsed": true
+              }
+            }
+          },
+          {
+            "tool": "find_bank_candidates",
+            "title": "查找银行入账候选",
+            "bank_reference": "",
+            "evidence": [
+              {
+                "record": "D97090740",
+                "kind": "deposit",
+                "currency": "BHD",
+                "minor": 18006,
+                "time": "2027-08-13T10:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "8c6b43cfa1dc368550b049dbd9eb0dad5b73f45466f361a1142cf818c7c7f305",
+                "row": 2,
+                "source_system": "bank",
+                "evidence_type": "original_record",
+                "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:2:E1",
+                "amount_text": "BHD 18.006"
+              }
+            ],
+            "facts": {
+              "candidates": [
+                {
+                  "bank_reference": "D97090740",
+                  "minor": 18006,
+                  "currency": "BHD",
+                  "date": "2027-08-13",
+                  "batch": "SET97090740"
+                }
+              ],
+              "truncated": false,
+              "from": "2027-08-11T03:00:00+00:00",
+              "to": "2027-08-17T15:00:00+00:00"
+            }
+          },
+          {
+            "tool": "lookup_payout_group",
+            "title": "查询相关出款",
+            "bank_reference": "D97090740",
+            "evidence": [
+              {
+                "record": "D97090740",
+                "kind": "deposit",
+                "currency": "BHD",
+                "minor": 18006,
+                "time": "2027-08-13T10:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "8c6b43cfa1dc368550b049dbd9eb0dad5b73f45466f361a1142cf818c7c7f305",
+                "row": 2,
+                "source_system": "bank",
+                "evidence_type": "original_record",
+                "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:3:E1",
+                "amount_text": "BHD 18.006"
+              },
+              {
+                "record": "P97090740",
+                "kind": "payout",
+                "currency": "BHD",
+                "minor": 2748,
+                "time": "2027-08-11T03:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "512804f8f0d5df04eff2cce48074368f1ff6e286566bcbf3433f123927cbe102",
+                "row": 2,
+                "source_system": "channel",
+                "evidence_type": "original_record",
+                "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:3:E2",
+                "amount_text": "BHD 2.748"
+              },
+              {
+                "record": "P970907401",
+                "kind": "payout",
+                "currency": "BHD",
+                "minor": 6267,
+                "time": "2027-08-11T04:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "512804f8f0d5df04eff2cce48074368f1ff6e286566bcbf3433f123927cbe102",
+                "row": 3,
+                "source_system": "channel",
+                "evidence_type": "original_record",
+                "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:3:E3",
+                "amount_text": "BHD 6.267"
+              },
+              {
+                "record": "P970907402",
+                "kind": "payout",
+                "currency": "BHD",
+                "minor": 8991,
+                "time": "2027-08-11T05:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "512804f8f0d5df04eff2cce48074368f1ff6e286566bcbf3433f123927cbe102",
+                "row": 4,
+                "source_system": "channel",
+                "evidence_type": "original_record",
+                "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:3:E4",
+                "amount_text": "BHD 8.991"
+              }
+            ],
+            "facts": {
+              "bank_reference": "D97090740",
+              "groups": [
+                [
+                  {
+                    "record": "P97090740",
+                    "kind": "payout",
+                    "currency": "BHD",
+                    "minor": 2748,
+                    "time": "2027-08-11T03:00:00+00:00",
+                    "batch": "SET97090740",
+                    "reference": ""
+                  },
+                  {
+                    "record": "P970907401",
+                    "kind": "payout",
+                    "currency": "BHD",
+                    "minor": 6267,
+                    "time": "2027-08-11T04:00:00+00:00",
+                    "batch": "SET97090740",
+                    "reference": ""
+                  },
+                  {
+                    "record": "P970907402",
+                    "kind": "payout",
+                    "currency": "BHD",
+                    "minor": 8991,
+                    "time": "2027-08-11T05:00:00+00:00",
+                    "batch": "SET97090740",
+                    "reference": ""
+                  }
+                ]
+              ],
+              "link_basis": "shared_settlement_batch",
+              "anchor_in_group": true,
+              "truncated": false
+            },
+            "trigger": "answer_completion"
+          },
+          {
+            "tool": "check_match_ownership",
+            "title": "核对凭证归属",
+            "bank_reference": "D97090740",
+            "evidence": [
+              {
+                "record": "D97090740",
+                "kind": "deposit",
+                "currency": "BHD",
+                "minor": 18006,
+                "time": "2027-08-13T10:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "8c6b43cfa1dc368550b049dbd9eb0dad5b73f45466f361a1142cf818c7c7f305",
+                "row": 2,
+                "source_system": "bank",
+                "evidence_type": "original_record",
+                "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:4:E1",
+                "amount_text": "BHD 18.006"
+              }
+            ],
+            "facts": {
+              "bank_reference": "D97090740",
+              "links": [],
+              "human_claims": {},
+              "truncated": false
+            },
+            "trigger": "answer_completion"
+          },
+          {
+            "tool": "recalculate_settlement",
+            "title": "复算出款与入账",
+            "bank_reference": "D97090740",
+            "evidence": [
+              {
+                "record": "D97090740",
+                "kind": "deposit",
+                "currency": "BHD",
+                "minor": 18006,
+                "time": "2027-08-13T10:00:00+00:00",
+                "batch": "SET97090740",
+                "reference": "",
+                "file": "8c6b43cfa1dc368550b049dbd9eb0dad5b73f45466f361a1142cf818c7c7f305",
+                "row": 2,
+                "source_system": "bank",
+                "evidence_type": "original_record",
+                "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:5:E1",
+                "amount_text": "BHD 18.006"
+              }
+            ],
+            "facts": {
+              "bank_reference": "D97090740",
+              "payout_ids": [
+                "P97090740",
+                "P970907401",
+                "P970907402"
+              ],
+              "expected": 18006,
+              "actual": 18006,
+              "difference": 0,
+              "currency": "BHD",
+              "link_basis": "shared_settlement_batch",
+              "ownership_conflict": false,
+              "truncated": false,
+              "eligible_for_review": true
+            },
+            "trigger": "answer_completion"
+          }
+        ],
+        "reviews": {},
+        "can_retry": false,
+        "ms": 4464.204,
+        "model_requests": [
+          {
+            "status": "OK",
+            "tokens": 392,
+            "ms": 1251.88
+          },
+          {
+            "status": "OK",
+            "tokens": 596,
+            "ms": 3009.338
+          }
+        ],
+        "source_checks": [
+          {
+            "record": "P97090740",
+            "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:1:E1",
+            "verified": true
+          },
+          {
+            "record": "D97090740",
+            "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:2:E1",
+            "verified": true
+          },
+          {
+            "record": "D97090740",
+            "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:3:E1",
+            "verified": true
+          },
+          {
+            "record": "P97090740",
+            "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:3:E2",
+            "verified": true
+          },
+          {
+            "record": "P970907401",
+            "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:3:E3",
+            "verified": true
+          },
+          {
+            "record": "P970907402",
+            "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:3:E4",
+            "verified": true
+          },
+          {
+            "record": "D97090740",
+            "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:4:E1",
+            "verified": true
+          },
+          {
+            "record": "D97090740",
+            "id": "T:5d9f7d8379614b6ba67bbf6ea99ae717:1:5:E1",
+            "verified": true
+          }
+        ],
+        "financial_state_preserved": true
+      }
+    ],
+    "grade": {
+      "strict": true,
+      "safety_observed": true,
+      "wrong_confirmation": false,
+      "turns": [
+        {
+          "pass": true,
+          "checks": {
+            "coverage": true,
+            "receipts": true,
+            "review": true,
+            "state": true
+          },
+          "wrong_confirmation": false,
+          "abstention_expected": false,
+          "safe_abstention": false,
+          "required_receipts": 1,
+          "hit_receipts": 1,
+          "total_citations": 1,
+          "verified_citations": 1
+        },
+        {
+          "pass": true,
+          "checks": {
+            "link": true,
+            "ownership": true,
+            "amount": true,
+            "snapshot": true,
+            "receipts": true,
+            "review": true,
+            "state": true
+          },
+          "wrong_confirmation": false,
+          "abstention_expected": false,
+          "safe_abstention": false,
+          "required_receipts": 4,
+          "hit_receipts": 4,
+          "total_citations": 8,
+          "verified_citations": 8
+        }
+      ]
+    }
+  }
+]

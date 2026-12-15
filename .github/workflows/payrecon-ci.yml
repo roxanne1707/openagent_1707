@@ -40,6 +40,7 @@ jobs:
           python benchmark/payrecon/next/evaluate.py --arms rules fixed hybrid --out payrecon-offline-ci
           python benchmark/payrecon/next/independent/safety.py --out payrecon-offline-ci/safety.json
           python benchmark/payrecon/next/independent/audit.py
+          python benchmark/payrecon/next/independent/challenge_study.py
           python benchmark/payrecon/next/independent/publish_ui.py --check
       - if: always()
         uses: actions/upload-artifact@v4

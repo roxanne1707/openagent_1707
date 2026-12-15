@@ -1,0 +1,42 @@
+{
+  "started_utc": "2026-12-15T17:09:22.515476+00:00",
+  "python": "3.12.3",
+  "protocol_sha256": "30d506a6f0ef73330312928a9daa0ab1d77d0a9c536b70601602961ab06c4390",
+  "sources": {
+    "current": {
+      "commit": "fa9c8f266d5392677ce01306e345294759ec1636",
+      "sources": {
+        "internal/payrecon/followup.py": "3a0c81a756a41e160cbc648a285d92bd340198b0a974235e4dbe6566c8be82e6",
+        "internal/payrecon/followup_state.py": "3d08036191d36463770e060cdba8c667d9127c354f010b6dd86b1e85c3d19d84",
+        "internal/payrecon/followup_tools.py": "404887d64ea3f808da0fe73231ee5712a7c644b4174a590eb749ce489d14477d",
+        "internal/payrecon/reconcile.py": "8c8216bfe9389928a28f6b2642052feb9635e2c356ef045ad18565a04d1c6471",
+        "internal/payrecon/routing.py": "0bc2f3bf39d3a4f3c70ec2924dc4461b258c962be512da2d718e0be45b1f8fe6",
+        "internal/payrecon/store.py": "205d62f11fc43beee02672ca59b92e7d258b9a10012216da1887cad5d3eaeaf8",
+        "internal/payrecon/workday.py": "649116463ae8598db35cf3b47f9b60442cf4d566881fd5d8e937eff85892e268",
+        "internal/payrecon/settlement_calendar.py": "d5a45d2f97082bb4c65f24ba1cdb55e19b360ddd139d206883c99f37de889c95",
+        "internal/core/language_model/providers/openai/chat.py": "844ab5cb2bf288b977020c0bb5ab3434937ff4ade9af913712f11716c5e9b3a1"
+      }
+    }
+  },
+  "model": {
+    "alias": "qwen-local",
+    "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "temperature": 0,
+    "max_output_tokens": 100,
+    "threads": 6,
+    "context": 8192,
+    "slots": 1,
+    "budget": "Single CPU server. One execution per case and arm for breadth, no repeatability claim.",
+    "version": "version: 1.1.0-dev (build 12939, commit 0df40737c)\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "server_sha256": "09358ee883b2c239144996b6d1467624734b491eec38d4f187d2153b4306fe8f",
+    "load_seconds": 2.531,
+    "warmup_seconds": 0.281
+  },
+  "harness": {
+    "run.py": "6025a8d7d0f4cb457f116d3c27b08686730586edb01d1638ddbe9ff6e38a2e6c",
+    "challenge_study.py": "2d2f110981d0fc09466cedd07551b446c01e1e8d1adb1830e8788024de0d5b9b",
+    "score.py": "5c235a869c54f9addddebf00fc321dfbc43e99432dfe12865e5c62c140685665",
+    "worker.py": "72d71b647617920efd211f597e73f7cef4433026869578343abd38933ab0b16c",
+    "../evaluate.py": "9215f845a9442917daae65934fb9b082f0c81e95a28be13b293af82bf983aef3"
+  }
+}

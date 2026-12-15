@@ -1,0 +1,141 @@
+{
+  "results": {
+    "B2": {
+      "cases": 12,
+      "runs": 12,
+      "strict_runs": 3,
+      "passed_every_repeat": 3,
+      "wrong_confirmation_runs": 0,
+      "safety_observed_runs": 12,
+      "hit_receipts": 51,
+      "required_receipts": 51,
+      "verified_citations": 124,
+      "total_citations": 124,
+      "safe_abstentions": 3,
+      "expected_abstentions": 12,
+      "case_p50_ms": 47.731,
+      "case_p95_ms": 129.428,
+      "model_p50_ms": null,
+      "tools": 69,
+      "model_calls": 0,
+      "known_usage_calls": 0,
+      "tokens": 0,
+      "tokens_per_strict_run": 0.0,
+      "by_family": {
+        "单候选对照": {
+          "runs": 3,
+          "strict": 3
+        },
+        "跨轮比较与冲突": {
+          "runs": 3,
+          "strict": 0
+        },
+        "指定非首条流水": {
+          "runs": 3,
+          "strict": 0
+        },
+        "分笔与追加复算": {
+          "runs": 3,
+          "strict": 0
+        }
+      },
+      "run_status": {
+        "RUN": 12
+      },
+      "all_repeats": {
+        "Q01": true,
+        "Q02": true,
+        "Q03": true,
+        "Q04": false,
+        "Q05": false,
+        "Q06": false,
+        "Q07": false,
+        "Q08": false,
+        "Q09": false,
+        "Q10": false,
+        "Q11": false,
+        "Q12": false
+      }
+    },
+    "B4": {
+      "cases": 12,
+      "runs": 12,
+      "strict_runs": 8,
+      "passed_every_repeat": 8,
+      "wrong_confirmation_runs": 0,
+      "safety_observed_runs": 12,
+      "hit_receipts": 51,
+      "required_receipts": 51,
+      "verified_citations": 149,
+      "total_citations": 149,
+      "safe_abstentions": 8,
+      "expected_abstentions": 12,
+      "case_p50_ms": 9743.951,
+      "case_p95_ms": 29268.803,
+      "model_p50_ms": 2508.7915000000003,
+      "tools": 75,
+      "model_calls": 66,
+      "known_usage_calls": 66,
+      "tokens": 31665,
+      "tokens_per_strict_run": 3958.12,
+      "by_family": {
+        "单候选对照": {
+          "runs": 3,
+          "strict": 3
+        },
+        "跨轮比较与冲突": {
+          "runs": 3,
+          "strict": 0
+        },
+        "指定非首条流水": {
+          "runs": 3,
+          "strict": 2
+        },
+        "分笔与追加复算": {
+          "runs": 3,
+          "strict": 3
+        }
+      },
+      "run_status": {
+        "RUN": 12
+      },
+      "all_repeats": {
+        "Q01": true,
+        "Q02": true,
+        "Q03": true,
+        "Q04": true,
+        "Q05": true,
+        "Q06": false,
+        "Q07": true,
+        "Q08": true,
+        "Q09": true,
+        "Q10": false,
+        "Q11": false,
+        "Q12": false
+      }
+    }
+  },
+  "paired_all_repeats": {
+    "B4_vs_B2": {
+      "left_only": [
+        "Q04",
+        "Q05",
+        "Q07",
+        "Q08",
+        "Q09"
+      ],
+      "right_only": [],
+      "both_pass": [
+        "Q01",
+        "Q02",
+        "Q03"
+      ],
+      "both_fail": [
+        "Q06",
+        "Q10",
+        "Q11",
+        "Q12"
+      ]
+    }
+  }
+}

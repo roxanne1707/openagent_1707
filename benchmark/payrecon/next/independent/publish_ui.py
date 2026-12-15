@@ -15,7 +15,12 @@ def snapshot():
     fields = ("cases","passed_every_repeat","wrong_confirmation_runs","hit_receipts","required_receipts",
               "case_p50_ms","case_p95_ms","tokens","model_calls","by_family")
     rows = [dict(id=k,label=label,**{f:measured[k][f] for f in fields}) for k,label in LABEL.items()]
-    return dict(arms=rows,safety=dict(passed=safety["passed"],cases=safety["cases"]),
+    focused = BASE/"challenge/results"
+    comparison = json.loads((focused/"summary.json").read_bytes())["results"]
+    repeats = json.loads((focused/"x75.json").read_bytes())
+    targeted = [dict(label=LABEL[k],**{f:comparison[k][f] for f in fields}) for k in ("B2","B4")]
+    return dict(arms=rows,targeted=targeted,regression=dict(cases=len(repeats),passed=sum(
+                r["grade"]["strict"] for r in repeats)),safety=dict(passed=safety["passed"],cases=safety["cases"]),
                 source=json.loads((results/"run.json").read_bytes())["sources"]["current"]["commit"][:7])
 
 
