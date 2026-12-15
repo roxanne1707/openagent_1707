@@ -1,0 +1,204 @@
+{
+  "arms": [
+    {
+      "id": "B0",
+      "label": "旧版动态",
+      "cases": 90,
+      "passed_every_repeat": 66,
+      "wrong_confirmation_runs": 9,
+      "hit_receipts": 354,
+      "required_receipts": 354,
+      "case_p50_ms": 9428.737,
+      "case_p95_ms": 25926.897,
+      "tokens": 207990,
+      "model_calls": 481,
+      "by_family": {
+        "固定问题": {
+          "runs": 15,
+          "strict": 15
+        },
+        "多轮与新证据": {
+          "runs": 15,
+          "strict": 0
+        },
+        "规则与时点": {
+          "runs": 15,
+          "strict": 6
+        },
+        "复杂关联": {
+          "runs": 15,
+          "strict": 15
+        },
+        "开放调查": {
+          "runs": 15,
+          "strict": 15
+        },
+        "资料不足": {
+          "runs": 15,
+          "strict": 15
+        }
+      }
+    },
+    {
+      "id": "B1",
+      "label": "基础查账",
+      "cases": 90,
+      "passed_every_repeat": 44,
+      "wrong_confirmation_runs": 0,
+      "hit_receipts": 126,
+      "required_receipts": 354,
+      "case_p50_ms": 33.043,
+      "case_p95_ms": 61.577,
+      "tokens": 0,
+      "model_calls": 0,
+      "by_family": {
+        "固定问题": {
+          "runs": 15,
+          "strict": 15
+        },
+        "多轮与新证据": {
+          "runs": 15,
+          "strict": 9
+        },
+        "规则与时点": {
+          "runs": 15,
+          "strict": 15
+        },
+        "复杂关联": {
+          "runs": 15,
+          "strict": 0
+        },
+        "开放调查": {
+          "runs": 15,
+          "strict": 0
+        },
+        "资料不足": {
+          "runs": 15,
+          "strict": 5
+        }
+      }
+    },
+    {
+      "id": "B2",
+      "label": "固定查账",
+      "cases": 90,
+      "passed_every_repeat": 90,
+      "wrong_confirmation_runs": 0,
+      "hit_receipts": 354,
+      "required_receipts": 354,
+      "case_p50_ms": 38.115,
+      "case_p95_ms": 88.64,
+      "tokens": 0,
+      "model_calls": 0,
+      "by_family": {
+        "固定问题": {
+          "runs": 15,
+          "strict": 15
+        },
+        "多轮与新证据": {
+          "runs": 15,
+          "strict": 15
+        },
+        "规则与时点": {
+          "runs": 15,
+          "strict": 15
+        },
+        "复杂关联": {
+          "runs": 15,
+          "strict": 15
+        },
+        "开放调查": {
+          "runs": 15,
+          "strict": 15
+        },
+        "资料不足": {
+          "runs": 15,
+          "strict": 15
+        }
+      }
+    },
+    {
+      "id": "B3",
+      "label": "全动态",
+      "cases": 90,
+      "passed_every_repeat": 84,
+      "wrong_confirmation_runs": 4,
+      "hit_receipts": 354,
+      "required_receipts": 354,
+      "case_p50_ms": 8751.231,
+      "case_p95_ms": 25489.359,
+      "tokens": 211221,
+      "model_calls": 463,
+      "by_family": {
+        "固定问题": {
+          "runs": 15,
+          "strict": 15
+        },
+        "多轮与新证据": {
+          "runs": 15,
+          "strict": 9
+        },
+        "规则与时点": {
+          "runs": 15,
+          "strict": 15
+        },
+        "复杂关联": {
+          "runs": 15,
+          "strict": 15
+        },
+        "开放调查": {
+          "runs": 15,
+          "strict": 15
+        },
+        "资料不足": {
+          "runs": 15,
+          "strict": 15
+        }
+      }
+    },
+    {
+      "id": "B4",
+      "label": "混合路由",
+      "cases": 90,
+      "passed_every_repeat": 89,
+      "wrong_confirmation_runs": 0,
+      "hit_receipts": 354,
+      "required_receipts": 354,
+      "case_p50_ms": 5620.159,
+      "case_p95_ms": 13473.705,
+      "tokens": 115605,
+      "model_calls": 246,
+      "by_family": {
+        "固定问题": {
+          "runs": 15,
+          "strict": 15
+        },
+        "多轮与新证据": {
+          "runs": 15,
+          "strict": 14
+        },
+        "规则与时点": {
+          "runs": 15,
+          "strict": 15
+        },
+        "复杂关联": {
+          "runs": 15,
+          "strict": 15
+        },
+        "开放调查": {
+          "runs": 15,
+          "strict": 15
+        },
+        "资料不足": {
+          "runs": 15,
+          "strict": 15
+        }
+      }
+    }
+  ],
+  "safety": {
+    "passed": 30,
+    "cases": 30
+  },
+  "source": "badc312"
+}
