@@ -3,7 +3,7 @@ import logging
 from dataclasses import field, dataclass
 from typing import Any, Union, Generator
 
-from flask import jsonify, stream_with_context, Response as FlaskResponse
+from flask import jsonify, request, stream_with_context, Response as FlaskResponse
 
 from .http_code import HttpCode
 from internal.core.agent.failure_utils import classify_failure_event
@@ -103,6 +103,9 @@ def compact_generate_response(response: Union[Response, Generator]) -> FlaskResp
             mimetype="text/event-stream",
         )
         flask_response.headers["Cache-Control"] = "no-cache"
-        flask_response.headers["Connection"] = "keep-alive"
+        # Werkzeug's development server always sends Connection: close.
+        # Conflicting headers cause some clients to reuse a closing SSE socket.
+        if "werkzeug.socket" not in request.environ:
+            flask_response.headers["Connection"] = "keep-alive"
         flask_response.headers["X-Accel-Buffering"] = "no"
         return flask_response

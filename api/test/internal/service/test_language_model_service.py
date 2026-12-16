@@ -136,6 +136,25 @@ def _build_service(manager):
 
 
 class TestLanguageModelService:
+    def test_local_assistant_port_is_loopback_only_and_keeps_provider_defaults(self, monkeypatch):
+        service = _build_service(manager=SimpleNamespace())
+        original = "http://127.0.0.1:8091/v1"
+        entity = SimpleNamespace(attributes={"base_url": original}, features=[], metadata={})
+        monkeypatch.setattr(service, "_load_model_components", lambda _: (None, entity, SimpleNamespace))
+        monkeypatch.setenv("OPENAGENT_LOCAL_ASSISTANT", "true")
+        config = service.get_assistant_agent_model_config()
+        monkeypatch.setenv("OPENAGENT_LOCAL_MODEL_PORT", "18091")
+        assert service.load_language_model(config).base_url == "http://127.0.0.1:18091/v1"
+        assert entity.attributes["base_url"] == original
+        other = dict(config, model="other")
+        assert service._instantiate_language_model(other).base_url == original
+        for invalid in ("0", "65536", "example.com:80"):
+            monkeypatch.setenv("OPENAGENT_LOCAL_MODEL_PORT", invalid)
+            with pytest.raises(ValueError):
+                service.load_language_model(config)
+        monkeypatch.delenv("OPENAGENT_LOCAL_MODEL_PORT")
+        assert service.load_language_model(config).base_url == original
+
     def test_get_language_models_should_map_provider_and_models(self, monkeypatch):
         provider_entity = SimpleNamespace(
             name="openai",

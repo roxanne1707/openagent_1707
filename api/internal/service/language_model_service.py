@@ -503,8 +503,17 @@ class LanguageModelService(BaseService):
                 name: value for name, value in parameters.items()
                 if name in allowed_parameter_names
             }
+        attributes = model_entity.attributes
+        # The demo can run its local Qwen on a separate port. Keep the shared
+        # provider configuration immutable and never accept a remote host here.
+        local_port = os.getenv("OPENAGENT_LOCAL_MODEL_PORT")
+        if local_port and self._normalize_model_ref(normalized_model_config) == {"provider": "openai", "model": "qwen-local"}:
+            port = int(local_port)
+            if not 1 <= port <= 65535:
+                raise ValueError("Invalid local Qwen port")
+            attributes = {**attributes, "base_url": f"http://127.0.0.1:{port}/v1"}
         return model_class(
-            **model_entity.attributes,
+            **attributes,
             **parameters,
             features=model_entity.features,
             metadata=model_entity.metadata,

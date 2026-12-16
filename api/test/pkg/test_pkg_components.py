@@ -238,6 +238,13 @@ class TestPaginatorPasswordResponseAndDB:
         assert compare_password("abc12345", hashed_base64, salt_base64) is True
         assert compare_password("wrong123", hashed_base64, salt_base64) is False
 
+    def test_dev_stream_leaves_connection_header_to_werkzeug(self):
+        app = Flask(__name__)
+        with app.test_request_context("/", environ_overrides={"werkzeug.socket": object()}):
+            response = compact_generate_response(iter(["event: ping\n\n"]))
+            assert "Connection" not in response.headers
+            assert response.get_data(as_text=True) == "event: ping\n\n"
+
     def test_response_helpers_should_cover_json_message_and_stream(self):
         app = Flask(__name__)
         with app.test_request_context("/"):

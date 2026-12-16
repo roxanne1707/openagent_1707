@@ -60,7 +60,8 @@ def configure(cfg):
         SQLALCHEMY_DATABASE_URI=f"postgresql://postgres:{cfg['pg']}@127.0.0.1:15442/postgres",
         REDIS_HOST="127.0.0.1",REDIS_PORT="16383",REDIS_PASSWORD=cfg["redis"],JWT_SECRET_KEY=cfg["jwt"],
         WTF_CSRF_ENABLED="0",OPENAGENT_MINILM_DIR=str(ASSETS/"dense"),TIKTOKEN_CACHE_DIR=str(CACHE),
-        PAYRECON_LOCAL_MODEL_PORT="18091",PAYRECON_STORAGE_ROOT=str(STATE/"ledger"),
+        OPENAGENT_LOCAL_ASSISTANT="true",OPENAGENT_LOCAL_MODEL_PORT=str(PORTS["model"]),
+        PAYRECON_LOCAL_MODEL_PORT=str(PORTS["model"]),PAYRECON_STORAGE_ROOT=str(STATE/"ledger"),
         OPENAI_BASE_URL="http://127.0.0.1:9/v1",WEAVIATE_HTTP_HOST="127.0.0.1",WEAVIATE_HTTP_PORT="18080",
         WEAVIATE_GRPC_PORT="15051",WEAVIATE_TIMEOUT_INIT="1",VITE_API_PREFIX="http://127.0.0.1:5001",
         CORS_ALLOW_ORIGINS="http://127.0.0.1:3000",SKILL_CATALOG_SYNC_ENABLED="0",
@@ -85,7 +86,7 @@ def seed():
 
 
 def health():
-    for path, expected in (("5001/healthz","llmops-api"),("18091/health","ok"),("3000/payrecon","app")):
+    for path, expected in (("5001/healthz","llmops-api"),(f"{PORTS['model']}/health","ok"),("3000/payrecon","app")):
         with HTTP.open("http://127.0.0.1:"+path,timeout=5) as response:
             if expected not in response.read().decode():
                 raise RuntimeError(f"Unexpected service on {path}")
@@ -151,7 +152,7 @@ def serve():
         # WinGet's link is outside the directory containing the Redis runtime DLLs.
         launch("redis",[Path(shutil.which("redis-server.exe")).resolve(strict=True),"redis.conf"])
         launch("model",[ASSETS/"llama/llama-server.exe","-m",ASSETS/"qwen.gguf","--alias","qwen-local","--host",
-                        "127.0.0.1","--port",18091,"-c",8192,"-np",1,"-t",4,"--jinja","--no-webui","--no-slots"])
+                        "127.0.0.1","--port",PORTS["model"],"-c",8192,"-np",1,"-t",4,"--jinja","--no-webui","--no-slots"])
         ready("redis")
         flask = [sys.executable,"-m","flask","--app","app.http.app:app"]
         launch("migrate",[*flask,"db","upgrade"],API,True)
