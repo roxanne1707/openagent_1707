@@ -120,7 +120,7 @@ onMounted(async () => {
     // 2.更新用户授权数据并跳转到首页
     sessionStorage.removeItem(LOGIN_CHALLENGE_STORAGE_KEY)
     credentialStore.update(authorizationResult)
-    await router.replace({ path: '/home' })
+    await router.replace({ path: '/payrecon' })
   } catch (error: unknown) {
     sessionStorage.removeItem(OAUTH_ACTION_STORAGE_KEY)
     authorizeError.value = getErrorMessage(error, '第三方授权登录失败，请重试')

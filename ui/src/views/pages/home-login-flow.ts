@@ -9,6 +9,7 @@ export type HomeLoginNavigationInput = {
   hasRouteRedirectParam: boolean
   hasRouteTimestampParam: boolean
   selectedConversationId: string
+  hasPendingQuestion?: boolean
 }
 
 export const buildHomeConversationQuery = (
@@ -27,6 +28,12 @@ export const shouldRedirectToOtherPage = (redirectTarget: string): boolean => {
 export const resolveHomeLoginNavigation = (
   input: HomeLoginNavigationInput,
 ): HomeLoginNavigationDecision => {
+  if (input.hasPendingQuestion) {
+    return { type: 'replace-home', query: buildHomeConversationQuery(input.selectedConversationId) }
+  }
+  if (input.hasLoginQueryFlag && !input.redirectTarget && !input.selectedConversationId) {
+    return { type: 'redirect', target: '/payrecon' }
+  }
   if (shouldRedirectToOtherPage(input.redirectTarget)) {
     return {
       type: 'redirect',

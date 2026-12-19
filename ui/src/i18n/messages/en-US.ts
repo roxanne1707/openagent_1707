@@ -53,6 +53,8 @@ export default {
   layout: {
     sidebar: {
       home: 'Home',
+      payrecon: 'PayRecon Dashboard',
+      chat: 'General chat',
       personalSpace: 'My Space',
       explore: 'Explore',
       appStore: 'Apps Marketplace',

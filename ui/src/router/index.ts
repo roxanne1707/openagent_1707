@@ -12,7 +12,11 @@ const router = createRouter({
       children: [
         {
           path: '',
-          redirect: 'home',
+          redirect: (to) => ({
+            path: to.query.conversation_id || to.query.new_conversation || to.query.login
+              ? '/home'
+              : '/payrecon',
+          }),
         },
         { path: 'payrecon/benchmark', name: 'payrecon-benchmark', component: () => import('@/views/pages/PayReconBenchmark.vue') },
         { path: 'payrecon', name: 'payrecon', component: () => import('@/views/pages/PayRecon.vue') },
@@ -138,7 +142,10 @@ const router = createRouter({
         {
           path: 'auth/login',
           name: 'auth-login',
-          redirect: { path: '/home', query: { login: '1' } },
+          redirect: (to) => ({
+            path: '/home',
+            query: { ...to.query, login: '1' },
+          }),
         },
         {
           path: 'auth/forgot-password',
@@ -241,22 +248,38 @@ const ANONYMOUS_PROMPT_ROUTE_NAMES = new Set([
 export const getAuthGuardRedirect = ({
   routeName,
   isLoggedIn,
+  fullPath,
 }: {
   routeName: string
   isLoggedIn: boolean
+  fullPath?: string
 }) => {
   if (isLoggedIn) return null
   if (PUBLIC_ROUTE_NAMES.has(routeName) || ANONYMOUS_PROMPT_ROUTE_NAMES.has(routeName)) {
     return null
   }
 
+  if (routeName === 'payrecon' || routeName === 'payrecon-benchmark') {
+    const target = routeName === 'payrecon' ? '/payrecon' : '/payrecon/benchmark'
+    return { path: '/home', query: { login: '1', redirect: fullPath || target } }
+  }
   return { path: '/home' as const }
 }
 
 router.beforeEach(async (to) => {
+  const isLoggedIn = auth.isLogin()
+  // A bookmarked login prompt can be reopened after sign-in.
+  if (isLoggedIn && to.name === 'pages-home' && to.query.login === '1' && !to.query.conversation_id) {
+    const target = to.query.redirect
+    if (!target) return '/payrecon'
+    if (typeof target === 'string' && /^\/payrecon(?:\/benchmark)?(?:[?#]|$)/.test(target)) {
+      return target
+    }
+  }
   const redirect = getAuthGuardRedirect({
     routeName: String(to.name || ''),
-    isLoggedIn: auth.isLogin(),
+    isLoggedIn,
+    fullPath: to.fullPath,
   })
 
   if (redirect) {

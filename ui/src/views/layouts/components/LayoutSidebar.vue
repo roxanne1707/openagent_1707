@@ -39,6 +39,7 @@ const credentialStore = useCredentialStore()
 const isLoggedIn = computed(() => isCredentialLoggedIn(credentialStore.credential))
 const selectedConversationId = computed(() => String(route.query.conversation_id || '').trim())
 const isHomeRootRoute = computed(() => route.path === '/home' && !selectedConversationId.value)
+const isPayRecon = computed(() => route.path === '/payrecon' || route.path === '/payrecon/benchmark')
 const currentAppId = computed(() => {
   if (!route.path.startsWith('/space/apps/')) return ''
   return String(route.params?.app_id || '').trim()
@@ -434,17 +435,27 @@ onUnmounted(() => {
     <div
       :class="`flex flex-col gap-0.5 mt-2 flex-shrink-0 ${props.collapsed ? 'items-center' : ''}`"
     >
+      <router-link
+        to="/payrecon"
+        :class="`flex items-center h-9 rounded-lg transition-all flex-shrink-0 ${props.collapsed ? 'justify-center w-9' : 'gap-2 px-2'} ${isPayRecon ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700 hover:bg-gray-200'}`"
+        :title="t('layout.sidebar.payrecon')"
+        :aria-label="t('layout.sidebar.payrecon')"
+      >
+        <icon-home-full v-if="isPayRecon" class="flex-shrink-0 w-4 h-4" />
+        <icon-home v-else class="flex-shrink-0 w-4 h-4" />
+        <span v-if="!props.collapsed" class="truncate text-sm">{{ t('layout.sidebar.payrecon') }}</span>
+      </router-link>
       <button
         type="button"
         data-testid="sidebar-home-new-conversation"
         :class="`flex items-center h-9 rounded-lg transition-all text-gray-700 hover:text-gray-900 hover:bg-gray-200 flex-shrink-0 ${props.collapsed ? 'justify-center w-9' : 'gap-2 px-2'} ${isHomeRootRoute ? 'bg-gray-100' : ''}`"
-        :title="isHomeRootRoute ? t('layout.sidebar.home') : ''"
+        :title="t('layout.sidebar.chat')"
+        :aria-label="t('layout.sidebar.chat')"
         @click="handleHomeNavigation"
       >
-        <icon-home-full v-if="isHomeRootRoute" class="flex-shrink-0 w-4 h-4" />
-        <icon-home v-else class="flex-shrink-0 w-4 h-4" />
+        <icon-message class="flex-shrink-0 w-4 h-4" />
         <span v-if="!props.collapsed" class="truncate text-sm">{{
-          $t('layout.sidebar.home')
+          $t('layout.sidebar.chat')
         }}</span>
       </button>
       <router-link
@@ -461,9 +472,6 @@ onUnmounted(() => {
       <div v-show="!props.collapsed" class="text-gray-500 text-xs px-2 mt-1 mb-1">
         {{ $t('layout.sidebar.explore') }}
       </div>
-      <router-link to="/payrecon" class="flex items-center gap-2 h-9 px-2 rounded-lg text-gray-700 hover:bg-gray-200" title="支付差错调查">
-        <span aria-hidden="true">¥</span><span v-if="!props.collapsed">PayRecon 调查台</span>
-      </router-link>
       <router-link
         to="/store/public-apps"
         :class="`flex items-center h-9 rounded-lg transition-all text-gray-700 hover:text-gray-900 hover:bg-gray-200 flex-shrink-0 ${props.collapsed ? 'justify-center w-9' : 'gap-2 px-2'} ${route.path.startsWith('/store/public-apps') ? 'bg-gray-100' : ''}`"

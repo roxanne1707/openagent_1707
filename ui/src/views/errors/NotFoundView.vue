@@ -55,7 +55,7 @@ const router = useRouter()
 const message = '服务器无法正常提供信息，或是服务器无法回应...'
 
 function goHome() {
-  router.push('/home')
+  router.push('/')
 }
 </script>
 

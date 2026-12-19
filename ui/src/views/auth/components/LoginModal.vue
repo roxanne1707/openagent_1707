@@ -20,7 +20,7 @@ const handleSuccess = () => {
     :visible="props.visible"
     :footer="false"
     hide-title
-    :width="560"
+    width="min(560px, calc(100vw - 24px))"
     :closable="false"
     :mask-closable="true"
     modal-class="rounded-xl overflow-hidden"

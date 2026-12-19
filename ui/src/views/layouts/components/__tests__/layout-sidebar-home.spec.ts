@@ -352,6 +352,19 @@ describe('LayoutSidebar home navigation', () => {
     expect(accountBCalledLimits).toEqual([])
   })
 
+  it('shows the active workbench first with a separate chat action', async () => {
+    mocks.route.path = '/payrecon'
+    const wrapper = mountSidebar()
+    await flushPromises()
+    const links = wrapper.findAll('a[data-to="/payrecon"]')
+    expect(links).toHaveLength(1)
+    expect(links[0].classes()).toContain('bg-blue-50')
+    expect(wrapper.find('a, button').attributes('data-to')).toBe('/payrecon')
+    await wrapper.get('[data-testid="sidebar-home-new-conversation"]').trigger('click')
+    expect(mocks.routerPush).toHaveBeenCalledWith('/home')
+    wrapper.unmount()
+  })
+
   it('navigates to plain home when a logged-in user clicks Home', async () => {
     const wrapper = mountSidebar()
     await flushPromises()

@@ -53,6 +53,8 @@ export default {
     layout: {
         sidebar: {
             home: '主頁',
+            payrecon: 'PayRecon 調查台',
+            chat: '通用對話',
             personalSpace: '個人空間',
             explore: '探索',
             appStore: '應用程式广场',

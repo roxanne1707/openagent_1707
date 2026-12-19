@@ -1,5 +1,35 @@
-import { describe, expect, it } from 'vitest'
-import { getAuthGuardRedirect } from '@/router'
+import { describe, expect, it, vi } from 'vitest'
+import router, { getAuthGuardRedirect } from '@/router'
+import auth from '@/utils/auth'
+
+describe('PayRecon landing page', () => {
+  it('opens the workbench by default and keeps explicit chat links intact', async () => {
+    vi.spyOn(auth, 'isLogin').mockReturnValue(true)
+    await router.push('/')
+    expect(router.currentRoute.value.fullPath).toBe('/payrecon')
+    await router.push('/home?conversation_id=chat-a')
+    expect(router.currentRoute.value.fullPath).toBe('/home?conversation_id=chat-a')
+    await router.push('/auth/login')
+    expect(router.currentRoute.value.fullPath).toBe('/payrecon')
+    await router.push('/home')
+    expect(router.currentRoute.value.name).toBe('pages-home')
+  })
+
+  it('prompts for login without exposing the workbench and preserves the original URL', async () => {
+    const loggedIn = vi.spyOn(auth, 'isLogin').mockReturnValue(false)
+    await router.push('/')
+    expect(router.currentRoute.value.path).toBe('/home')
+    expect(router.currentRoute.value.query).toEqual({ login: '1', redirect: '/payrecon' })
+    const target = '/payrecon/benchmark?group=demo#results'
+    await router.push(target)
+    expect(router.currentRoute.value.query).toEqual({ login: '1', redirect: target })
+    const prompt = router.currentRoute.value.fullPath
+    loggedIn.mockReturnValue(true)
+    await router.push('/home')
+    await router.push(prompt)
+    expect(router.currentRoute.value.fullPath).toBe(target)
+  })
+})
 
 describe('getAuthGuardRedirect', () => {
   it('allows public routes for anonymous users', () => {

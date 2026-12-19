@@ -55,7 +55,7 @@ const router = useRouter()
 const message = '您可能没有访问该页面的权限...'
 
 function goHome() {
-  router.push('/home')
+  router.push('/')
 }
 </script>
 

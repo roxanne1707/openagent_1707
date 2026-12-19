@@ -6,6 +6,21 @@ import {
 } from '@/views/pages/home-login-flow'
 
 describe('home-login-flow', () => {
+  it('uses PayRecon for plain sign-in but keeps a pending chat question in chat', () => {
+    const input = {
+      redirectTarget: '',
+      hasLoginQueryFlag: true,
+      hasRouteRedirectParam: false,
+      hasRouteTimestampParam: false,
+      selectedConversationId: '',
+    }
+    expect(resolveHomeLoginNavigation(input)).toEqual({ type: 'redirect', target: '/payrecon' })
+    expect(resolveHomeLoginNavigation({ ...input, hasPendingQuestion: true }))
+      .toEqual({ type: 'replace-home', query: {} })
+    expect(resolveHomeLoginNavigation({ ...input, selectedConversationId: 'abc' }))
+      .toEqual({ type: 'replace-home', query: { conversation_id: 'abc' } })
+  })
+
   it('builds conversation query from selected id', () => {
     expect(buildHomeConversationQuery('conversation-1')).toEqual({
       conversation_id: 'conversation-1',

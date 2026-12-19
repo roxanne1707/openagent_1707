@@ -51,7 +51,7 @@ const openLoginModal = (redirect = '') => {
 }
 
 const goHomeAndOpenLogin = () => {
-  openLoginModal(router.currentRoute.value.fullPath)
+  openLoginModal(route.fullPath === '/home' ? '/payrecon' : route.fullPath)
 }
 
 const handleLoginSuccess = async () => {

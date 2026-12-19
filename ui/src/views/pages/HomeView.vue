@@ -479,6 +479,7 @@ const handleLoginSuccess = async () => {
     hasRouteRedirectParam: Boolean(route.query.redirect),
     hasRouteTimestampParam: Boolean(route.query.t),
     selectedConversationId: selectedConversationId.value,
+    hasPendingQuestion: Boolean(pendingQueryAfterLogin.value.trim()),
   })
 
   if (navigationDecision.type === 'redirect') {
@@ -517,6 +518,18 @@ watch(
   },
   { immediate: true },
 )
+
+// Clear the login intent on dismissal so clicking the same protected link can reopen it.
+watch(loginModalVisible, (visible) => {
+  if (visible || isAuthenticated.value) return
+  pendingQueryAfterLogin.value = ''
+  if (!isHomeRoute.value || !hasLoginQueryFlag.value) return
+  const query = { ...route.query }
+  delete query.login
+  delete query.redirect
+  delete query.t
+  void router.replace({ path: '/home', query })
+})
 
 watch(isAuthenticated, (loggedIn) => {
   if (loggedIn) return

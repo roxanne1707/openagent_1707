@@ -508,7 +508,7 @@ const finalizeLoginSuccess = async (credential: LoginAuthorizationData) => {
 
   if (props.redirectAfterLogin) {
     Message.success('登录成功，正在跳转')
-    await router.replace({ path: '/home' })
+    await router.replace({ path: '/payrecon' })
     return
   }
 
@@ -782,7 +782,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
       :class="[
         'w-full max-w-[460px] mx-auto',
         props.embedded
-          ? 'p-6'
+          ? 'p-2 sm:p-6'
           : 'p-10 border border-slate-200 shadow-[0_16px_48px_rgba(15,23,42,0.08)]',
       ]"
     >
