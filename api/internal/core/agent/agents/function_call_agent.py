@@ -20,7 +20,9 @@ from internal.core.agent.entities.agent_entity import (
 from internal.core.agent.entities.sandbox_policy_entity import SandboxPolicy
 from internal.core.agent.entities.tool_policy_entity import ToolPolicy
 from internal.core.agent.entities.queue_entity import AgentThought, QueueEvent
+from internal.core.agent.repetition import collapse_repeats, repeated_stream_text, wants_prose
 from internal.core.agent.usage_utils import normalize_usage_text
+from internal.entity.conversation_entity import InvokeFrom
 from internal.exception import FailException
 from .base_agent import AgentStreamCancelled, BaseAgent
 from internal.core.language_model.entities.model_entity import ModelFeature
@@ -176,8 +178,18 @@ class FunctionCallAgent(BaseAgent):
         gathered = None
         buffered_text_chunks: list[str] = []
         saw_tool_calls = False
+        guard = (
+            getattr(self.llm, "model_name", None) == "qwen-local"
+            and self.agent_config.invoke_from == InvokeFrom.ASSISTANT_AGENT
+            and bool(llm_messages)
+            and isinstance(llm_messages[-1], HumanMessage)
+            and wants_prose(llm_messages[-1].content)
+        )
+        # Per-request llama.cpp sampling only. Other agents share this model server.
+        options = {"extra_body": {"repeat_penalty": 1.08, "repeat_last_n": 128}} if guard else {}
         try:
-            for chunk in llm.stream(llm_messages):
+            stream = llm.stream(llm_messages, **options)
+            for chunk in stream:
                 if chunk is None:  # 跳过无效 chunk
                     continue
                 if gathered is None:
@@ -189,10 +201,17 @@ class FunctionCallAgent(BaseAgent):
 
                 if getattr(chunk, "tool_calls", None):
                     saw_tool_calls = True
+                if getattr(chunk, "tool_call_chunks", None):
+                    guard = False
 
                 content = self._normalize_chunk_content(getattr(chunk, "content", ""))
                 if content:
                     buffered_text_chunks.append(self._apply_output_review(content))
+                    if guard and not saw_tool_calls and repeated_stream_text(buffered_text_chunks):
+                        close = getattr(stream, "close", None)
+                        if callable(close):
+                            close()
+                        break
         except Exception as e:
             logging.exception(f"LLM节点发生错误, 错误信息: {str(e)}")
             self.agent_queue_manager.publish_failure(
@@ -260,6 +279,8 @@ class FunctionCallAgent(BaseAgent):
 
         final_content = self._finalize_llm_output(state, "".join(buffered_text_chunks))
         final_content = self._postprocess_llm_output(state, final_content)
+        if guard:
+            final_content = collapse_repeats(final_content)
         self.agent_queue_manager.publish(state["task_id"], AgentThought(
             id=id,
             task_id=state["task_id"],

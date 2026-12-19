@@ -11,6 +11,7 @@ from internal.core.agent.agents.react_agent import ReACTAgent
 from internal.core.agent.entities.agent_entity import DATASET_RETRIEVAL_TOOL_NAME, AgentConfig, MAX_ITERATION_RESPONSE
 from internal.core.agent.entities.tool_policy_entity import ToolPolicy
 from internal.core.agent.entities.queue_entity import AgentThought, QueueEvent
+from internal.core.agent.repetition import clean_history, collapse_repeats
 from internal.core.language_model.entities.model_entity import BaseLanguageModel, ModelFeature
 from internal.entity.conversation_entity import InvokeFrom
 from internal.exception import FailException
@@ -121,6 +122,72 @@ def _new_react_agent(llm, config=None):
     agent = ReACTAgent.model_construct(llm=llm, agent_config=config or _build_agent_config())
     agent._agent_queue_manager = _FakeQueueManager()
     return agent
+
+
+_SENTENCE = "渠道记录了两笔出款，需要核对原始银行流水和对应的结算批次。"
+
+
+def test_prose_loops_keep_new_facts_and_drop_partial_copy():
+    a, b, c = "第一笔出款为四百美元。", "第二笔为六百美元。", _SENTENCE
+    assert collapse_repeats((c + " ") * 16 + c[:10]) == c
+    assert collapse_repeats((a + b + c) * 2 + c * 14 + c[:10]) == a + b + c
+    assert collapse_repeats(a * 8 + b) == a + b
+    assert collapse_repeats(c + b + c) == c + b + c
+    assert collapse_repeats(c + c.replace("两笔", "三笔")) == c + c.replace("两笔", "三笔")
+    assert collapse_repeats("谢谢！谢谢！") == "谢谢！谢谢！"
+    for prefix in ("~~~python\n", "| 金额 | 证据 |\n", "1. ", "> "):
+        assert collapse_repeats(prefix + c * 4) == prefix + c * 4
+
+
+def test_history_cleanup_preserves_originals_and_explicit_repetition():
+    user = HumanMessage(content="请介绍合并到账")
+    reply = AIMessage(content=_SENTENCE * 16, id="old")
+    verbatim = HumanMessage(content="请原样重复三遍")
+    history = [user, reply, verbatim, reply]
+    cleaned = clean_history(history)
+    assert cleaned[0] is user and cleaned[1].content == _SENTENCE and cleaned[1].id == "old"
+    assert history[1].content == _SENTENCE * 16
+    assert cleaned[2:] == [verbatim, reply]
+
+
+@pytest.mark.parametrize("mode", ["local", "other_app", "remote", "explicit", "tool"])
+def test_homepage_stream_repetition_is_scoped_and_closes_generator(monkeypatch, mode):
+    monkeypatch.setattr("internal.core.agent.agents.function_call_agent.tiktoken.get_encoding", lambda _: _FakeEncoding())
+    calls = []
+
+    class LocalModel(_NodeLLM):
+        model_name: str = "other-model" if mode == "remote" else "qwen-local"
+
+        def stream(self, messages, **kwargs):
+            calls.append(kwargs)
+            try:
+                if mode == "tool":
+                    yield _Chunk(tool_calls=[{"name": "search", "args": {}, "id": "t1"}])
+                for text in [_SENTENCE[:7], _SENTENCE[7:], _SENTENCE[:-1], "。"]:
+                    yield _Chunk(text)
+                calls.append("continued")
+                yield _Chunk("结束。")
+            finally:
+                calls.append("closed")
+
+    invoke_from = InvokeFrom.WEB_APP if mode == "other_app" else InvokeFrom.ASSISTANT_AGENT
+    model = LocalModel(features=["tool_call"])
+    agent = _new_function_call_agent(model, _build_agent_config(invoke_from=invoke_from, tools=[object()]))
+    query = "原样重复两次" if mode == "explicit" else "请介绍合并到账"
+    result = agent._llm_node(dict(messages=[HumanMessage(content=query)], iteration_count=0, task_id=uuid4()))
+    events = [e for _, e in agent.agent_queue_manager.published]
+    assert calls[-1] == "closed"
+    if mode == "local":
+        assert "continued" not in calls and calls[0]["extra_body"]["repeat_penalty"] > 1
+        assert result["messages"][0].content == _SENTENCE
+        assert "".join(e.answer for e in events if e.event == QueueEvent.AGENT_MESSAGE) == _SENTENCE
+        assert events[-1].event == QueueEvent.AGENT_END
+    elif mode == "tool":
+        assert "continued" in calls and result["messages"][0].tool_calls
+        assert not any(e.event == QueueEvent.AGENT_MESSAGE for e in events)
+    else:
+        assert calls[0] == {} and "continued" in calls
+        assert result["messages"][0].content == _SENTENCE * 2 + "结束。"
 
 
 def test_function_call_agent_build_agent_should_register_graph(monkeypatch):

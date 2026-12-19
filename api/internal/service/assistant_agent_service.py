@@ -29,6 +29,7 @@ from internal.core.agent.agents import (
 )
 from internal.core.agent.entities.agent_entity import AgentConfig
 from internal.core.agent.entities.queue_entity import QueueEvent
+from internal.core.agent.repetition import clean_history, collapse_repeats
 from internal.core.agent.trace_context import AgentTraceContext
 from internal.core.agent.usage_utils import summarize_agent_thoughts
 from internal.entity.assistant_agent_entity import ASSISTANT_AGENT_DISPLAY_NAME
@@ -276,6 +277,10 @@ class AssistantAgentService(BaseService):
             model_instance=llm,
         )
         history = token_buffer_memory.get_history_prompt_messages(message_limit=3)
+        summary = conversation.summary
+        if getattr(llm, "model_name", None) == "qwen-local":
+            history = clean_history(history)
+            summary = collapse_repeats(summary)
 
         # 6.构建首页助手运行时工具
         tools = self._build_assistant_runtime_tools(account.id)
@@ -320,7 +325,7 @@ class AssistantAgentService(BaseService):
                 llm.convert_to_human_message(req.query.data, req.image_urls.data)
             ],
             "history": history,
-            "long_term_memory": conversation.summary,
+            "long_term_memory": summary,
             "task_id": task_id,
         }
         trace_context = None
